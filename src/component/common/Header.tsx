@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useHeader } from "@/hooks/header";
-import { NAV_ITEMS } from "@/utils/common";
+import { NAV_ITEMS } from "@/utils/header";
 
 export function Header() {
   const {
@@ -31,7 +31,7 @@ export function Header() {
         </Link>
 
         {/* Navigation */}
-        <nav className="hidden lg:flex items-center lg:gap-6 xl:gap-10 text-[15px] font-medium leading-none tracking-[0.02em] pt-[11px] pb-[15px] xl:absolute xl:left-1/2 xl:-translate-x-1/2">
+        <nav className="hidden lg:flex items-center lg:gap-6 xl:gap-10 text-[15px] font-medium text-nav-tracked pt-[11px] pb-[15px] xl:absolute xl:left-1/2 xl:-translate-x-1/2">
           {NAV_ITEMS.map((item) =>
             item.hasDropdown ? (
               <button
@@ -80,7 +80,7 @@ export function Header() {
           <button
             type="button"
             onClick={cycleLanguage}
-            className="flex items-center gap-1 py-[12.79px] text-[15px] font-medium leading-none tracking-[0.02em] cursor-pointer"
+            className="flex items-center gap-1 py-[12.79px] text-[15px] font-medium text-nav-tracked cursor-pointer"
           >
             <div>{language}</div>
             <Image
@@ -95,7 +95,7 @@ export function Header() {
 
           <Link
             href="#create"
-            className="hidden sm:flex items-center gap-10 rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium leading-[1.4] tracking-[0.02em] text-burgundy"
+            className="hidden sm:flex items-center gap-10 rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
           >
             <div>Start my creation</div>
             <Image
@@ -135,7 +135,7 @@ export function Header() {
           <Link
             href="#create"
             onClick={toggleMobileMenu}
-            className="sm:hidden flex items-center justify-between rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium leading-[1.4] tracking-[0.02em] text-burgundy"
+            className="sm:hidden flex items-center justify-between rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
           >
             <div>Start my creation</div>
             <Image
