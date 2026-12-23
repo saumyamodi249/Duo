@@ -95,7 +95,7 @@ export function Header() {
 
           <Link
             href="#create"
-            className="hidden sm:flex items-center gap-10 rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
+            className="hidden sm:flex items-center gap-10 rounded-[8px] border border-burgundy bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
           >
             <div>Start my creation</div>
             <Image
@@ -135,7 +135,7 @@ export function Header() {
           <Link
             href="#create"
             onClick={toggleMobileMenu}
-            className="sm:hidden flex items-center justify-between rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
+            className="sm:hidden flex items-center justify-between rounded-[8px] border border-burgundy bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
           >
             <div>Start my creation</div>
             <Image
