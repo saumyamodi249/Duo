@@ -89,7 +89,7 @@ export function BestSellingSection() {
         ))}
       </div>
 
-      <div className=" pb-30 pl-[60px] pr-[62px]">
+      <div className=" pb-5 pl-[60px] pr-[62px]">
         <div
           onClick={handleBarClick}
           className="relative h-[1px] w-full cursor-pointer bg-track-bg"

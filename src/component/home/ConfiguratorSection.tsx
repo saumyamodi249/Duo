@@ -3,8 +3,8 @@ import Image from "next/image";
 export function ConfiguratorSection() {
   return (
     <section className="w-full">
-      <div className="rounded-[18px] bg-burgundy p-2.5">
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-42">
+      <div className="rounded-[18px] bg-burgundy p-2.5 lg:h-[calc(100vh-1.25rem)]">
+        <div className="flex h-full flex-col gap-8 lg:flex-row lg:gap-42">
           {/* TEXT SECTION */}
           <div className="flex w-full flex-col justify-between py-10 pl-10 lg:w-[1/2] lg:flex-1">
             <div>
@@ -37,7 +37,7 @@ export function ConfiguratorSection() {
           </div>
 
           {/* IMAGE SECTION */}
-          <div className="mt-8 lg:mt-0 w-full lg:w-1/2 overflow-hidden rounded-[12px]">
+          <div className="mt-8 lg:mt-0 h-full w-full lg:w-1/2 overflow-hidden rounded-[12px]">
             <Image
               src="/home/RoseRing.svg"
               alt="Custom ring"
