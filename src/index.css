@@ -1,0 +1,81 @@
+@import url("https://fonts.cdnfonts.com/css/pp-neue-montreal");
+@import "tailwindcss";
+
+:root {
+  --theme-background: #ffffff;
+  --theme-foreground: #171717;
+  --theme-hero-text: #ffffff;
+  --theme-cream: #f2eddf;
+  --theme-card-bg: #e9e5d9;
+  --theme-burgundy: #75242d;
+  --theme-burgundy-dark: #45161b;
+  --theme-muted-text: #827e72;
+  --theme-track-bg: #cdc8b8;
+  --theme-rose-soft: #dfaaaa;
+  --theme-rose-border: #d36f7a;
+}
+
+@theme inline {
+  --color-background: var(--theme-background);
+  --color-foreground: var(--theme-foreground);
+  --color-hero-text: var(--theme-hero-text);
+  --color-cream: var(--theme-cream);
+  --color-card-bg: var(--theme-card-bg);
+  --color-burgundy: var(--theme-burgundy);
+  --color-burgundy-dark: var(--theme-burgundy-dark);
+  --color-muted-text: var(--theme-muted-text);
+  --color-track-bg: var(--theme-track-bg);
+  --color-rose-soft: var(--theme-rose-soft);
+  --color-rose-border: var(--theme-rose-border);
+  --font-sans: "PP Neue Montreal", var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme-background: #0a0a0a;
+    --theme-foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--theme-background);
+  color: var(--theme-foreground);
+  font-family: "PP Neue Montreal", var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.text-body-tracked {
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.text-nav-tracked {
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 25s linear infinite;
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 25s linear infinite;
+}
