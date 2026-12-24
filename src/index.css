@@ -11,6 +11,7 @@
   --theme-burgundy-dark: #45161b;
   --theme-muted-text: #827e72;
   --theme-track-bg: #cdc8b8;
+  --theme-divider-faq: #cdc8bd;
   --theme-rose-soft: #dfaaaa;
   --theme-rose-border: #d36f7a;
 }
@@ -25,6 +26,7 @@
   --color-burgundy-dark: var(--theme-burgundy-dark);
   --color-muted-text: var(--theme-muted-text);
   --color-track-bg: var(--theme-track-bg);
+  --color-divider-faq: var(--theme-divider-faq);
   --color-rose-soft: var(--theme-rose-soft);
   --color-rose-border: var(--theme-rose-border);
   --font-sans: "PP Neue Montreal", var(--font-geist-sans), sans-serif;
