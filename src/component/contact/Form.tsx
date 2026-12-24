@@ -156,10 +156,10 @@ export function Form() {
             </div>
           </div>
 
-          <div>
+          <div className="pt-2 md:pt-1 lg:pt-0">
             <button
               type="submit"
-              className="inline-flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-nav-tracked text-cream md:w-[260px]"
+              className="inline-flex w-full max-w-[350px] cursor-pointer items-center justify-between gap-3 whitespace-nowrap rounded-[8px] bg-burgundy px-5 py-4 text-[14px] font-medium text-nav-tracked text-cream md:w-[260px] md:px-[30px] md:py-[22px] md:text-[15px]"
             >
               <div>Send your message</div>
               <Image
@@ -167,7 +167,7 @@ export function Form() {
                 alt=""
                 width={9}
                 height={9}
-                className="h-2.5 w-2.5"
+                className="h-2.5 w-2.5 shrink-0"
               />
             </button>
           </div>
