@@ -5,6 +5,7 @@ export interface NavItem {
 }
 
 export interface HeaderProps {
+  variant?: "dark" | "light";
   language?: string;
   isCollectionsOpen?: boolean;
   isMobileMenuOpen?: boolean;
@@ -38,4 +39,30 @@ export interface SelectMenuProps {
   className?: string;
   menuClassName?: string;
   direction?: "up" | "down";
+}
+
+export interface CollectionItem {
+  id: string;
+  name: string;
+  image: string;
+}
+
+export interface CollectionsOverlayProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export interface CollectionHeroSectionProps {
+  activeIndex?: number;
+  activeItem?: CollectionItem;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onSelect?: (index: number) => void;
+  onClose?: () => void;
+}
+
+export interface CollectionCircleProps {
+  activeIndex: number;
+  activeItem: CollectionItem;
+  onSelect: (index: number) => void;
 }
