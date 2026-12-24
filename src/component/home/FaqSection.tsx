@@ -8,11 +8,11 @@ export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);
 
   return (
-    <section className="-mx-2.5 bg-card-bg px-5 md:px-[50px] py-20 md:py-40">
-      <div className="flex flex-col lg:flex-row gap-[25px]">
+    <section className="-mx-2.5 bg-card-bg px-5 py-16 md:px-8 md:py-24 lg:px-[50px] lg:py-40">
+      <div className="flex flex-col gap-[25px] lg:flex-row">
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">
-          <div className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark">
+          <div className="text-[28px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[30px] lg:text-[32px]">
             Questions?
             <br />
             We have the answers.
@@ -34,7 +34,7 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                 >
-                  <div className="text-[20px] font-medium leading-[1.4] tracking-normal text-burgundy-dark">
+                  <div className="text-[17px] font-medium leading-[1.4] tracking-normal text-burgundy-dark md:text-[19px] lg:text-[20px]">
                     {item.question}
                   </div>
                   <div className="flex h-3 w-3 shrink-0 items-center justify-center text-burgundy">

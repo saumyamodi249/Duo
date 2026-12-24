@@ -103,7 +103,7 @@ export function Header() {
 
           <button
             type="button"
-            className="hidden sm:flex sm:w-[210px] cursor-pointer items-center justify-between rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
+            className="hidden lg:flex lg:w-[210px] cursor-pointer items-center justify-between rounded-[8px] bg-cream px-5 py-3 text-[15px] font-medium text-body-tracked text-burgundy"
           >
             <div>Start my creation</div>
             <Image

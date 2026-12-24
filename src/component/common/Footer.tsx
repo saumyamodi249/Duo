@@ -1,23 +1,26 @@
 import Image from "next/image";
-import { FOOTER_COLUMNS, FOOTER_LEGAL_LINKS } from "@/data/footer";
+import {
+  FOOTER_ADDITIONAL_LINKS,
+  FOOTER_COLUMNS,
+  FOOTER_LEGAL_LINKS,
+} from "@/data/footer";
 
 export function Footer() {
   return (
-    <footer className="-mx-2.5 -mb-2.5 bg-burgundy px-5 md:px-[60px] pt-20 pb-12 text-cream">
-      <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-0">
-        <div className="flex max-w-[300px] flex-col gap-5 self-start text-2xl md:text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-hero-text">
+    <footer className="-mx-2.5 -mb-2.5 bg-burgundy px-5 pt-16 pb-10 text-cream md:px-8 md:pt-16 md:pb-10 lg:px-[60px] lg:pt-20 lg:pb-12">
+      <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-0">
+        <div className="flex flex-col gap-5 self-start text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-hero-text md:text-[28px] lg:max-w-[300px] lg:text-[32px]">
           The perfect ring
-          <br />
-          to say yes.
+          <br className="hidden lg:inline" /> to say yes.
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-12 md:gap-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 md:gap-12 lg:gap-20">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="flex flex-col gap-5">
               <div className="text-[13px] font-normal text-footer-muted">
                 {col.title}
               </div>
-              <div className="flex flex-col gap-5 text-[15px] font-normal text-hero-text">
+              <div className="flex flex-col gap-4 text-[15px] font-normal text-hero-text md:gap-5">
                 {col.items.map((item, idx) => (
                   <div key={idx} className="whitespace-pre-line">
                     {item}
@@ -26,25 +29,40 @@ export function Footer() {
               </div>
             </div>
           ))}
+
+          <div className="flex flex-col gap-5 md:hidden">
+            <div className="text-[13px] font-normal text-footer-muted">
+              {FOOTER_ADDITIONAL_LINKS.title}
+            </div>
+            <div className="flex flex-col gap-4 text-[15px] font-normal text-hero-text">
+              {FOOTER_ADDITIONAL_LINKS.items.map((item, idx) => (
+                <div key={idx}>{item}</div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="mt-15 mb-10 -mx-5 md:-mx-[60px] h-0 border-t border-footer-divider" />
+      <div className="-mx-5 mt-12 mb-8 h-0 border-t border-footer-divider md:-mx-8 lg:-mx-[60px] lg:mt-15 lg:mb-10" />
 
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div>
+      <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end md:gap-4 lg:gap-8">
+        <div className="w-full md:w-auto md:shrink-0">
           <Image
             src="/header/logo.svg"
             alt="DUO"
             width={440}
             height={146}
-            className="h-auto w-[240px] md:w-[440px]"
+            className="h-auto w-full md:w-[210px] lg:w-[440px]"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 md:gap-10 text-[11px] font-medium tracking-widest text-hero-text">
+        <div className="hidden items-center gap-6 text-[11px] font-medium tracking-widest text-hero-text md:flex md:flex-nowrap md:gap-4 md:text-[10px] lg:gap-10 lg:text-[11px]">
           {FOOTER_LEGAL_LINKS.map((label, idx) => (
-            <button key={idx} type="button" className="cursor-pointer">
+            <button
+              key={idx}
+              type="button"
+              className="cursor-pointer whitespace-nowrap"
+            >
               {label}
             </button>
           ))}

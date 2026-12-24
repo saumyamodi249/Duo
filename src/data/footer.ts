@@ -19,12 +19,17 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Contact",
     items: [
-      "Rue des Tongres 221040 Ixelles",
+      "Rue des Tongres 22\n1040 Ixelles",
       "+32 81 22 60 01",
       "info@yourcompany.com",
     ],
   },
 ];
+
+export const FOOTER_ADDITIONAL_LINKS: FooterColumn = {
+  title: "Additionnal links",
+  items: ["Cookies Policy", "Terms & conditions", "Lorem ipsum dolor"],
+};
 
 export const FOOTER_LEGAL_LINKS = [
   "COOKIES POLICY",

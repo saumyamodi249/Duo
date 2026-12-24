@@ -15,16 +15,16 @@ export function BestSellingSection() {
     handleBarClick,
   } = useBestSellingScroll();
   return (
-    <section className="w-full pt-30 pb-20">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pl-5 pr-5 md:pl-[50px] md:pr-[52px]">
-        <div className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark">
+    <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
+      <div className="flex flex-col justify-between gap-[20px] pl-5 pr-5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px]">
+        <div className="text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[28px] lg:text-[32px]">
           Best sellers
         </div>
 
-        <div className="w-full sm:w-auto">
+        <div className="w-full md:w-auto">
           <button
             type="button"
-            className="flex w-full sm:w-[325px] cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked"
+            className="flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked md:w-[325px]"
           >
             <div>View all rings</div>
             <Image
@@ -45,12 +45,12 @@ export function BestSellingSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-5 pr-5 pt-10 pb-20 md:pl-[50px] md:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-5 pr-5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (
           <div
             key={ring.id}
-            className="flex min-w-[260px] flex-none flex-col lg:w-[calc((100%-60px)/4)]"
+            className="flex w-[72vw] min-w-[240px] flex-none flex-col md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
           >
             <div className="flex aspect-[0.75] items-center justify-center rounded-[8px] bg-card-bg p-6">
               <Image
@@ -63,10 +63,10 @@ export function BestSellingSection() {
               />
             </div>
 
-            <div className="pt-5 text-[20px] font-medium leading-[1.4] tracking-normal text-burgundy-dark">
+            <div className="pt-5 text-[18px] font-medium leading-[1.4] tracking-normal text-burgundy-dark md:text-[20px]">
               {ring.name}
             </div>
-            <div className="pt-[10px] text-[15px] font-normal text-body-tracked text-muted-text">
+            <div className="pt-[10px] text-[16px] font-normal text-body-tracked text-muted-text md:text-[15px]">
               {ring.price}
             </div>
 
@@ -89,7 +89,7 @@ export function BestSellingSection() {
         ))}
       </div>
 
-      <div className=" pb-5 pl-[60px] pr-[62px]">
+      <div className="pb-5 pl-5 pr-5 md:pl-8 md:pr-8 lg:pl-[60px] lg:pr-[62px]">
         <div
           onClick={handleBarClick}
           className="relative h-[1px] w-full cursor-pointer bg-track-bg"

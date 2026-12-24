@@ -4,25 +4,25 @@ export function ConfiguratorSection() {
   return (
     <section className="w-full">
       <div className="rounded-[18px] bg-burgundy p-2.5 lg:h-[calc(100vh-1.25rem)]">
-        <div className="flex h-full flex-col gap-8 lg:flex-row lg:gap-42">
+        <div className="flex h-full flex-col gap-6 md:gap-8 lg:flex-row lg:gap-42">
           {/* TEXT SECTION */}
-          <div className="flex w-full flex-col justify-between py-10 pl-10 lg:w-[1/2] lg:flex-1">
+          <div className="flex w-full flex-col justify-between px-4 py-6 md:px-8 md:py-8 lg:w-1/2 lg:flex-1 lg:py-10 lg:pl-10 lg:pr-0">
             <div>
-              <div className="text-[48px] font-medium leading-[1.1] tracking-[-0.01em] text-cream">
+              <div className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-cream md:text-[40px] lg:text-[48px]">
                 Design your custom ring with our 3D Configurator
               </div>
 
-              <div className="pt-5 text-[20px] font-normal text-body-tracked text-rose-soft">
+              <div className="pt-4 text-[16px] font-normal text-body-tracked text-rose-soft md:pt-5 md:text-[18px] lg:text-[20px]">
                 Create your ring to your exact specifications. Design your ring
                 in 5 simple steps, then book an appointment with one of our
                 retailers to discuss it.
               </div>
             </div>
 
-            <div className="pt-10 w-full sm:w-auto">
+            <div className="w-full pt-8 md:w-auto md:pt-10">
               <button
                 type="button"
-                className="inline-flex w-full sm:w-[313px] cursor-pointer items-center justify-between rounded-[12px] border border-rose-border px-[30px] py-[20px] text-[15px] font-medium text-cream"
+                className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-rose-border px-[30px] py-[20px] text-[15px] font-medium text-cream md:w-[313px]"
               >
                 <div>Start my creation</div>
                 <Image
@@ -37,7 +37,7 @@ export function ConfiguratorSection() {
           </div>
 
           {/* IMAGE SECTION */}
-          <div className="mt-8 lg:mt-0 h-full w-full lg:w-1/2 overflow-hidden rounded-[12px]">
+          <div className="mt-2 aspect-square w-full overflow-hidden rounded-[12px] md:mt-4 md:aspect-[1.4] lg:mt-0 lg:aspect-auto lg:h-full lg:w-1/2">
             <Image
               src="/home/ConfiguratorSection/RoseRing.svg"
               alt="Custom ring"
