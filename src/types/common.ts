@@ -17,3 +17,19 @@ export interface FooterColumn {
   title: string;
   items: string[];
 }
+
+export interface SelectOption {
+  label: string;
+  value: string;
+}
+
+export interface SelectMenuProps {
+  value: string;
+  onChange: (value: string) => void;
+  options: SelectOption[];
+  placeholder?: string;
+  ariaLabel?: string;
+  className?: string;
+  menuClassName?: string;
+  direction?: "up" | "down";
+}
