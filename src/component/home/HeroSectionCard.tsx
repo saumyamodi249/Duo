@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export function HeroSectionCard() {
   return (
@@ -20,9 +19,9 @@ export function HeroSectionCard() {
         Collection
       </div>
 
-      <Link
-        href="#collections"
-        className="mt-[18.5px] flex items-center justify-between rounded-[8px] bg-burgundy px-5 py-[13.5px] text-[14px] font-medium text-cream text-nav-tracked"
+      <button
+        type="button"
+        className="mt-[18.5px] flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-5 py-[13.5px] text-[14px] font-medium text-cream text-nav-tracked"
       >
         <div>Discover</div>
         <Image
@@ -32,7 +31,7 @@ export function HeroSectionCard() {
           height={9}
           className="h-2.5 w-2.5"
         />
-      </Link>
+      </button>
     </div>
   );
 }

@@ -3,5 +3,4 @@ export interface BestSellerRing {
   name: string;
   price: string;
   image: string;
-  href: string;
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useBestSellingScroll } from "@/hooks/useBestSellingScroll";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
 
@@ -23,9 +22,9 @@ export function BestSellingSection() {
         </div>
 
         <div className="w-full sm:w-auto">
-          <Link
-            href="#collections"
-            className="flex w-full sm:w-auto items-center justify-between gap-[160px] rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked"
+          <button
+            type="button"
+            className="flex w-full sm:w-[325px] cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked"
           >
             <div>View all rings</div>
             <Image
@@ -35,7 +34,7 @@ export function BestSellingSection() {
               height={9}
               className="h-2.5 w-2.5"
             />
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -72,9 +71,9 @@ export function BestSellingSection() {
             </div>
 
             <div className="pt-[30px]">
-              <Link
-                href={ring.href}
-                className="flex items-center justify-between rounded-[12px] border border-burgundy/40 px-[30px] py-[22px] text-[15px] font-medium text-burgundy text-nav-tracked"
+              <button
+                type="button"
+                className="flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-burgundy/40 px-[30px] py-[22px] text-[15px] font-medium text-burgundy text-nav-tracked"
               >
                 <div>Configure</div>
                 <Image
@@ -84,7 +83,7 @@ export function BestSellingSection() {
                   height={9}
                   className="h-2.5 w-2.5"
                 />
-              </Link>
+              </button>
             </div>
           </div>
         ))}
