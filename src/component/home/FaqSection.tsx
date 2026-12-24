@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useFaq } from "@/hooks/useFaq";
-import { FAQ_ITEMS } from "@/utils/faq";
+import { FAQ_ITEMS } from "@/data/faq";
 
 export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);
