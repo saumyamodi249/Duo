@@ -1,4 +1,4 @@
-import type { BestSellerRing } from "@/types/rings";
+import type { BestSellerRing } from "@/types/home";
 
 export const BEST_SELLING_RINGS: BestSellerRing[] = [
   {

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useFaq } from "@/hooks/useFaq";
-import { FAQ_ITEMS } from "@/data/faq";
+import { useFaq } from "@/hooks/useHome";
+import { FAQ_ITEMS } from "@/data/home";
 
 export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);

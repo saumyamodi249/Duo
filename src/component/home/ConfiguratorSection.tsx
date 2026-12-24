@@ -26,7 +26,7 @@ export function ConfiguratorSection() {
               >
                 <div>Start my creation</div>
                 <Image
-                  src="/home/arrow-up-right.svg"
+                  src="/common-assets/arrow-up-right.svg"
                   alt=""
                   width={9}
                   height={9}

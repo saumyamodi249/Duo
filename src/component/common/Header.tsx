@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useHeader } from "@/hooks/useHeader";
 import { NAV_ITEMS } from "@/utils/header";
 
@@ -18,7 +19,7 @@ export function Header() {
     <header className="relative z-20 w-full border-b border-hero-text/30 px-5 pt-5 pb-[22px] md:px-12.5 md:pb-[27px]">
       <div className="relative flex items-center justify-between text-[15px] font-medium text-hero-text">
         {/* Logo */}
-        <div className="flex items-center">
+        <Link href="/" className="flex items-center">
           <Image
             src="/header/logo.svg"
             alt="DUO"
@@ -27,7 +28,7 @@ export function Header() {
             priority
             className="h-8 w-auto"
           />
-        </div>
+        </Link>
 
         {/* Navigation */}
         <nav className="hidden lg:flex items-center lg:gap-6 xl:gap-10 text-[15px] font-medium text-nav-tracked pt-[11px] pb-[15px] xl:absolute xl:left-1/2 xl:-translate-x-1/2">
@@ -49,6 +50,10 @@ export function Header() {
                   className={`h-[7px] w-3 transition-transform ${isCollectionsOpen ? "rotate-180" : ""}`}
                 />
               </button>
+            ) : item.href ? (
+              <Link key={item.label} href={item.href}>
+                {item.label}
+              </Link>
             ) : (
               <button
                 key={item.label}
@@ -130,16 +135,27 @@ export function Header() {
 
       {isMobileMenuOpen && (
         <div className="lg:hidden mt-4 flex flex-col gap-4 border-t border-hero-text/30 pt-4 text-[15px] font-medium text-hero-text">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={toggleMobileMenu}
-              className="text-left cursor-pointer"
-            >
-              {item.label}
-            </button>
-          ))}
+          {NAV_ITEMS.map((item) =>
+            item.href ? (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={toggleMobileMenu}
+                className="text-left"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <button
+                key={item.label}
+                type="button"
+                onClick={toggleMobileMenu}
+                className="text-left cursor-pointer"
+              >
+                {item.label}
+              </button>
+            )
+          )}
           <button
             type="button"
             onClick={toggleMobileMenu}

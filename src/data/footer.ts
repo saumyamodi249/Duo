@@ -1,4 +1,4 @@
-import type { FooterColumn } from "@/types/footer";
+import type { FooterColumn } from "@/types/common";
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {

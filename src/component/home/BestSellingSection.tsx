@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useBestSellingScroll } from "@/hooks/useBestSellingScroll";
+import { useBestSellingScroll } from "@/hooks/useHome";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
 
 export function BestSellingSection() {
@@ -28,7 +28,7 @@ export function BestSellingSection() {
           >
             <div>View all rings</div>
             <Image
-              src="/home/arrow-up-right.svg"
+              src="/common-assets/arrow-up-right.svg"
               alt=""
               width={9}
               height={9}
