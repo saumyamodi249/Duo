@@ -5,7 +5,7 @@ export function HeroSectionCard() {
     <div className="w-[210px] rounded-[12px] bg-cream px-[5px] pt-[6px] pb-[13px] text-burgundy">
       <div className="overflow-hidden rounded-[8px]">
         <Image
-          src="/home/Rectangle 3.svg"
+          src="/home/HeroSectionCard/Rectangle 3.svg"
           alt="Our latest 2026 Collection"
           width={200}
           height={150}

@@ -77,7 +77,7 @@ export function FaqSection() {
                           className="flex items-center gap-4 text-[15px] font-normal text-body-tracked text-muted-text"
                         >
                           <Image
-                            src="/home/faq-dot.svg"
+                            src="/home/FaqSection/faq-dot.svg"
                             alt=""
                             width={6}
                             height={6}

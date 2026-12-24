@@ -39,7 +39,7 @@ export function ConfiguratorSection() {
           {/* IMAGE SECTION */}
           <div className="mt-8 lg:mt-0 h-full w-full lg:w-1/2 overflow-hidden rounded-[12px]">
             <Image
-              src="/home/RoseRing.svg"
+              src="/home/ConfiguratorSection/RoseRing.svg"
               alt="Custom ring"
               width={600}
               height={600}

@@ -3,7 +3,7 @@ import { HeroSectionCard } from "./HeroSectionCard";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/home/hero-bg.svg')] bg-cover bg-center text-hero-text">
+    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/home/HeroSection/hero-bg.svg')] bg-cover bg-center text-hero-text">
       <Header />
 
       <div className="relative flex flex-1 items-center px-5 md:px-12.5">
