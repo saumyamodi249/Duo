@@ -1,27 +1,44 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Notfounded() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-24 font-sans dark:bg-black">
-      <main className="flex w-full max-w-lg flex-col items-center gap-6 rounded-2xl border border-black/[.08] bg-white p-10 text-center dark:border-white/[.145] dark:bg-zinc-950">
-        <span className="rounded-full bg-black/[.06] px-3 py-1 font-mono text-sm font-medium text-zinc-700 dark:bg-white/[.08] dark:text-zinc-300">
-          404
-        </span>
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-black dark:text-zinc-50">
-            Page not found
-          </h1>
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
-            The page you are looking for doesn&apos;t exist or has been moved.
-          </p>
-        </div>
-        <Link
-          href="/"
-          className="flex h-11 items-center justify-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
-        >
-          Back to Home
-        </Link>
-      </main>
-    </div>
+    <main className="flex h-dvh w-full flex-col items-center justify-between overflow-hidden bg-cream-light pt-[34px] pb-[50px]">
+      <Link href="/" aria-label="DUO Home" className="shrink-0">
+        <Image
+          src="/notfoundpage/duo-logo.svg"
+          alt="DUO"
+          width={93}
+          height={31}
+          priority
+          className="h-[31px] w-[93px] object-contain"
+        />
+      </Link>
+
+      <div className="flex min-h-0 w-full flex-1 items-center justify-center py-4">
+        <Image
+          src="/notfoundpage/404-ring.svg"
+          alt="404"
+          width={866}
+          height={568}
+          priority
+          className="max-h-full w-auto max-w-[620px] object-contain"
+        />
+      </div>
+
+      <Link
+        href="/"
+        className="inline-flex h-[55px] w-full max-w-[313px] items-center justify-between rounded-[12px] bg-burgundy pt-[20px] pr-[20px] pb-[20px] pl-[30px] text-[15px] font-medium leading-[1.4] tracking-[0.02em] text-cream"
+      >
+        <div>Back to homepage</div>
+        <Image
+          src="/common-assets/arrow-up-right.svg"
+          alt=""
+          width={9}
+          height={9}
+          className="h-2.5 w-2.5"
+        />
+      </Link>
+    </main>
   );
 }
