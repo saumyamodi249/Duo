@@ -16,7 +16,7 @@ export function BestSellingSection() {
   } = useBestSellingScroll();
   return (
     <section className="w-full pt-30 pb-20">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pl-5 pr-5 md:pl-[60px] md:pr-[62px]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pl-5 pr-5 md:pl-[50px] md:pr-[52px]">
         <div className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark">
           Best sellers
         </div>
@@ -45,7 +45,7 @@ export function BestSellingSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-5 pr-5 pt-10 pb-20 md:pl-[60px] md:pr-[62px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-5 pr-5 pt-10 pb-20 md:pl-[50px] md:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (
           <div

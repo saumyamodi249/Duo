@@ -1,6 +1,6 @@
 export function BrandSection() {
   return (
-    <section className="w-full px-5 md:px-[60px] pt-20 md:pt-[160px]">
+    <section className="w-full px-5 md:px-[50px] pt-20 md:pt-[160px]">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="max-w-[873.5px] text-3xl md:text-[48px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark">
           We personalize the most beautiful and premium products for your brand
