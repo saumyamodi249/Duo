@@ -1,3 +1,4 @@
+import { Footer } from "@/component/common/Footer";
 import { BestSellingSection } from "@/component/home/BestSellingSection";
 import { BrandSection } from "@/component/home/BrandSection";
 import { ConfiguratorSection } from "@/component/home/ConfiguratorSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <FindStoreSection />
       <QuoteSection />
       <FaqSection />
+      <Footer />
     </main>
   );
 }
