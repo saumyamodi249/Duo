@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   FOOTER_ADDITIONAL_LINKS,
   FOOTER_COLUMNS,
@@ -21,11 +22,41 @@ export function Footer() {
                 {col.title}
               </div>
               <div className="flex flex-col gap-4 text-[15px] font-normal text-hero-text md:gap-5">
-                {col.items.map((item, idx) => (
-                  <div key={idx} className="whitespace-pre-line">
-                    {item}
-                  </div>
-                ))}
+                {col.items.map((item, idx) => {
+                  const linkClass = item.underline
+                    ? "w-fit cursor-pointer whitespace-pre-line text-left underline-offset-4 hover:underline active:underline focus:underline"
+                    : "whitespace-pre-line";
+
+                  if (item.href?.startsWith("/")) {
+                    return (
+                      <Link key={idx} href={item.href} className={linkClass}>
+                        {item.label}
+                      </Link>
+                    );
+                  }
+
+                  if (item.href) {
+                    return (
+                      <a key={idx} href={item.href} className={linkClass}>
+                        {item.label}
+                      </a>
+                    );
+                  }
+
+                  if (item.underline) {
+                    return (
+                      <button key={idx} type="button" className={linkClass}>
+                        {item.label}
+                      </button>
+                    );
+                  }
+
+                  return (
+                    <div key={idx} className={linkClass}>
+                      {item.label}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -36,7 +67,7 @@ export function Footer() {
             </div>
             <div className="flex flex-col gap-4 text-[15px] font-normal text-hero-text">
               {FOOTER_ADDITIONAL_LINKS.items.map((item, idx) => (
-                <div key={idx}>{item}</div>
+                <div key={idx}>{item.label}</div>
               ))}
             </div>
           </div>

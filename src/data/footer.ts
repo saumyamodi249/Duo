@@ -4,31 +4,44 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Navigation",
     items: [
-      "Home",
-      "Our Collections",
-      "About Us",
-      "Store locator",
-      "Contact",
-      "Custom Design",
+      { label: "Home", href: "/", underline: true },
+      { label: "Our Collections", href: "/", underline: true },
+      { label: "About Us", underline: true },
+      { label: "Store locator", underline: true },
+      { label: "Contact", href: "/contact", underline: true },
+      { label: "Custom Design", underline: true },
     ],
   },
   {
     title: "Social Media",
-    items: ["Facebook", "Instagram", "TikTok", "Linkedin"],
+    items: [
+      { label: "Facebook" },
+      { label: "Instagram" },
+      { label: "TikTok" },
+      { label: "Linkedin" },
+    ],
   },
   {
     title: "Contact",
     items: [
-      "Rue des Tongres 22\n1040 Ixelles",
-      "+32 81 22 60 01",
-      "info@yourcompany.com",
+      { label: "Rue des Tongres 22\n1040 Ixelles", underline: true },
+      { label: "+32 81 22 60 01", href: "tel:+3281226001", underline: true },
+      {
+        label: "info@yourcompany.com",
+        href: "mailto:info@yourcompany.com",
+        underline: true,
+      },
     ],
   },
 ];
 
 export const FOOTER_ADDITIONAL_LINKS: FooterColumn = {
   title: "Additionnal links",
-  items: ["Cookies Policy", "Terms & conditions", "Lorem ipsum dolor"],
+  items: [
+    { label: "Cookies Policy" },
+    { label: "Terms & conditions" },
+    { label: "Lorem ipsum dolor" },
+  ],
 };
 
 export const FOOTER_LEGAL_LINKS = [

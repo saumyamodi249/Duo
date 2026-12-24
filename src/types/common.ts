@@ -13,9 +13,15 @@ export interface HeaderProps {
   onCycleLanguage?: () => void;
 }
 
+export interface FooterItem {
+  label: string;
+  href?: string;
+  underline?: boolean;
+}
+
 export interface FooterColumn {
   title: string;
-  items: string[];
+  items: FooterItem[];
 }
 
 export interface SelectOption {

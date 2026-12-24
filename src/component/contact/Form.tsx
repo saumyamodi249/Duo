@@ -10,15 +10,15 @@ export function Form() {
     useContactForm();
 
   return (
-    <section className="w-full bg-cream-light px-5 md:px-[51px] py-30">
-      <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-0">
+    <section className="w-full bg-cream-light px-[9.5px] py-20 md:px-8 md:py-24 lg:px-[51px] lg:py-30">
+      <div className="flex flex-col justify-between gap-10 md:gap-12 lg:flex-row lg:gap-0">
         {/* Left: 30% */}
         <div className="w-full lg:w-[50%]">
-          <div className="text-[48px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark">
+          <div className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[42px] lg:text-[48px]">
             Infos contact
           </div>
 
-          <div className="flex flex-col gap-[15px] pt-5 text-[15px] font-normal text-contact-text">
+          <div className="flex flex-col gap-[10px] pt-[30px] text-[16px] font-normal text-contact-text md:gap-[15px] md:pt-5 md:text-[15px]">
             {CONTACT_INFO.map((item) => (
               <div key={item.id} className="flex items-center gap-3">
                 <Image
@@ -37,9 +37,9 @@ export function Form() {
         {/* Right: 70% */}
         <form
           onSubmit={handleSubmit}
-          className="flex w-full lg:w-[70%] flex-col gap-6"
+          className="flex w-full lg:w-[70%] flex-col gap-[10px] md:gap-6"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
+          <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
               <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
                 First Name
@@ -67,7 +67,7 @@ export function Form() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
+          <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
               <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
                 Email
@@ -159,7 +159,7 @@ export function Form() {
           <div>
             <button
               type="submit"
-              className="inline-flex w-full sm:w-[260px] cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-nav-tracked text-cream"
+              className="inline-flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-nav-tracked text-cream md:w-[260px]"
             >
               <div>Send your message</div>
               <Image
