@@ -50,7 +50,7 @@ export function BestSellingSection() {
         {BEST_SELLING_RINGS.map((ring) => (
           <div
             key={ring.id}
-            className="flex w-[72vw] min-w-[240px] flex-none flex-col md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
+            className="flex w-[72vw] flex-none flex-col sm:min-w-[240px] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
           >
             <div className="flex aspect-[0.75] items-center justify-center rounded-[8px] bg-card-bg p-6">
               <Image

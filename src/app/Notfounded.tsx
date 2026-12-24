@@ -28,7 +28,7 @@ export default function Notfounded() {
 
       <Link
         href="/"
-        className="inline-flex h-[48px] w-fit max-w-full items-center justify-between gap-3 whitespace-nowrap rounded-[12px] bg-burgundy px-5 py-3.5 text-[13px] font-medium leading-[1.4] tracking-[0.02em] text-cream md:h-[55px] md:w-full md:max-w-[313px] md:pt-[20px] md:pr-[20px] md:pb-[20px] md:pl-[30px] md:text-[15px]"
+        className="inline-flex min-h-[48px] w-full max-w-[313px] items-center justify-between gap-2 rounded-[12px] bg-burgundy px-4 py-3 text-[13px] font-medium leading-[1.4] tracking-[0.02em] text-cream sm:gap-3 sm:px-5 sm:py-3.5 md:h-[55px] md:whitespace-nowrap md:pt-[20px] md:pr-[20px] md:pb-[20px] md:pl-[30px] md:text-[15px]"
       >
         <div>Back to homepage</div>
         <Image
