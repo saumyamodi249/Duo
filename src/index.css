@@ -6,10 +6,12 @@
   --theme-foreground: #171717;
   --theme-hero-text: #ffffff;
   --theme-cream: #f2eddf;
+  --theme-cream-light: #f7f4eb;
   --theme-card-bg: #e9e5d9;
   --theme-burgundy: #75242d;
   --theme-burgundy-dark: #45161b;
   --theme-muted-text: #827e72;
+  --theme-contact-text: #524e44;
   --theme-track-bg: #cdc8b8;
   --theme-divider-faq: #cdc8bd;
   --theme-footer-muted: #d5aaae;
@@ -23,10 +25,12 @@
   --color-foreground: var(--theme-foreground);
   --color-hero-text: var(--theme-hero-text);
   --color-cream: var(--theme-cream);
+  --color-cream-light: var(--theme-cream-light);
   --color-card-bg: var(--theme-card-bg);
   --color-burgundy: var(--theme-burgundy);
   --color-burgundy-dark: var(--theme-burgundy-dark);
   --color-muted-text: var(--theme-muted-text);
+  --color-contact-text: var(--theme-contact-text);
   --color-track-bg: var(--theme-track-bg);
   --color-divider-faq: var(--theme-divider-faq);
   --color-footer-muted: var(--theme-footer-muted);
