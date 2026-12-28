@@ -8,7 +8,7 @@ export function ClientsSaySection() {
         What clients say
       </div>
 
-      <div className="mt-[30px] grid grid-cols-1 gap-[22px] md:mt-10 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-[30px] grid grid-cols-1 gap-[22px] md:mt-10 lg:grid-cols-3">
         {CLIENT_TESTIMONIALS.map((item) => (
           <div
             key={item.id}
@@ -23,7 +23,7 @@ export function ClientsSaySection() {
                 className="h-auto w-7"
               />
 
-              <div className="py-10 text-[18px] font-medium leading-[1.4] tracking-normal text-contact-text md:pt-[56px] md:pb-24 lg:pb-[68px] lg:text-[20px]">
+              <div className="py-10 text-[18px] font-medium leading-[1.4] tracking-normal text-contact-text md:pt-[56px] md:pb-12 lg:pb-[68px] lg:text-[20px]">
                 {item.quote}
               </div>
             </div>

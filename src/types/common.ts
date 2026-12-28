@@ -100,3 +100,11 @@ export interface SalesShopItem {
   address: string;
   image: string;
 }
+
+export interface ScrollProgressBarProps {
+  indicatorRef: React.RefObject<HTMLDivElement | null>;
+  onBarClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+  trackClassName?: string;
+  indicatorClassName?: string;
+  className?: string;
+}

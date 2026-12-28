@@ -11,12 +11,17 @@ export function useBestSellingScroll() {
 
   const handleScroll = () => {
     const el = scrollRef.current;
-    if (!el) return;
+    const indicator = indicatorRef.current;
+    if (!el || !indicator || !indicator.parentElement) return;
     const maxScroll = el.scrollWidth - el.clientWidth;
-    const progress = maxScroll <= 0 ? 0 : (el.scrollLeft / maxScroll) * 100;
-    if (indicatorRef.current) {
-      indicatorRef.current.style.left = `${progress * 0.75}%`;
-    }
+    const ratio =
+      maxScroll <= 0 ? 0 : Math.min(Math.max(el.scrollLeft / maxScroll, 0), 1);
+    const parentWidth = indicator.parentElement.clientWidth;
+    const maxLeftPercent =
+      parentWidth > 0
+        ? ((parentWidth - indicator.clientWidth) / parentWidth) * 100
+        : 0;
+    indicator.style.left = `${ratio * maxLeftPercent}%`;
   };
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {

@@ -30,7 +30,7 @@ export function AllRingsCard({
           </div>
         </div>
 
-        <div className="mt-5 flex flex-nowrap gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-[30px] lg:flex-wrap">
+        <div className="mt-5 flex flex-nowrap gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-[30px] 2xl:flex-wrap">
           {COLLECTION_FILTERS.map((filter, idx) => {
             const isActive = selectedIndex === idx;
             return (

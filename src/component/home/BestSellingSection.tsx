@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RingCard } from "@/component/common/RingCard";
+import { ScrollProgressBar } from "@/component/common/ScrollProgressBar";
 import { useBestSellingScroll } from "@/hooks/useHome";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
 
@@ -60,17 +61,11 @@ export function BestSellingSection() {
         ))}
       </div>
 
-      <div className="pb-5 pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-[60px] lg:pr-[62px]">
-        <div
-          onClick={handleBarClick}
-          className="relative h-[1px] w-full cursor-pointer bg-track-bg"
-        >
-          <div
-            ref={indicatorRef}
-            className="absolute top-0 left-0 h-[1px] w-1/4 bg-burgundy transition-all duration-300 ease-out"
-          />
-        </div>
-      </div>
+      <ScrollProgressBar
+        indicatorRef={indicatorRef}
+        onBarClick={handleBarClick}
+        className="pb-5 pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-[60px] lg:pr-[62px]"
+      />
     </section>
   );
 }

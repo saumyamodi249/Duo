@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ScrollProgressBar } from "@/component/common/ScrollProgressBar";
 import { SALES_SHOPS } from "@/data/collections";
 import { useBestSellingScroll } from "@/hooks/useHome";
 
@@ -17,7 +18,7 @@ export function SalesShopSection() {
 
   return (
     <section className="-mx-2.5 bg-burgundy-dark px-5 py-16 md:px-[42px] md:py-24 lg:px-[60px] lg:py-[120px]">
-      <div className="flex flex-col justify-between gap-[20px] md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-[20px] lg:flex-row lg:items-center">
         <div className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-cream md:text-[40px] lg:text-[48px]">
           Sales shope
         </div>
@@ -44,12 +45,12 @@ export function SalesShopSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className="mt-10 flex cursor-grab select-none gap-4 overflow-x-auto active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:cursor-auto md:grid-cols-2 md:gap-5 md:overflow-visible lg:grid-cols-3"
+        className="mt-10 flex cursor-grab select-none gap-4 overflow-x-auto active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:cursor-auto lg:grid-cols-3 lg:gap-5 lg:overflow-visible"
       >
         {SALES_SHOPS.map((shop) => (
           <div
             key={shop.id}
-            className="flex w-[72vw] flex-none flex-col md:w-auto"
+            className="flex w-[72vw] flex-none flex-col md:w-[45vw] lg:w-auto"
           >
             <div className="aspect-[1.2] w-full overflow-hidden rounded-[8px] bg-burgundy-dark">
               <Image
@@ -72,17 +73,13 @@ export function SalesShopSection() {
         ))}
       </div>
 
-      <div className="mt-10 md:hidden">
-        <div
-          onClick={handleBarClick}
-          className="relative h-[1px] w-full cursor-pointer bg-cream/20"
-        >
-          <div
-            ref={indicatorRef}
-            className="absolute top-0 left-0 h-[1px] w-1/3 bg-cream transition-all duration-300 ease-out"
-          />
-        </div>
-      </div>
+      <ScrollProgressBar
+        indicatorRef={indicatorRef}
+        onBarClick={handleBarClick}
+        trackClassName="bg-cream/20"
+        indicatorClassName="w-1/3 bg-cream"
+        className="mt-10 lg:hidden"
+      />
     </section>
   );
 }
