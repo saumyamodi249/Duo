@@ -1,12 +1,19 @@
 import { Footer } from "@/component/common/Footer";
-import { FindStoreSection } from "@/component/location/FindStoreSection";
 import { HeroSection } from "@/component/location/HeroSection";
+import { Logos } from "@/component/location/Logos";
+import { SearchBar } from "@/component/location/SearchBar";
+import { StoreMap } from "@/component/location/StoreMap";
+import { LocationProvider } from "@/hooks/useFindStore";
 
 export default function LocationPage() {
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-cream p-2.5">
       <HeroSection />
-      <FindStoreSection />
+      <LocationProvider>
+        <SearchBar />
+        <StoreMap />
+        <Logos />
+      </LocationProvider>
       <Footer />
     </main>
   );
