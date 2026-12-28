@@ -2,14 +2,14 @@ import Image from "next/image";
 
 export function StorySection() {
   return (
-    <section className="mx-auto w-full max-w-[1096px] px-2.5 py-[80px] md:px-8 md:py-20 lg:px-0 lg:py-30">
+    <section className="mx-auto w-full max-w-[1096px] px-2.5 py-[80px] md:px-8 md:py-30 lg:px-0">
       <h2 className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[40px] lg:text-[48px]">
         The DUO story began over 200 years ago in Belgium. Today, it blends
         craftsmanship and innovation to create meaningful wedding rings.
       </h2>
 
-      <div className="mt-[30px] flex flex-col-reverse gap-[40px] lg:mt-[60px] lg:flex-row lg:items-start lg:justify-between lg:gap-[30px]">
-        <div className="flex w-full shrink-0 justify-center lg:w-[424px]">
+      <div className="mt-[30px] flex flex-col-reverse gap-[40px] md:mt-[60px] md:flex-row md:items-start md:justify-between md:gap-[30px]">
+        <div className="flex w-full shrink-0 justify-center md:w-[40%] md:max-w-[424px]">
           <Image
             src="/aboutus/workshop.svg"
             alt="DUO historic goldsmith workshop"
@@ -19,7 +19,7 @@ export function StorySection() {
           />
         </div>
 
-        <div className="flex flex-col gap-[30px] lg:max-w-[538px]">
+        <div className="flex flex-1 flex-col gap-[30px] md:max-w-[538px]">
           <p className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark md:text-[20px] lg:text-[24px]">
             Since 1810, generation after generation has continued to refine and
             grow this unique expertise. From silver craftsmanship to gold
@@ -27,7 +27,7 @@ export function StorySection() {
             precision, always guided by a deep respect for detail and quality.
           </p>
 
-          <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text lg:text-[15px]">
+          <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[15px]">
             Today, DUO wedding rings are designed and crafted in Belgium,
             combining traditional artisanal skills with modern techniques. Each
             ring is made from carefully selected 18-carat gold and often set
