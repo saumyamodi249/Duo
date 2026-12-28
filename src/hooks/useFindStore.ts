@@ -3,7 +3,10 @@
 import { createContext, createElement, useContext, useMemo, useState } from "react";
 import { LOCATION_PARTNER_LOGOS, LOCATION_STORES } from "@/data/location";
 import { findMatchingStore } from "@/services/map";
-import type { PartnerLogo, StoreLocation } from "@/types/location";
+import type {
+  LocationContextValue,
+  StoreLocation,
+} from "@/types/location";
 
 const STORES_PER_PAGE = 12;
 export const REGION_FILTERS = [
@@ -20,24 +23,6 @@ const REGION_CITIES: Record<string, string[]> = {
   Flanders: ["Antwerp", "Gent", "Leuven", "Brugge", "Mechelen", "Hasselt", "Kortrijk"],
   Wallonia: ["Liège", "Namur", "Mons", "Waterloo"],
 };
-
-interface LocationContextValue {
-  query: string;
-  setQuery: (value: string) => void;
-  selectedRegion: string;
-  setSelectedRegion: (region: string) => void;
-  activeStore: StoreLocation;
-  setActiveStore: (store: StoreLocation) => void;
-  handleSearch: (e: React.FormEvent) => void;
-  stores: StoreLocation[];
-  paginatedStores: StoreLocation[];
-  currentPage: number;
-  totalPages: number;
-  setCurrentPage: (page: number) => void;
-  handlePrevPage: () => void;
-  handleNextPage: () => void;
-  partnerLogos: PartnerLogo[];
-}
 
 const LocationContext = createContext<LocationContextValue | null>(null);
 

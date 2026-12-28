@@ -17,18 +17,31 @@ export interface PartnerLogo {
   height: number;
 }
 
-export interface StoreSearchBarProps {
+export interface LocationContextValue {
   query: string;
-  onQueryChange: (value: string) => void;
-  onSubmit: (e: React.FormEvent) => void;
-}
-
-export interface StoreMapProps {
-  stores: StoreLocation[];
+  setQuery: (value: string) => void;
+  selectedRegion: string;
+  setSelectedRegion: (region: string) => void;
   activeStore: StoreLocation;
-  onSelectStore: (store: StoreLocation) => void;
+  setActiveStore: (store: StoreLocation) => void;
+  handleSearch: (e: React.FormEvent) => void;
+  stores: StoreLocation[];
+  paginatedStores: StoreLocation[];
+  currentPage: number;
+  totalPages: number;
+  setCurrentPage: (page: number) => void;
+  handlePrevPage: () => void;
+  handleNextPage: () => void;
+  partnerLogos: PartnerLogo[];
 }
 
-export interface PartnerLogoMarqueeProps {
-  logos: PartnerLogo[];
+export interface MapLibs {
+  L: typeof import("leaflet");
+  RL: typeof import("react-leaflet");
+}
+
+export interface MapSyncProps {
+  useMap: typeof import("react-leaflet").useMap;
+  activeStore: StoreLocation;
+  markers: React.MutableRefObject<Record<string, import("leaflet").Marker | null>>;
 }
