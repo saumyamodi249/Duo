@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { RingCard } from "@/component/common/RingCard";
 import { useBestSellingScroll } from "@/hooks/useHome";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
 
@@ -22,9 +24,9 @@ export function BestSellingSection() {
         </div>
 
         <div className="w-full md:w-auto">
-          <button
-            type="button"
-            className="flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked md:w-[325px]"
+          <Link
+            href="/collections"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked md:w-[325px]"
           >
             <div>View all rings</div>
             <Image
@@ -32,9 +34,9 @@ export function BestSellingSection() {
               alt=""
               width={9}
               height={9}
-              className="h-2.5 w-2.5"
+              className="h-2.5 w-2.5 shrink-0"
             />
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -48,44 +50,13 @@ export function BestSellingSection() {
         className="flex cursor-grab select-none gap-5 overflow-x-auto pl-5 pr-5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (
-          <div
+          <RingCard
             key={ring.id}
-            className="flex w-[72vw] flex-none flex-col sm:min-w-[240px] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
-          >
-            <div className="flex aspect-[0.75] items-center justify-center rounded-[8px] bg-card-bg p-6">
-              <Image
-                src={ring.image}
-                alt={ring.name}
-                width={220}
-                height={220}
-                draggable={false}
-                className="h-auto w-full object-contain pointer-events-none"
-              />
-            </div>
-
-            <div className="pt-5 text-[18px] font-medium leading-[1.4] tracking-normal text-burgundy-dark md:text-[20px]">
-              {ring.name}
-            </div>
-            <div className="pt-[10px] text-[16px] font-normal text-body-tracked text-muted-text md:text-[15px]">
-              {ring.price}
-            </div>
-
-            <div className="pt-[30px]">
-              <button
-                type="button"
-                className="flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-burgundy/40 px-[30px] py-[22px] text-[15px] font-medium text-burgundy text-nav-tracked"
-              >
-                <div>Configure</div>
-                <Image
-                  src="/header/arrow-up-right.svg"
-                  alt=""
-                  width={9}
-                  height={9}
-                  className="h-2.5 w-2.5"
-                />
-              </button>
-            </div>
-          </div>
+            name={ring.name}
+            price={ring.price}
+            image={ring.image}
+            className="w-[72vw] flex-none sm:min-w-[240px] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
+          />
         ))}
       </div>
 
