@@ -14,7 +14,7 @@ export function HistorySection() {
 
         {/* Right content column */}
         <div className="flex-1 md:pl-[35px] lg:pl-[120px]">
-          <h2 className="pl-[28px] text-[50px] font-medium leading-none tracking-[-0.01em] text-burgundy-dark md:pl-0 md:text-[56px] lg:text-[74px]">
+          <h2 className="pl-[28px] text-[50px] font-medium text-hero-title text-burgundy-dark md:pl-0 md:text-[56px] lg:text-[74px]">
             Our history
           </h2>
 
@@ -25,13 +25,13 @@ export function HistorySection() {
               <div className="absolute top-[16px] left-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
                 <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
               </div>
-              <div className="mb-[18px] text-[50px] font-medium leading-none tracking-[-0.01em] text-[#A9A497] md:hidden">
+              <div className="mb-[18px] text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
                 1879 - 1810
               </div>
 
               {/* Tablet/Laptop rotated year & dot */}
               <div className="pointer-events-none absolute top-1/2 -left-[145px] hidden -translate-y-1/2 items-center md:flex lg:-left-[340px]">
-                <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium leading-[0.9] tracking-[-0.01em] whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
+                <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
                   1879 - 1810
                 </div>
               </div>
@@ -43,13 +43,13 @@ export function HistorySection() {
 
               <div className="flex flex-col gap-[30px] md:flex-row md:items-center md:justify-between">
                 <div className="flex max-w-[440px] flex-1 flex-col gap-[24px] md:min-w-0 lg:gap-[30px]">
-                  <h3 className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark md:text-[18px] lg:text-[24px]">
+                  <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
                     In the early 19th century, Jean-Baptiste Beheyt opened a
                     silversmith workshop in the picturesque town of Poperinge,
                     laying the foundations of the DUO story.
                   </h3>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     As the workshop gained recognition, Florimond Beheyt
                     expanded the family business by moving to Kortrijk, the
                     commercial centre of the region. There, he took over the
@@ -58,7 +58,7 @@ export function HistorySection() {
                     artisanal heritage.
                   </p>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     This new chapter marked the beginning of a long tradition of
                     craftsmanship, passion, and dedication to creating timeless
                     jewellery pieces.
@@ -90,13 +90,13 @@ export function HistorySection() {
               <div className="absolute top-[16px] left-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
                 <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
               </div>
-              <div className="mb-[18px] text-[50px] font-medium leading-none tracking-[-0.01em] text-[#A9A497] md:hidden">
+              <div className="mb-[18px] text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
                 1920 - 1890
               </div>
 
               {/* Tablet/Laptop rotated year & dot */}
               <div className="pointer-events-none absolute top-1/2 -left-[145px] hidden -translate-y-1/2 items-center md:flex lg:-left-[340px]">
-                <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium leading-[0.9] tracking-[-0.01em] whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
+                <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
                   1920 - 1890
                 </div>
               </div>
@@ -108,13 +108,13 @@ export function HistorySection() {
 
               <div className="flex flex-col gap-[30px] md:flex-row md:items-center md:justify-between">
                 <div className="flex max-w-[440px] flex-1 flex-col gap-[24px] md:min-w-0 lg:gap-[30px]">
-                  <h3 className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark md:text-[18px] lg:text-[24px]">
+                  <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
                     With the arrival of a new generation, the Beheyt family
                     transformed their workshop into a leading name in the
                     jewellery industry.
                   </h3>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     Louis and Émile Beheyt founded the company “Les Frères
                     Beheyt” and helped shape a true golden era for the business.
                     After spending many years in Paris refining his
@@ -125,7 +125,7 @@ export function HistorySection() {
                     jewellery.
                   </p>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     Later, André and Albert Beheyt, sons of Louis, joined the
                     company after completing their training in Germany and Great
                     Britain. Carrying forward the family legacy, they
@@ -189,13 +189,13 @@ export function HistorySection() {
               <div className="absolute top-[16px] left-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
                 <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
               </div>
-              <div className="mb-[18px] text-[50px] font-medium leading-none tracking-[-0.01em] text-[#A9A497] md:hidden">
+              <div className="mb-[18px] text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
                 1968 - 1955
               </div>
 
               {/* Tablet/Laptop rotated year, grey line below dot, and dot */}
               <div className="pointer-events-none absolute top-1/2 -left-[145px] hidden -translate-y-1/2 items-center md:flex lg:-left-[340px]">
-                <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium leading-[0.9] tracking-[-0.01em] whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
+                <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
                   1968 - 1955
                 </div>
               </div>
@@ -208,13 +208,13 @@ export function HistorySection() {
 
               <div className="flex flex-col gap-[30px] md:flex-row md:items-start md:justify-between">
                 <div className="flex max-w-[440px] flex-1 flex-col gap-[24px] md:min-w-0 lg:gap-[30px]">
-                  <h3 className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark md:text-[18px] lg:text-[24px]">
+                  <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
                     A new chapter began with the creation of SPRL Beheyt,
                     strengthening the company’s position in the growing
                     jewellery industry.
                   </h3>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     The Beheyt brothers partnered with Gilbert Sabbe, who took
                     charge of the commercial development of the company.
                     Following the passing of André Beheyt shortly after, Gilbert
@@ -222,7 +222,7 @@ export function HistorySection() {
                     expand its influence.
                   </p>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     As jewellery became one of the most important industries in
                     the Kortrijk region, Beheyt established itself as a market
                     leader in Belgium and Luxembourg. The company focused on
@@ -230,7 +230,7 @@ export function HistorySection() {
                     at the headquarters and through independent workshops.
                   </p>
 
-                  <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+                  <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
                     Over time, Beheyt jewellery reached international markets,
                     with exports extending to the Netherlands, Germany, France,
                     England, Switzerland, the United States, and Africa.

@@ -22,17 +22,17 @@ export function RingCard({
         />
       </div>
 
-      <div className="pt-5 text-[18px] font-medium leading-[1.4] tracking-normal text-burgundy-dark md:text-[20px]">
+      <div className="pt-5 text-[18px] font-medium text-card-title text-burgundy-dark md:text-[20px]">
         {name}
       </div>
-      <div className="pt-2.5 text-[16px] font-normal text-body-tracked text-muted-text sm:text-[16px] md:text-[15px]">
+      <div className="pt-2.5 text-[16px] font-normal text-body text-muted-text sm:text-[16px] md:text-[15px]">
         {price}
       </div>
 
       <div className="pt-[30px]">
         <button
           type="button"
-          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-[12px] border border-burgundy/40 px-[30px] py-[22px] text-center text-[16px] font-normal text-burgundy text-nav-tracked transition-colors hover:border-burgundy md:justify-between md:text-left md:text-[15px]"
+          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-[12px] border border-burgundy/40 px-[30px] py-[22px] text-center text-[16px] font-normal text-burgundy text-nav-btn transition-colors hover:border-burgundy md:justify-between md:text-left md:text-[15px]"
         >
           <div>{buttonLabel}</div>
           {buttonIcon ?? (

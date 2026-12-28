@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="-mx-2.5 -mb-2.5 bg-burgundy px-5 pt-16 pb-10 text-cream md:px-8 md:pt-16 md:pb-10 lg:px-[60px] lg:pt-20 lg:pb-12">
       <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-0">
-        <div className="flex flex-col gap-5 self-start text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-hero-text md:text-[28px] lg:max-w-[300px] lg:text-[32px]">
+        <div className="flex flex-col gap-5 self-start text-[24px] font-medium text-section-title text-hero-text md:text-[28px] lg:max-w-[300px] lg:text-[32px]">
           The perfect ring
           <br className="hidden lg:inline" /> to say yes.
         </div>

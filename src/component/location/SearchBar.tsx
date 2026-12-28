@@ -8,7 +8,7 @@ export function SearchBar() {
 
   return (
     <div className="hidden lg:block">
-      <h2 className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[40px] lg:text-[48px]">
+      <h2 className="text-[32px] font-medium text-section-title text-burgundy-dark md:text-[40px] lg:text-[48px]">
         Find a store
       </h2>
 

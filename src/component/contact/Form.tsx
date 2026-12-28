@@ -14,7 +14,7 @@ export function Form() {
       <div className="flex flex-col justify-between gap-10 md:gap-12 lg:flex-row lg:gap-0">
         {/* Left: 30% */}
         <div className="w-full lg:w-[50%]">
-          <div className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[42px] lg:text-[48px]">
+          <div className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[42px] lg:text-[48px]">
             Infos contact
           </div>
 
@@ -41,7 +41,7 @@ export function Form() {
         >
           <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
+              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 First Name
               </div>
               <input
@@ -54,7 +54,7 @@ export function Form() {
             </div>
 
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
+              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Last Name
               </div>
               <input
@@ -69,7 +69,7 @@ export function Form() {
 
           <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
+              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Email
               </div>
               <input
@@ -82,7 +82,7 @@ export function Form() {
             </div>
 
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
+              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Phone
               </div>
               <input
@@ -96,7 +96,7 @@ export function Form() {
           </div>
 
           <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-            <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
+            <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
               Sujets
             </div>
             <SelectMenu
@@ -110,7 +110,7 @@ export function Form() {
           </div>
 
           <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-            <div className="text-[11px] font-medium leading-[1.5] tracking-[0.15em] uppercase text-burgundy">
+            <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
               Message
             </div>
             <textarea
@@ -159,7 +159,7 @@ export function Form() {
           <div className="pt-2 md:pt-1 lg:pt-0">
             <button
               type="submit"
-              className="inline-flex w-full max-w-[350px] cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-tracked text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-[260px] md:whitespace-nowrap md:px-[30px] md:py-[22px] md:text-[15px]"
+              className="inline-flex w-full max-w-[350px] cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-[260px] md:whitespace-nowrap md:px-[30px] md:py-[22px] md:text-[15px]"
             >
               <div>Send your message</div>
               <Image

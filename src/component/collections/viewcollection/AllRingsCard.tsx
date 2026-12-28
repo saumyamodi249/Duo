@@ -53,7 +53,7 @@ export function AllRingsCard({
       {/* Filter Bar */}
       <div className="px-2.5 pt-12 md:px-8 md:pt-20 lg:px-[50px] lg:pt-30">
         <div className="flex items-center justify-between gap-4">
-          <div className="text-[20px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark md:text-[24px]">
+          <div className="text-[20px] font-medium text-subheading text-burgundy-dark md:text-[24px]">
             Choose a collections
           </div>
           <div className="text-[12px] font-normal text-muted-text">

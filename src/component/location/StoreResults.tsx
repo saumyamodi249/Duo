@@ -25,7 +25,7 @@ export function StoreResults() {
   return (
     <div className="lg:pt-[30px]">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-[24px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark">
+        <h3 className="text-[24px] font-medium text-subheading text-burgundy-dark">
           Results
         </h3>
         <div className="text-[16px] font-normal text-muted-text lg:text-[14px]">
@@ -112,11 +112,11 @@ export function StoreResults() {
                 />
               </div>
 
-              <div className="text-[18px] font-medium leading-[1.4] tracking-normal text-burgundy-dark lg:text-[20px]">
+              <div className="text-[18px] font-medium text-card-title text-burgundy-dark lg:text-[20px]">
                 {store.name}
               </div>
 
-              <div className="mt-2.5 text-[18px] font-extralight leading-[1.4] tracking-[0.02em] text-muted-text lg:mt-[60px] lg:text-[15px]">
+              <div className="mt-2.5 text-[18px] font-extralight text-body text-muted-text lg:mt-[60px] lg:text-[15px]">
                 <div>{store.address}</div>
                 <div className="hidden lg:block">
                   {store.phone} &bull; {store.email}

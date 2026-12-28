@@ -7,7 +7,7 @@ export function FindStoreSection() {
   return (
     <section className="w-full pt-20 md:pt-28 lg:pt-40">
       <div className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/home/FindStoreSection/find-store-bg.svg')] bg-cover bg-center pt-[45px] pb-[40px] text-hero-text">
-        <div className="px-2.5 text-center text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-hero-text md:text-[28px] lg:text-[32px]">
+        <div className="px-2.5 text-center text-[24px] font-medium text-section-title text-hero-text md:text-[28px] lg:text-[32px]">
           Find a store near you
         </div>
 
@@ -32,7 +32,7 @@ export function FindStoreSection() {
         <div className="flex w-full justify-center px-2.5">
           <button
             type="button"
-            className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-cream px-[30px] py-[22px] text-[15px] font-medium text-nav-tracked text-burgundy md:w-[313px]"
+            className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-cream px-[30px] py-[22px] text-[15px] font-medium text-nav-btn text-burgundy md:w-[313px]"
           >
             <div>Find a store</div>
             <Image

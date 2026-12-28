@@ -69,14 +69,54 @@ body {
   font-family: "PP Neue Montreal", var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-.text-body-tracked {
+@utility text-hero-title {
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@utility text-section-title {
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+@utility text-subheading {
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+@utility text-card-title {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+@utility text-body {
   line-height: 1.4;
   letter-spacing: 0.02em;
 }
 
-.text-nav-tracked {
+@utility text-nav-btn {
   line-height: 1;
   letter-spacing: 0.02em;
+}
+
+@utility text-year-display {
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+@utility text-form-label {
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+}
+
+@utility text-collection-title {
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+@utility text-collection-display {
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 
 @keyframes marquee-ltr {

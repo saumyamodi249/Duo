@@ -15,7 +15,7 @@ export function HeroSectionCard() {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between py-1 md:block md:py-0">
-        <div className="px-1 text-[14px] font-medium text-nav-tracked sm:text-[15px] md:mt-[14.5px] md:px-2">
+        <div className="px-1 text-[14px] font-medium text-nav-btn sm:text-[15px] md:mt-[14.5px] md:px-2">
           Our latest 2026
           <br />
           Collection
@@ -23,7 +23,7 @@ export function HeroSectionCard() {
 
         <Link
           href="/collections"
-          className="mt-3 flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3 text-[13px] font-medium text-cream text-nav-tracked sm:px-5 sm:py-[13.5px] sm:text-[14px] md:mt-[18.5px]"
+          className="mt-3 flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3 text-[13px] font-medium text-cream text-nav-btn sm:px-5 sm:py-[13.5px] sm:text-[14px] md:mt-[18.5px]"
         >
           <div>Discover</div>
           <Image

@@ -14,10 +14,10 @@ export function HeroSection() {
               <div className="hidden text-[18px] font-medium leading-[1.4] text-hero-text md:block lg:text-[20px]">
                 Made in Belgium
               </div>
-              <h1 className="text-[50px] font-medium leading-none tracking-[-0.01em] text-hero-text md:text-[52px] lg:text-[74px]">
+              <h1 className="text-[50px] font-medium text-hero-title text-hero-text md:text-[52px] lg:text-[74px]">
                 The perfect wedding ring to say yes!
               </h1>
-              <p className="text-[18px] font-normal text-body-tracked text-hero-text lg:text-[20px]">
+              <p className="text-[18px] font-normal text-body text-hero-text lg:text-[20px]">
                 Create rings that reflect who you are,
                 <br className="hidden md:inline" /> at the heart of your story.
               </p>
@@ -25,7 +25,7 @@ export function HeroSection() {
 
             <button
               type="button"
-              className="mt-[30px] flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-cream px-5 py-4 text-[15px] font-medium text-body-tracked text-burgundy md:w-[260px] lg:hidden"
+              className="mt-[30px] flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-cream px-5 py-4 text-[15px] font-medium text-body text-burgundy md:w-[260px] lg:hidden"
             >
               <div>Start my creation</div>
               <Image

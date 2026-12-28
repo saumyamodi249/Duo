@@ -8,11 +8,11 @@ export function ConfiguratorSection() {
           {/* TEXT SECTION */}
           <div className="flex w-full flex-col justify-between px-4 py-6 md:px-8 md:py-8 lg:w-1/2 lg:flex-1 lg:py-10 lg:pl-10 lg:pr-0">
             <div>
-              <div className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-cream md:text-[40px] lg:text-[48px]">
+              <div className="text-[32px] font-medium text-section-title text-cream md:text-[40px] lg:text-[48px]">
                 Design your custom ring with our 3D Configurator
               </div>
 
-              <div className="pt-4 text-[16px] font-normal text-body-tracked text-rose-soft md:pt-5 md:text-[18px] lg:text-[20px]">
+              <div className="pt-4 text-[16px] font-normal text-body text-rose-soft md:pt-5 md:text-[18px] lg:text-[20px]">
                 Create your ring to your exact specifications. Design your ring
                 in 5 simple steps, then book an appointment with one of our
                 retailers to discuss it.

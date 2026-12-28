@@ -81,14 +81,14 @@ export function StorySection() {
 
         {/* Center content */}
         <div className="relative z-10 mx-auto flex w-full max-w-[800px] flex-col items-center gap-8 text-center md:gap-10">
-          <div className="text-[32px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[40px] lg:text-[48px]">
+          <div className="text-[32px] font-medium text-section-title text-burgundy-dark md:text-[40px] lg:text-[48px]">
             Over 200 years of jewelry expertise to craft your wedding
           </div>
 
           <div className="w-full md:w-auto">
             <button
               type="button"
-              className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-burgundy px-[30px] py-[20px] text-[15px] font-medium text-nav-tracked text-cream md:w-[340px]"
+              className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-burgundy px-[30px] py-[20px] text-[15px] font-medium text-nav-btn text-cream md:w-[340px]"
             >
               <div>Discover our story</div>
               <Image

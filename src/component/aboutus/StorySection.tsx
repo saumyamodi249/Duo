@@ -3,7 +3,7 @@ import Image from "next/image";
 export function StorySection() {
   return (
     <section className="mx-auto w-full max-w-[1096px] px-2.5 py-[80px] md:px-8 md:py-30 lg:px-0">
-      <h2 className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[38px] lg:text-[48px]">
+      <h2 className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[38px] lg:text-[48px]">
         The DUO story began over 200 years ago in Belgium. Today, it blends
         craftsmanship and innovation to create meaningful wedding rings.
       </h2>
@@ -20,14 +20,14 @@ export function StorySection() {
         </div>
 
         <div className="flex flex-1 flex-col gap-[24px] md:max-w-[538px] lg:gap-[30px]">
-          <p className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark md:text-[19px] lg:text-[24px]">
+          <p className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[19px] lg:text-[24px]">
             Since 1810, generation after generation has continued to refine and
             grow this unique expertise. From silver craftsmanship to gold
             jewellery, the family’s know-how has been passed down with care and
             precision, always guided by a deep respect for detail and quality.
           </p>
 
-          <p className="text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text md:text-[14px] lg:text-[15px]">
+          <p className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]">
             Today, DUO wedding rings are designed and crafted in Belgium,
             combining traditional artisanal skills with modern techniques. Each
             ring is made from carefully selected 18-carat gold and often set

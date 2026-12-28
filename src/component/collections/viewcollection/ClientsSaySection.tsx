@@ -4,7 +4,7 @@ import { CLIENT_TESTIMONIALS } from "@/data/collections";
 export function ClientsSaySection() {
   return (
     <section className="w-full px-2.5 pt-20 pb-16 md:px-8 md:pt-28 md:pb-20 lg:px-[50px] lg:pt-[237px] lg:pb-[120px]">
-      <div className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[40px] lg:text-[48px]">
+      <div className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[40px] lg:text-[48px]">
         What clients say
       </div>
 
@@ -23,7 +23,7 @@ export function ClientsSaySection() {
                 className="h-auto w-7"
               />
 
-              <div className="py-10 text-[18px] font-medium leading-[1.4] tracking-normal text-contact-text md:pt-[56px] md:pb-12 lg:pb-[68px] lg:text-[20px]">
+              <div className="py-10 text-[18px] font-medium text-card-title text-contact-text md:pt-[56px] md:pb-12 lg:pb-[68px] lg:text-[20px]">
                 {item.quote}
               </div>
             </div>
@@ -44,10 +44,10 @@ export function ClientsSaySection() {
               )}
 
               <div className="flex flex-col">
-                <div className="text-[18px] font-medium leading-[1.4] tracking-normal text-burgundy-dark lg:text-[20px]">
+                <div className="text-[18px] font-medium text-card-title text-burgundy-dark lg:text-[20px]">
                   {item.name}
                 </div>
-                <div className="pt-[10px] text-[16px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text lg:text-[15px]">
+                <div className="pt-[10px] text-[16px] font-normal text-body text-muted-text lg:text-[15px]">
                   {item.city}
                 </div>
               </div>

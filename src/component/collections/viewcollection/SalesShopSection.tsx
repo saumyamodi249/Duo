@@ -19,13 +19,13 @@ export function SalesShopSection() {
   return (
     <section className="-mx-2.5 bg-burgundy-dark px-5 py-16 md:px-[42px] md:py-24 lg:px-[60px] lg:py-[120px]">
       <div className="flex flex-col justify-between gap-[20px] lg:flex-row lg:items-center">
-        <div className="text-[36px] font-medium leading-[1.1] tracking-[-0.01em] text-cream md:text-[40px] lg:text-[48px]">
+        <div className="text-[36px] font-medium text-section-title text-cream md:text-[40px] lg:text-[48px]">
           Sales shope
         </div>
 
         <button
           type="button"
-          className="inline-flex w-full max-w-[313px] cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rose-border py-[22px] pr-[20px] pl-[30px] text-[16px] font-medium text-cream text-nav-tracked md:w-[313px] md:py-[20px] md:text-[13px]"
+          className="inline-flex w-full max-w-[313px] cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rose-border py-[22px] pr-[20px] pl-[30px] text-[16px] font-medium text-cream text-nav-btn md:w-[313px] md:py-[20px] md:text-[13px]"
         >
           <div>Find a store</div>
           <Image
@@ -66,7 +66,7 @@ export function SalesShopSection() {
             <div className="pt-5 text-[18px] font-medium leading-[1.4] text-cream md:text-[20px]">
               {shop.name}
             </div>
-            <div className="pt-2.5 text-[16px] font-normal text-body-tracked text-footer-muted lg:text-[15px]">
+            <div className="pt-2.5 text-[16px] font-normal text-body text-footer-muted lg:text-[15px]">
               {shop.address}
             </div>
           </div>

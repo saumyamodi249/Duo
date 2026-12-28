@@ -12,7 +12,7 @@ export function QuoteSection() {
           className="h-auto w-[48px] md:w-[64px] lg:w-[78px]"
         />
 
-        <div className="max-w-[851px] text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[36px] lg:text-[48px]">
+        <div className="max-w-[851px] text-[24px] font-medium text-section-title text-burgundy-dark md:text-[36px] lg:text-[48px]">
        What we have once enjoyed we can never lose. All that we love deeply becomes a part of us.
         </div>
       </div>

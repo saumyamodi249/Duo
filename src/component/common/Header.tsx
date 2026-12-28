@@ -49,7 +49,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
         </Link>
 
         {/* Navigation */}
-        <nav className="relative z-10 hidden select-none items-center pt-[11px] pb-[15px] text-[15px] font-medium text-nav-tracked lg:flex lg:gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:gap-10">
+        <nav className="relative z-10 hidden select-none items-center pt-[11px] pb-[15px] text-[15px] font-medium text-nav-btn lg:flex lg:gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:gap-10">
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.href, item.hasDropdown);
             const desktopLinkClass = `cursor-pointer ${
@@ -114,7 +114,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
             <button
               type="button"
               onClick={cycleLanguage}
-              className="flex cursor-pointer items-center gap-1 py-[12.79px] text-[15px] font-medium text-nav-tracked"
+              className="flex cursor-pointer items-center gap-1 py-[12.79px] text-[15px] font-medium text-nav-btn"
             >
               <div>{language}</div>
               <LuChevronDown size={14} />
@@ -123,7 +123,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
           <button
             type="button"
-            className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[15px] font-medium text-body-tracked lg:flex lg:w-[210px] ${
+            className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[15px] font-medium text-body lg:flex lg:w-[210px] ${
               isLight ? "bg-burgundy text-cream" : "bg-cream text-burgundy"
             }`}
           >

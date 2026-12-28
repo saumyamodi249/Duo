@@ -20,14 +20,14 @@ export function BestSellingSection() {
   return (
     <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
       <div className="flex flex-col justify-between gap-[20px] pl-2.5 pr-2.5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px]">
-        <div className="text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[28px] lg:text-[32px]">
+        <div className="text-[24px] font-medium text-section-title text-burgundy-dark md:text-[28px] lg:text-[32px]">
           Best sellers
         </div>
 
         <div className="w-full md:w-auto">
           <Link
             href="/collections"
-            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-tracked md:w-[325px]"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-btn md:w-[325px]"
           >
             <div>View all rings</div>
             <Image
