@@ -8,7 +8,7 @@ export function Logos() {
   const repeatedLogos = Array.from({ length: 4 }, () => partnerLogos).flat();
 
   return (
-    <div className="-mx-2.5 overflow-hidden select-none md:-mx-8 lg:-mx-[50px]">
+    <div className="-mx-2.5 hidden overflow-hidden select-none md:-mx-8 lg:-mx-[50px] lg:block">
       <div className="flex w-max animate-marquee-ltr items-center gap-[69px] py-5">
         {repeatedLogos.map((logo, idx) => (
           <Image

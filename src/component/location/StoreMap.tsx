@@ -44,8 +44,16 @@ function MapSync({
   }, [map]);
 
   useEffect(() => {
-    if (!Number.isFinite(activeStore?.lat) || !Number.isFinite(activeStore?.lng))
+    const container = map.getContainer();
+    if (
+      !container ||
+      container.clientWidth === 0 ||
+      container.clientHeight === 0 ||
+      !Number.isFinite(activeStore?.lat) ||
+      !Number.isFinite(activeStore?.lng)
+    ) {
       return;
+    }
     map.flyTo([activeStore.lat, activeStore.lng], map.getZoom(), {
       duration: 0.6,
     });
@@ -59,9 +67,19 @@ export function StoreMap() {
   const { stores, activeStore, setActiveStore } = useFindStore();
   const markers = useRef<Record<string, L.Marker | null>>({});
   const [libs, setLibs] = useState<MapLibs | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
   const mapKey = useId();
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) return;
     let active = true;
     Promise.all([import("leaflet"), import("react-leaflet")]).then(
       ([leaflet, RL]) => {
@@ -72,11 +90,13 @@ export function StoreMap() {
       active = false;
       setLibs(null);
     };
-  }, []);
+  }, [isDesktop]);
+
+  if (!isDesktop) return null;
 
   if (!libs) {
     return (
-      <div className="h-[300px] w-full rounded-[12px] bg-[#EAE4D7] md:h-[400px] lg:h-[480px]" />
+      <div className="hidden h-[300px] w-full rounded-[12px] bg-[#EAE4D7] md:h-[400px] lg:block lg:h-[480px]" />
     );
   }
 
@@ -85,7 +105,7 @@ export function StoreMap() {
   const defaultIcon = createPinIcon(libs.L, false);
 
   return (
-    <div className="relative h-[300px] w-full overflow-hidden rounded-[12px] bg-[#EAE4D7] md:h-[400px] lg:h-[480px]">
+    <div className="relative hidden h-[300px] w-full overflow-hidden rounded-[12px] bg-[#EAE4D7] md:h-[400px] lg:block lg:h-[480px]">
       <MapContainer
         key={mapKey}
         center={DEFAULT_MAP_CENTER}
