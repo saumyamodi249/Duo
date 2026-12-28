@@ -51,11 +51,11 @@ export function CollectionCircle({
                   </div>
                 )}
                 {isActive ? (
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-burgundy bg-cream-light">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-burgundy bg-cream-light ring-[10px] ring-cream-light">
                     <div className="h-2 w-2 rounded-full bg-burgundy" />
                   </div>
                 ) : (
-                  <div className="h-2 w-2 rounded-full bg-muted-text transition-colors group-hover:bg-burgundy" />
+                  <div className="h-2 w-2 rounded-full bg-muted-text ring-[6px] ring-cream-light transition-colors group-hover:bg-burgundy" />
                 )}
               </button>
             </div>
