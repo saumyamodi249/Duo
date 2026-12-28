@@ -43,6 +43,20 @@ export interface CollectionItem {
   image: string;
 }
 
+export interface CollectionsOverlayProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export interface CollectionHeroSectionProps {
+  activeIndex?: number;
+  activeItem?: CollectionItem;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onSelect?: (index: number) => void;
+  onClose?: () => void;
+}
+
 export interface CollectionCircleProps {
   activeIndex: number;
   activeItem: CollectionItem;
@@ -92,6 +106,7 @@ export interface CollectionListProps {
   activeItem: CollectionItem;
   onPrev: () => void;
   onNext: () => void;
+  onClose?: () => void;
 }
 
 export interface SalesShopItem {
