@@ -8,7 +8,6 @@ export function CollectionList({
   activeItem,
   onPrev,
   onNext,
-  onClose,
 }: CollectionListProps) {
   return (
     <div className="flex w-full flex-col items-center gap-[30px] md:h-full md:items-end md:justify-between">
@@ -42,7 +41,6 @@ export function CollectionList({
           href={`/collections/${encodeURIComponent(
             activeItem.name.toLowerCase().replace(/\s+/g, "-")
           )}`}
-          onClick={onClose}
           className="mt-[30px] inline-flex cursor-pointer items-center gap-[20px] whitespace-nowrap border-b border-burgundy/40 pb-1.5 text-[13px] font-medium leading-[1.4] tracking-[0.02em] text-burgundy lg:gap-[30px]"
         >
           <div>View collection</div>

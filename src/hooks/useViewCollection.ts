@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { COLLECTION_FILTERS } from "@/data/collections";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
 
+const MOBILE_PAGE_SIZE = 6;
+
 function formatCollectionTitle(slug: string): string {
   const decoded = decodeURIComponent(slug).replace(/-/g, " ").trim();
   if (!decoded) return "Silver Heart";
@@ -18,6 +20,7 @@ export function useViewCollection(collectionSlug: string) {
   const initialIndex = matchedIdx >= 0 ? matchedIdx : 0;
 
   const [selectedIndex, setSelectedIndex] = useState<number>(initialIndex);
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const selectedFilter = COLLECTION_FILTERS[selectedIndex] ?? "All";
 
   const rings = useMemo(() => {
@@ -31,6 +34,27 @@ export function useViewCollection(collectionSlug: string) {
     return filtered.length > 0 ? filtered : BEST_SELLING_RINGS;
   }, [selectedFilter, selectedIndex, initialIndex]);
 
+  const totalPages = Math.max(1, Math.ceil(rings.length / MOBILE_PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const mobileRings = useMemo(() => {
+    const start = (safePage - 1) * MOBILE_PAGE_SIZE;
+    return rings.slice(start, start + MOBILE_PAGE_SIZE);
+  }, [rings, safePage]);
+
+  const handleSelectFilter = (index: number) => {
+    setSelectedIndex(index);
+    setCurrentPage(1);
+  };
+
+  const handlePrevPage = () => {
+    setCurrentPage((prev) => Math.max(1, prev - 1));
+  };
+
+  const handleNextPage = () => {
+    setCurrentPage((prev) => Math.min(totalPages, prev + 1));
+  };
+
   const titleName =
     selectedFilter === "All"
       ? defaultTitle
@@ -40,7 +64,13 @@ export function useViewCollection(collectionSlug: string) {
     titleName,
     selectedIndex,
     selectedFilter,
-    setSelectedIndex,
+    setSelectedIndex: handleSelectFilter,
     rings,
+    mobileRings,
+    currentPage: safePage,
+    totalPages,
+    setCurrentPage,
+    handlePrevPage,
+    handleNextPage,
   };
 }

@@ -1,12 +1,11 @@
 "use client";
 
 import { useCollection } from "@/hooks/useCollection";
-import type { CollectionHeroSectionProps } from "@/types/common";
 import { CollectionCircle } from "./CollectionCircle";
 import { CollectionList } from "./CollectionList";
 import { ExploreOurCollections } from "./ExploreOurCollections";
 
-export function CollectionHeroSection({ onClose }: CollectionHeroSectionProps) {
+export function CollectionHeroSection() {
   const { activeIndex, activeItem, handlePrev, handleNext, handleSelect } =
     useCollection();
 
@@ -24,7 +23,6 @@ export function CollectionHeroSection({ onClose }: CollectionHeroSectionProps) {
         activeItem={activeItem}
         onPrev={handlePrev}
         onNext={handleNext}
-        onClose={onClose}
       />
     </div>
   );
