@@ -1,4 +1,4 @@
-import type { CollectionItem } from "@/types/common";
+import type { ClientTestimonial, CollectionItem } from "@/types/common";
 
 export const COLLECTION_ITEMS: CollectionItem[] = [
   { id: "col-1", name: "Silver Heart 658", image: "/rings/ring-1.svg" },
@@ -59,3 +59,43 @@ export const LABEL_OFFSETS = [
   "bottom-2 right-5",
   "bottom-4 right-4",
 ] as const;
+
+export const COLLECTION_FILTERS = [
+  "All",
+  "Silver heart",
+  "Perlé",
+  "Romance",
+  "Vintage",
+  "Classic",
+  "Contemporain",
+  "Artisanal",
+  "Brillant",
+  "Bicolore",
+  "Marked by love",
+  "Steals your heart",
+  "Steals your heart",
+] as const;
+
+export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
+  {
+    id: "client-1",
+    quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam placerat neque magna. Donec cursus luctus diam tincidunt congue. Fusce in nulla ut quam egestas viverra non varius ante. Aenean porta scelerisque porta. Cras vel neque ante.",
+    name: "Pierre-Germain Marlier",
+    city: "Bruxelles",
+    initials: "PG",
+  },
+  {
+    id: "client-2",
+    quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam placerat neque magna. Donec cursus luctus diam tincidunt congue. Fusce in nulla ut quam egestas viverra non varius ante. Aenean porta scelerisque porta. Cras vel neque ante.",
+    name: "Lucie Tel",
+    city: "Namur",
+    initials: "LT",
+  },
+  {
+    id: "client-3",
+    quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam placerat neque magna. Donec cursus luctus diam tincidunt congue. Fusce in nulla ut quam egestas viverra non varius ante. Aenean porta scelerisque porta. Cras vel neque ante.",
+    name: "Antoine Jude",
+    city: "Tournai",
+    initials: "AJ",
+  },
+];
