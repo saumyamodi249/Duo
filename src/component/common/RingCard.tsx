@@ -11,7 +11,7 @@ export function RingCard({
 }: RingCardProps) {
   return (
     <div className={`flex flex-col ${className}`}>
-      <div className="flex aspect-[0.75] items-center justify-center rounded-[8px] bg-card-bg p-6">
+      <div className="flex aspect-[0.75] items-center justify-center rounded-[4px] bg-card-bg p-3 sm:p-6 lg:rounded-[8px]">
         <Image
           src={image}
           alt={name}
@@ -25,14 +25,14 @@ export function RingCard({
       <div className="pt-5 text-[18px] font-medium leading-[1.4] tracking-normal text-burgundy-dark md:text-[20px]">
         {name}
       </div>
-      <div className="pt-[10px] text-[16px] font-normal text-body-tracked text-muted-text md:text-[15px]">
+      <div className="pt-2.5 text-[16px] font-normal text-body-tracked text-muted-text sm:text-[16px] md:text-[15px]">
         {price}
       </div>
 
       <div className="pt-[30px]">
         <button
           type="button"
-          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-burgundy/40 px-5 py-4 text-[14px] font-medium text-burgundy text-nav-tracked transition-colors hover:border-burgundy md:px-[30px] md:py-[22px] md:text-[15px]"
+          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-[12px] border border-burgundy/40 px-[30px] py-[22px] text-center text-[16px] font-normal text-burgundy text-nav-tracked transition-colors hover:border-burgundy md:justify-between md:text-left md:text-[15px]"
         >
           <div>{buttonLabel}</div>
           {buttonIcon ?? (

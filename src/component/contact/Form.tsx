@@ -10,7 +10,7 @@ export function Form() {
     useContactForm();
 
   return (
-    <section className="w-full bg-cream-light px-[9.5px] py-20 md:px-8 md:py-24 lg:px-[51px] lg:py-30">
+    <section className="w-full bg-cream-light px-2.5 py-20 md:px-8 md:py-24 lg:px-[51px] lg:py-30">
       <div className="flex flex-col justify-between gap-10 md:gap-12 lg:flex-row lg:gap-0">
         {/* Left: 30% */}
         <div className="w-full lg:w-[50%]">

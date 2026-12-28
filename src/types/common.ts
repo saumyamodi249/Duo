@@ -1,3 +1,5 @@
+import type { BestSellerRing } from "@/types/home";
+
 export interface NavItem {
   label: string;
   href?: string;
@@ -6,12 +8,6 @@ export interface NavItem {
 
 export interface HeaderProps {
   variant?: "dark" | "light";
-  language?: string;
-  isCollectionsOpen?: boolean;
-  isMobileMenuOpen?: boolean;
-  onToggleCollections?: () => void;
-  onToggleMobileMenu?: () => void;
-  onCycleLanguage?: () => void;
 }
 
 export interface FooterItem {
@@ -47,10 +43,6 @@ export interface CollectionItem {
   image: string;
 }
 
-export interface CollectionHeroSectionProps {
-  onClose?: () => void;
-}
-
 export interface CollectionCircleProps {
   activeIndex: number;
   activeItem: CollectionItem;
@@ -76,14 +68,15 @@ export interface ViewCollectionTitleProps {
 }
 
 export interface AllRingsCardProps {
-  rings: {
-    id: string;
-    name: string;
-    price: string;
-    image: string;
-  }[];
+  rings: BestSellerRing[];
+  mobileRings: BestSellerRing[];
   selectedIndex: number;
   onSelectFilter: (index: number) => void;
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  onPrevPage: () => void;
+  onNextPage: () => void;
 }
 
 export interface ClientTestimonial {
@@ -92,13 +85,13 @@ export interface ClientTestimonial {
   name: string;
   city: string;
   initials: string;
+  avatar?: string;
 }
 
 export interface CollectionListProps {
   activeItem: CollectionItem;
   onPrev: () => void;
   onNext: () => void;
-  onClose?: () => void;
 }
 
 export interface SalesShopItem {
