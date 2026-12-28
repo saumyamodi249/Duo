@@ -77,7 +77,6 @@ export const COLLECTION_FILTERS = [
   "Bicolore",
   "Marked by love",
   "Steals your heart",
-  "Steals your heart",
 ] as const;
 
 export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [

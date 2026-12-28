@@ -1,8 +1,18 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { LuArrowLeft, LuArrowRight, LuShoppingBag } from "react-icons/lu";
 import { RingCard } from "@/component/common/RingCard";
 import { COLLECTION_FILTERS } from "@/data/collections";
+import { pagination4 } from "@/services/pagination";
+import {
+  attachHorizontalWheelScroll,
+  beginHorizontalDrag,
+  createInitialDragState,
+  endHorizontalDrag,
+  moveHorizontalDrag,
+} from "@/services/scroll";
 import type { AllRingsCardProps } from "@/types/common";
-import { pagination4 } from "@/utils/pagination";
 
 export function AllRingsCard({
   rings,
@@ -16,6 +26,28 @@ export function AllRingsCard({
   onNextPage,
 }: AllRingsCardProps) {
   const paginationItems = pagination4(currentPage, totalPages);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef(createInitialDragState());
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    return attachHorizontalWheelScroll(el);
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollRef.current) return;
+    beginHorizontalDrag(scrollRef.current, e.pageX, dragState.current);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollRef.current) return;
+    moveHorizontalDrag(scrollRef.current, e.pageX, dragState.current);
+  };
+
+  const handleMouseUpOrLeave = () => {
+    endHorizontalDrag(dragState.current);
+  };
 
   return (
     <>
@@ -30,14 +62,24 @@ export function AllRingsCard({
           </div>
         </div>
 
-        <div className="mt-5 flex flex-nowrap gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-[30px] 2xl:flex-wrap">
+        <div
+          ref={scrollRef}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUpOrLeave}
+          onMouseLeave={handleMouseUpOrLeave}
+          className="mt-5 flex flex-nowrap gap-2.5 overflow-x-auto select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-[30px]"
+        >
           {COLLECTION_FILTERS.map((filter, idx) => {
             const isActive = selectedIndex === idx;
             return (
               <button
                 key={`${filter}-${idx}`}
                 type="button"
-                onClick={() => onSelectFilter(idx)}
+                onClick={() => {
+                  if (dragState.current.moved) return;
+                  onSelectFilter(idx);
+                }}
                 aria-pressed={isActive}
                 className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border-[0.5px] px-[30px] py-[22px] text-[16px] font-normal leading-[1.5] tracking-[0.02em] transition-colors lg:py-[14px] lg:px-[17.5px] lg:text-[12px] lg:font-medium lg:leading-none lg:tracking-normal ${
                   isActive
