@@ -149,6 +149,81 @@ export function HistorySection() {
               />
             </div>
           </div>
+
+          {/* Third history item: 1968 - 1955 */}
+          <div className="relative py-12 lg:py-30">
+            <div className="mb-6 flex items-center gap-4 lg:mb-0">
+              <div className="text-[48px] font-medium leading-[0.9] tracking-[-0.01em] text-[#A9A497] lg:hidden">
+                1968 - 1955
+              </div>
+            </div>
+
+            <div className="pointer-events-none absolute top-1/2 -left-[340px] hidden -translate-y-1/2 items-center lg:flex">
+              <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[120px] font-medium leading-[0.9] tracking-[-0.01em] whitespace-nowrap text-[#A9A497] select-none">
+                1968 - 1955
+              </div>
+            </div>
+
+            <div className="absolute top-1/2 bottom-0 -left-[170px] hidden border-l border-track-bg lg:block" />
+
+            <div className="absolute top-1/2 -left-[179px] hidden -translate-y-1/2 lg:flex">
+              <div className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream">
+                <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-[30px] lg:flex-row lg:items-start lg:justify-between">
+              <div className="flex max-w-[440px] flex-col gap-[30px]">
+                <h3 className="text-[20px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark lg:text-[24px]">
+                  A new chapter began with the creation of SPRL Beheyt,
+                  strengthening the company’s position in the growing jewellery
+                  industry.
+                </h3>
+
+                <p className="text-[15px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text">
+                  The Beheyt brothers partnered with Gilbert Sabbe, who took
+                  charge of the commercial development of the company. Following
+                  the passing of André Beheyt shortly after, Gilbert Sabbe
+                  became the head of the business and continued to expand its
+                  influence.
+                </p>
+
+                <p className="text-[15px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text">
+                  As jewellery became one of the most important industries in the
+                  Kortrijk region, Beheyt established itself as a market leader
+                  in Belgium and Luxembourg. The company focused on sales and
+                  distribution while production was carried out both at the
+                  headquarters and through independent workshops.
+                </p>
+
+                <p className="text-[15px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text">
+                  Over time, Beheyt jewellery reached international markets, with
+                  exports extending to the Netherlands, Germany, France,
+                  England, Switzerland, the United States, and Africa.
+                </p>
+              </div>
+
+              <div className="w-full shrink-0 lg:mt-[20px] lg:w-[330px]">
+                <Image
+                  src="/aboutus/history-1955-ring.svg"
+                  alt="SPRL Beheyt jewellery workshop 1955 - 1968"
+                  width={330}
+                  height={316}
+                  className="h-auto w-full rounded-[12px] object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="mt-10 flex justify-center lg:mt-[60px] lg:justify-start lg:pl-[90px]">
+              <Image
+                src="/aboutus/history-1955.svg"
+                alt="Handcrafted gold diamond wedding ring"
+                width={424}
+                height={300}
+                className="h-auto w-full max-w-[424px] rounded-[12px] object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
