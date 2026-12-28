@@ -19,6 +19,7 @@
   --theme-rose-soft: #dfaaaa;
   --theme-rose-border: #d36f7a;
   --theme-testimonial-border: #e6decd;
+  --theme-client-avatar: #88756f;
 }
 
 @theme inline {
@@ -39,6 +40,7 @@
   --color-rose-soft: var(--theme-rose-soft);
   --color-rose-border: var(--theme-rose-border);
   --color-testimonial-border: var(--theme-testimonial-border);
+  --color-client-avatar: var(--theme-client-avatar);
   --font-sans: "PP Neue Montreal", var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
 }

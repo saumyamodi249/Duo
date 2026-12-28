@@ -87,6 +87,7 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     name: "Pierre-Germain Marlier",
     city: "Bruxelles",
     initials: "PG",
+    avatar: "/collection/client-pierre.svg",
   },
   {
     id: "client-2",
@@ -101,6 +102,7 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     name: "Antoine Jude",
     city: "Tournai",
     initials: "AJ",
+    avatar: "/collection/client-antoine.svg",
   },
 ];
 
