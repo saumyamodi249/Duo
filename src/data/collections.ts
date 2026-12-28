@@ -1,4 +1,8 @@
-import type { ClientTestimonial, CollectionItem } from "@/types/common";
+import type {
+  ClientTestimonial,
+  CollectionItem,
+  SalesShopItem,
+} from "@/types/common";
 
 export const COLLECTION_ITEMS: CollectionItem[] = [
   { id: "col-1", name: "Silver Heart 658", image: "/rings/ring-1.svg" },
@@ -97,5 +101,26 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     name: "Antoine Jude",
     city: "Tournai",
     initials: "AJ",
+  },
+];
+
+export const SALES_SHOPS: SalesShopItem[] = [
+  {
+    id: "shop-1",
+    name: "Aurélia jewellery",
+    address: "Avenue des cerf 132 - 1050 Ixelles",
+    image: "/home/FindStoreSection/find-store-bg.svg",
+  },
+  {
+    id: "shop-2",
+    name: "Aura jewellery",
+    address: "Avenue des cerf 132 - 1050 Ixelles",
+    image: "/contact/hero-bg.svg",
+  },
+  {
+    id: "shop-3",
+    name: "Atelier des gemmes",
+    address: "Avenue des cerf 132 - 1050 Ixelles",
+    image: "/home/FindStoreSection/find-store-bg.svg",
   },
 ];

@@ -100,3 +100,10 @@ export interface CollectionListProps {
   onNext: () => void;
   onClose?: () => void;
 }
+
+export interface SalesShopItem {
+  id: string;
+  name: string;
+  address: string;
+  image: string;
+}

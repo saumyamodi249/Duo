@@ -4,6 +4,7 @@ import { useViewCollection } from "@/hooks/useViewCollection";
 import type { ViewCollectionPageProps } from "@/types/common";
 import { AllRingsCard } from "./AllRingsCard";
 import { ClientsSaySection } from "./ClientsSaySection";
+import { SalesShopSection } from "./SalesShopSection";
 import { Title } from "./Title";
 
 export function ViewCollectionPage({
@@ -21,6 +22,7 @@ export function ViewCollectionPage({
         onSelectFilter={setSelectedIndex}
       />
       <ClientsSaySection />
+      <SalesShopSection />
     </section>
   );
 }
