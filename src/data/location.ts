@@ -1,6 +1,6 @@
 import type { PartnerLogo, StoreLocation } from "@/types/location";
 
-export const LOCATION_STORES: StoreLocation[] = [
+const BASE_STORES: StoreLocation[] = [
   {
     id: "store-1",
     name: "Aurélia jewellery",
@@ -133,6 +133,91 @@ export const LOCATION_STORES: StoreLocation[] = [
     lat: 50.835,
     lng: 4.585,
   },
+];
+
+const BOUTIQUE_NAMES = [
+  "Orne Bijouterie",
+  "Maison Lune",
+  "Velin Joaillier",
+  "Seve Fine Jewelry",
+  "Nacre Atelier",
+  "Marele Joaillerie",
+  "Ormea Diamonds",
+  "Maison Solis",
+  "Céleste Alliances",
+  "Éclat d'Or",
+  "Perle & Diamant",
+  "Galerie Véra",
+  "Maison Lumière",
+  "Atelier d'Anvers",
+  "Brillant Royal",
+];
+
+const STREETS = [
+  "Rue Neuve",
+  "Avenue Louise",
+  "Meir",
+  "Veldstraat",
+  "Bondgenotenlaan",
+  "Rue des Tongres",
+  "Chaussée de Waterloo",
+  "Korenmarkt",
+  "Rue Feronstrée",
+  "Rue de Fer",
+  "Steenstraat",
+  "Leuvensesteenweg",
+];
+
+const BELGIAN_CITIES = [
+  { city: "Brussels", zip: "1000", lat: 50.8503, lng: 4.3517 },
+  { city: "Ixelles", zip: "1050", lat: 50.8225, lng: 4.382 },
+  { city: "Antwerp", zip: "2000", lat: 51.2194, lng: 4.4025 },
+  { city: "Gent", zip: "9000", lat: 51.0543, lng: 3.7174 },
+  { city: "Leuven", zip: "3000", lat: 50.8798, lng: 4.7005 },
+  { city: "Brugge", zip: "8000", lat: 51.2093, lng: 3.2247 },
+  { city: "Liège", zip: "4000", lat: 50.6326, lng: 5.5797 },
+  { city: "Namur", zip: "5000", lat: 50.4674, lng: 4.8719 },
+  { city: "Mons", zip: "7000", lat: 50.4542, lng: 3.9567 },
+  { city: "Mechelen", zip: "2800", lat: 51.0259, lng: 4.4776 },
+  { city: "Hasselt", zip: "3500", lat: 50.9307, lng: 5.3325 },
+  { city: "Kortrijk", zip: "8500", lat: 50.829, lng: 3.2649 },
+  { city: "Waterloo", zip: "1410", lat: 50.7147, lng: 4.3991 },
+  { city: "Uccle", zip: "1180", lat: 50.7997, lng: 4.3372 },
+];
+
+const GENERATED_STORES: StoreLocation[] = Array.from(
+  { length: 146 },
+  (_, index) => {
+    const idNum = index + 13;
+    const baseName = BOUTIQUE_NAMES[index % BOUTIQUE_NAMES.length];
+    const street = STREETS[index % STREETS.length];
+    const loc = BELGIAN_CITIES[index % BELGIAN_CITIES.length];
+    const streetNum = 12 + ((index * 7) % 180);
+    const latOffset = ((index % 7) - 3) * 0.008;
+    const lngOffset = (((index * 3) % 7) - 3) * 0.01;
+    const slug = baseName
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "");
+
+    return {
+      id: `store-${idNum}`,
+      name: `${baseName} ${loc.city}`,
+      address: `${street} ${streetNum} - ${loc.zip} ${loc.city}`,
+      city: loc.city,
+      zip: loc.zip,
+      phone: `02.${String(100 + (index % 899)).padStart(3, "0")}.${String(10 + (index % 89)).padStart(2, "0")}.${String(10 + ((index * 3) % 89)).padStart(2, "0")}`,
+      email: `info@${slug}.be`,
+      lat: Number((loc.lat + latOffset).toFixed(4)),
+      lng: Number((loc.lng + lngOffset).toFixed(4)),
+    };
+  }
+);
+
+export const LOCATION_STORES: StoreLocation[] = [
+  ...BASE_STORES,
+  ...GENERATED_STORES,
 ];
 
 export const LOCATION_PARTNER_LOGOS: PartnerLogo[] = [

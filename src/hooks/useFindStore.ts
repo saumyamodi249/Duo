@@ -5,6 +5,8 @@ import { LOCATION_PARTNER_LOGOS, LOCATION_STORES } from "@/data/location";
 import { findMatchingStore } from "@/services/map";
 import type { PartnerLogo, StoreLocation } from "@/types/location";
 
+const STORES_PER_PAGE = 12;
+
 interface LocationContextValue {
   query: string;
   setQuery: (value: string) => void;
@@ -12,6 +14,12 @@ interface LocationContextValue {
   setActiveStore: (store: StoreLocation) => void;
   handleSearch: (e: React.FormEvent) => void;
   stores: StoreLocation[];
+  paginatedStores: StoreLocation[];
+  currentPage: number;
+  totalPages: number;
+  setCurrentPage: (page: number) => void;
+  handlePrevPage: () => void;
+  handleNextPage: () => void;
   partnerLogos: PartnerLogo[];
 }
 
@@ -26,6 +34,18 @@ export function LocationProvider({
   const [activeStore, setActiveStore] = useState<StoreLocation>(
     LOCATION_STORES[0]
   );
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(LOCATION_STORES.length / STORES_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * STORES_PER_PAGE;
+  const paginatedStores = LOCATION_STORES.slice(
+    startIndex,
+    startIndex + STORES_PER_PAGE
+  );
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,6 +54,10 @@ export function LocationProvider({
       setActiveStore(match);
     }
   };
+
+  const handlePrevPage = () => setCurrentPage((p) => Math.max(1, p - 1));
+  const handleNextPage = () =>
+    setCurrentPage((p) => Math.min(totalPages, p + 1));
 
   return createElement(
     LocationContext.Provider,
@@ -45,6 +69,12 @@ export function LocationProvider({
         setActiveStore,
         handleSearch,
         stores: LOCATION_STORES,
+        paginatedStores,
+        currentPage: safePage,
+        totalPages,
+        setCurrentPage,
+        handlePrevPage,
+        handleNextPage,
         partnerLogos: LOCATION_PARTNER_LOGOS,
       },
     },
