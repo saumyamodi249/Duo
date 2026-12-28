@@ -108,3 +108,12 @@ export interface ScrollProgressBarProps {
   indicatorClassName?: string;
   className?: string;
 }
+
+export interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  onPrevPage: () => void;
+  onNextPage: () => void;
+  className?: string;
+}

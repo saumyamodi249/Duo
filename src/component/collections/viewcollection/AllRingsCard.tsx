@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LuArrowLeft, LuArrowRight, LuShoppingBag } from "react-icons/lu";
+import { LuShoppingBag } from "react-icons/lu";
+import { Pagination } from "@/component/common/Pagination";
 import { RingCard } from "@/component/common/RingCard";
 import { COLLECTION_FILTERS } from "@/data/collections";
-import { pagination4 } from "@/services/pagination";
 import {
   attachHorizontalWheelScroll,
   beginHorizontalDrag,
@@ -25,7 +25,6 @@ export function AllRingsCard({
   onPrevPage,
   onNextPage,
 }: AllRingsCardProps) {
-  const paginationItems = pagination4(currentPage, totalPages);
   const scrollRef = useRef<HTMLDivElement>(null);
   const dragState = useRef(createInitialDragState());
 
@@ -122,70 +121,13 @@ export function AllRingsCard({
         ))}
       </div>
 
-      {/* Mobile & Tablet Pagination */}
-      {totalPages > 1 && (
-        <div className="mt-20 px-2.5 md:px-8 lg:hidden">
-          <div className="border-t border-divider-faq pt-10">
-            <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
-                aria-label="Previous page"
-                disabled={currentPage === 1}
-                onClick={onPrevPage}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
-                  currentPage === 1
-                    ? "border-track-bg text-muted-text"
-                    : "cursor-pointer border-burgundy-dark text-burgundy-dark"
-                }`}
-              >
-                <LuArrowLeft size={14} />
-              </button>
-
-              <div className="flex items-center gap-3 text-[15px] font-medium text-burgundy-dark">
-                {paginationItems.map((item, idx) => {
-                  if (item === "...") {
-                    return (
-                      <div key={`ellipsis-${idx}`} className="px-1">
-                        ...
-                      </div>
-                    );
-                  }
-                  const isActive = item === currentPage;
-                  return (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => onPageChange(item)}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] transition-colors ${
-                        isActive
-                          ? "bg-burgundy text-hero-text"
-                          : "text-burgundy-dark hover:bg-card-bg"
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                aria-label="Next page"
-                disabled={currentPage === totalPages}
-                onClick={onNextPage}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
-                  currentPage === totalPages
-                    ? "border-track-bg text-muted-text"
-                    : "cursor-pointer border-burgundy-dark text-burgundy-dark"
-                }`}
-              >
-                <LuArrowRight size={14} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={onPageChange}
+        onPrevPage={onPrevPage}
+        onNextPage={onNextPage}
+      />
     </>
   );
 }
