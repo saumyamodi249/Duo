@@ -70,6 +70,85 @@ export function HistorySection() {
               </div>
             </div>
           </div>
+
+          {/* Second history item: 1920 - 1890 */}
+          <div className="relative py-12 lg:py-30">
+            <div className="mb-6 flex items-center gap-4 lg:mb-0">
+              <div className="text-[48px] font-medium leading-[0.9] tracking-[-0.01em] text-[#A9A497] lg:hidden">
+                1920 - 1890
+              </div>
+            </div>
+
+            <div className="pointer-events-none absolute top-1/2 -left-[340px] hidden -translate-y-1/2 items-center lg:flex">
+              <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[120px] font-medium leading-[0.9] tracking-[-0.01em] whitespace-nowrap text-[#A9A497] select-none">
+                1920 - 1890
+              </div>
+            </div>
+
+            <div className="absolute top-1/2 -left-[179px] hidden -translate-y-1/2 lg:flex">
+              <div className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream">
+                <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              </div>
+            </div>
+
+            <div className="mb-10 flex justify-center lg:mb-[60px] lg:justify-start lg:pl-[150px]">
+              <Image
+                src="/aboutus/history-craft.svg"
+                alt="Goldsmith crafting ring by hand"
+                width={165}
+                height={193}
+                className="h-[193px] w-[165px] rounded-[12px] object-cover"
+              />
+            </div>
+
+            <div className="flex flex-col gap-[30px] lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex max-w-[440px] flex-col gap-[30px]">
+                <h3 className="text-[20px] font-medium leading-[1.4] tracking-[-0.01em] text-burgundy-dark lg:text-[24px]">
+                  With the arrival of a new generation, the Beheyt family
+                  transformed their workshop into a leading name in the
+                  jewellery industry.
+                </h3>
+
+                <p className="text-[15px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text">
+                  Louis and Émile Beheyt founded the company “Les Frères Beheyt”
+                  and helped shape a true golden era for the business. After
+                  spending many years in Paris refining his craftsmanship and
+                  creative vision, Louis brought new inspiration and expertise
+                  to the company. Together with the commercial talent and
+                  visionary mindset of his brother Émile, the family business
+                  became a key player in the world of jewellery.
+                </p>
+
+                <p className="text-[15px] font-normal leading-[1.4] tracking-[0.02em] text-muted-text">
+                  Later, André and Albert Beheyt, sons of Louis, joined the
+                  company after completing their training in Germany and Great
+                  Britain. Carrying forward the family legacy, they successfully
+                  led the business for many years while continuing to strengthen
+                  its reputation for quality and craftsmanship.
+                </p>
+              </div>
+
+              <div className="w-full shrink-0 lg:w-[424px]">
+                <Image
+                  src="/aboutus/history-1890.svg"
+                  alt="Les Frères Beheyt workshop desk 1890 - 1920"
+                  width={424}
+                  height={300}
+                  className="h-auto w-full rounded-[12px] object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="mt-10 flex justify-center lg:mt-[60px] lg:justify-start lg:pl-[330px]">
+              <Image
+                src="/aboutus/history-1890-portrait.svg"
+                alt="Beheyt family workshop archive"
+                width={205}
+                height={263}
+                className="h-[263px] w-[205px] rounded-[12px] object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
