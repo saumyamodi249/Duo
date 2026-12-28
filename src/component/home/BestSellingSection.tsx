@@ -18,7 +18,7 @@ export function BestSellingSection() {
   } = useBestSellingScroll();
   return (
     <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
-      <div className="flex flex-col justify-between gap-[20px] pl-5 pr-5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px]">
+      <div className="flex flex-col justify-between gap-[20px] pl-2.5 pr-2.5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px]">
         <div className="text-[24px] font-medium leading-[1.1] tracking-[-0.01em] text-burgundy-dark md:text-[28px] lg:text-[32px]">
           Best sellers
         </div>
@@ -47,7 +47,7 @@ export function BestSellingSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-5 pr-5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-2.5 pr-2.5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (
           <RingCard
@@ -60,7 +60,7 @@ export function BestSellingSection() {
         ))}
       </div>
 
-      <div className="pb-5 pl-5 pr-5 md:pl-8 md:pr-8 lg:pl-[60px] lg:pr-[62px]">
+      <div className="pb-5 pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-[60px] lg:pr-[62px]">
         <div
           onClick={handleBarClick}
           className="relative h-[1px] w-full cursor-pointer bg-track-bg"

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function StorySection() {
   return (
-    <section className="px-5 py-16 md:py-20 md:pl-8 md:pr-5 lg:pl-[51px] lg:pr-0 lg:-mr-1.25">
+    <section className="px-2.5 py-16 md:py-20 md:pl-8 md:pr-5 lg:pl-[51px] lg:pr-0 lg:-mr-1.25">
       <div className="relative flex w-full flex-col items-center justify-center md:min-h-[600px] lg:min-h-[640px]">
         {/* Mobile top photos */}
         <div className="relative z-10 mb-10 flex w-full items-start md:hidden">

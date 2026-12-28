@@ -8,7 +8,7 @@ export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);
 
   return (
-    <section className="-mx-2.5 bg-card-bg px-5 py-16 md:px-8 md:py-24 lg:px-[50px] lg:py-40">
+    <section className="-mx-2.5 bg-card-bg px-2.5 py-16 md:px-8 md:py-24 lg:px-[50px] lg:py-40">
       <div className="flex flex-col gap-[25px] lg:flex-row">
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">

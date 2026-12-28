@@ -7,7 +7,7 @@ export function HeroSection() {
     <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/home/HeroSection/hero-bg.svg')] bg-cover bg-center text-hero-text">
       <Header />
 
-      <div className="relative flex flex-1 items-end px-5 pb-[26px] pt-16 md:items-end md:px-8 md:pb-[31px] md:pt-12 lg:items-center lg:px-12.5 lg:pb-0 lg:pt-0">
+      <div className="relative flex flex-1 items-end px-2.5 pb-[26px] pt-16 md:items-end md:px-8 md:pb-[31px] md:pt-12 lg:items-center lg:px-12.5 lg:pb-0 lg:pt-0">
         <div className="flex w-full flex-col md:flex-row md:items-end md:justify-between md:gap-8 lg:block lg:max-w-[665px]">
           <div className="flex flex-col md:flex-1">
             <div className="flex flex-col gap-[15px] md:gap-5">

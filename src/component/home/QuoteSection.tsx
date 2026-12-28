@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function QuoteSection() {
   return (
-    <section className="w-full px-5 py-20 md:px-8 md:py-28 lg:py-40">
+    <section className="w-full px-2.5 py-20 md:px-8 md:py-28 lg:py-40">
       <div className="flex flex-col items-center gap-8 text-center md:gap-10">
         <Image
           src="/home/QuoteSection/quote.svg"
