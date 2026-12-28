@@ -22,7 +22,7 @@ export function ConfiguratorSection() {
             <div className="w-full pt-8 md:w-auto md:pt-10">
               <button
                 type="button"
-                className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-rose-border px-[30px] py-[20px] text-[15px] font-medium text-cream md:w-[313px]"
+                className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-rose-border px-7.5 py-5 text-[15px] font-medium text-cream md:w-78.25"
               >
                 <div>Start my creation</div>
                 <Image

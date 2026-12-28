@@ -3,16 +3,16 @@ import { CLIENT_TESTIMONIALS } from "@/data/collections";
 
 export function ClientsSaySection() {
   return (
-    <section className="w-full px-2.5 pt-20 pb-16 md:px-8 md:pt-28 md:pb-20 lg:px-[50px] lg:pt-[237px] lg:pb-[120px]">
+    <section className="w-full px-2.5 pt-20 pb-16 md:px-8 md:pt-28 md:pb-20 lg:px-12.5 lg:pt-59.25 lg:pb-30">
       <div className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[40px] lg:text-[48px]">
         What clients say
       </div>
 
-      <div className="mt-[30px] grid grid-cols-1 gap-[22px] md:mt-10 lg:grid-cols-3">
+      <div className="mt-7.5 grid grid-cols-1 gap-5.5 md:mt-10 lg:grid-cols-3">
         {CLIENT_TESTIMONIALS.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col justify-between rounded-[12px] border border-testimonial-border p-[30px] md:p-[36px]"
+            className="flex flex-col justify-between rounded-[12px] border border-testimonial-border p-7.5 md:p-9"
           >
             <div>
               <Image
@@ -23,7 +23,7 @@ export function ClientsSaySection() {
                 className="h-auto w-7"
               />
 
-              <div className="py-10 text-[18px] font-medium text-card-title text-contact-text md:pt-[56px] md:pb-12 lg:pb-[68px] lg:text-[20px]">
+              <div className="py-10 text-[18px] font-medium text-card-title text-contact-text md:pt-14 md:pb-12 lg:pb-17 lg:text-[20px]">
                 {item.quote}
               </div>
             </div>
@@ -47,7 +47,7 @@ export function ClientsSaySection() {
                 <div className="text-[18px] font-medium text-card-title text-burgundy-dark lg:text-[20px]">
                   {item.name}
                 </div>
-                <div className="pt-[10px] text-[16px] font-normal text-body text-muted-text lg:text-[15px]">
+                <div className="pt-2.5 text-[16px] font-normal text-body text-muted-text lg:text-[15px]">
                   {item.city}
                 </div>
               </div>

@@ -2,14 +2,14 @@ import Image from "next/image";
 
 export function StorySection() {
   return (
-    <section className="mx-auto w-full max-w-[1096px] px-2.5 py-[80px] md:px-8 md:py-30 lg:px-0">
+    <section className="mx-auto w-full max-w-274 px-2.5 py-20 md:px-8 md:py-30 lg:px-0">
       <h2 className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[38px] lg:text-[48px]">
         The DUO story began over 200 years ago in Belgium. Today, it blends
         craftsmanship and innovation to create meaningful wedding rings.
       </h2>
 
-      <div className="mt-[30px] flex flex-col-reverse gap-[40px] md:mt-[48px] md:flex-row md:items-start md:justify-between md:gap-[30px] lg:mt-[60px]">
-        <div className="flex w-full shrink-0 justify-center md:w-[38%] md:max-w-[424px] lg:w-[424px]">
+      <div className="mt-7.5 flex flex-col-reverse gap-10 md:mt-12 md:flex-row md:items-start md:justify-between md:gap-7.5 lg:mt-15">
+        <div className="flex w-full shrink-0 justify-center md:w-[38%] md:max-w-106 lg:w-106">
           <Image
             src="/aboutus/workshop.svg"
             alt="DUO historic goldsmith workshop"
@@ -19,7 +19,7 @@ export function StorySection() {
           />
         </div>
 
-        <div className="flex flex-1 flex-col gap-[24px] md:max-w-[538px] lg:gap-[30px]">
+        <div className="flex flex-1 flex-col gap-6 md:max-w-134.5 lg:gap-7.5">
           <p className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[19px] lg:text-[24px]">
             Since 1810, generation after generation has continued to refine and
             grow this unique expertise. From silver craftsmanship to gold

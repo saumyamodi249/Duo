@@ -2,47 +2,47 @@ import Image from "next/image";
 
 export function HistorySection() {
   return (
-    <section className="relative mx-auto w-full max-w-[1440px] px-2.5 py-[80px] md:px-[50px] lg:py-[100px]">
+    <section className="relative mx-auto w-full max-w-360 px-2.5 py-20 md:px-12.5 lg:py-25">
       <div className="relative flex flex-col md:flex-row">
         {/* Tablet/Laptop vertical timeline line */}
-        <div className="hidden md:block md:w-[110px] md:shrink-0 lg:w-[220px]">
-          <div className="absolute top-0 bottom-0 left-[85px] border-l border-burgundy lg:left-[170px]" />
+        <div className="hidden md:block md:w-27.5 md:shrink-0 lg:w-55">
+          <div className="absolute top-0 bottom-0 left-21.25 border-l border-burgundy lg:left-42.5" />
         </div>
 
         {/* Mobile vertical timeline line */}
-        <div className="absolute top-[74px] bottom-0 left-[9px] border-l border-burgundy md:hidden" />
+        <div className="absolute top-18.5 bottom-0 left-2.25 border-l border-burgundy md:hidden" />
 
         {/* Right content column */}
-        <div className="flex-1 md:pl-[35px] lg:pl-[120px]">
-          <h2 className="pl-[28px] text-[50px] font-medium text-hero-title text-burgundy-dark md:pl-0 md:text-[56px] lg:text-[74px]">
+        <div className="flex-1 md:pl-8.75 lg:pl-30">
+          <h2 className="pl-7 text-[50px] font-medium text-hero-title text-burgundy-dark md:pl-0 md:text-[56px] lg:text-[74px]">
             Our history
           </h2>
 
-          <div className="mt-[40px] space-y-[80px] md:mt-[60px] lg:space-y-[100px]">
+          <div className="mt-10 space-y-20 md:mt-15 lg:space-y-25">
             {/* First history item: 1879 - 1810 */}
-            <div className="relative pl-[28px] md:pl-0">
+            <div className="relative pl-7 md:pl-0">
               {/* Mobile dot & year */}
-              <div className="absolute top-[16px] left-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
-                <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              <div className="absolute top-4 left-0 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
+                <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
               </div>
-              <div className="mb-[18px] text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
+              <div className="mb-4.5 text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
                 1879 - 1810
               </div>
 
               {/* Tablet/Laptop rotated year & dot */}
-              <div className="pointer-events-none absolute top-1/2 -left-[145px] hidden -translate-y-1/2 items-center md:flex lg:-left-[340px]">
+              <div className="pointer-events-none absolute top-1/2 -left-36.25 hidden -translate-y-1/2 items-center md:flex lg:-left-85">
                 <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
                   1879 - 1810
                 </div>
               </div>
-              <div className="absolute top-1/2 -left-[69px] hidden -translate-y-1/2 md:flex lg:-left-[179px]">
-                <div className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream">
-                  <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              <div className="absolute top-1/2 -left-17.25 hidden -translate-y-1/2 md:flex lg:-left-44.75">
+                <div className="flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream">
+                  <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-[30px] md:flex-row md:items-center md:justify-between">
-                <div className="flex max-w-[440px] flex-1 flex-col gap-[24px] md:min-w-0 lg:gap-[30px]">
+              <div className="flex flex-col gap-7.5 md:flex-row md:items-center md:justify-between">
+                <div className="flex max-w-110 flex-1 flex-col gap-6 md:min-w-0 lg:gap-7.5">
                   <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
                     In the early 19th century, Jean-Baptiste Beheyt opened a
                     silversmith workshop in the picturesque town of Poperinge,
@@ -65,7 +65,7 @@ export function HistorySection() {
                   </p>
                 </div>
 
-                <div className="flex w-full shrink-0 flex-col items-center gap-[24px] md:w-[38%] md:max-w-[424px] md:items-end lg:gap-[30px]">
+                <div className="flex w-full shrink-0 flex-col items-center gap-6 md:w-[38%] md:max-w-106 md:items-end lg:gap-7.5">
                   <Image
                     src="/aboutus/history-1810.svg"
                     alt="Historic silversmith workshop 1810 - 1879"
@@ -78,36 +78,36 @@ export function HistorySection() {
                     alt="Goldsmith crafting ring by hand"
                     width={165}
                     height={193}
-                    className="hidden h-[140px] w-[120px] rounded-[12px] object-cover md:block lg:h-[193px] lg:w-[165px]"
+                    className="hidden h-35 w-30 rounded-[12px] object-cover md:block lg:h-48.25 lg:w-41.25"
                   />
                 </div>
               </div>
             </div>
 
             {/* Second history item: 1920 - 1890 */}
-            <div className="relative pl-[28px] md:pl-0">
+            <div className="relative pl-7 md:pl-0">
               {/* Mobile dot & year */}
-              <div className="absolute top-[16px] left-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
-                <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              <div className="absolute top-4 left-0 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
+                <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
               </div>
-              <div className="mb-[18px] text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
+              <div className="mb-4.5 text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
                 1920 - 1890
               </div>
 
               {/* Tablet/Laptop rotated year & dot */}
-              <div className="pointer-events-none absolute top-1/2 -left-[145px] hidden -translate-y-1/2 items-center md:flex lg:-left-[340px]">
+              <div className="pointer-events-none absolute top-1/2 -left-36.25 hidden -translate-y-1/2 items-center md:flex lg:-left-85">
                 <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
                   1920 - 1890
                 </div>
               </div>
-              <div className="absolute top-1/2 -left-[69px] hidden -translate-y-1/2 md:flex lg:-left-[179px]">
-                <div className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream">
-                  <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              <div className="absolute top-1/2 -left-17.25 hidden -translate-y-1/2 md:flex lg:-left-44.75">
+                <div className="flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream">
+                  <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-[30px] md:flex-row md:items-center md:justify-between">
-                <div className="flex max-w-[440px] flex-1 flex-col gap-[24px] md:min-w-0 lg:gap-[30px]">
+              <div className="flex flex-col gap-7.5 md:flex-row md:items-center md:justify-between">
+                <div className="flex max-w-110 flex-1 flex-col gap-6 md:min-w-0 lg:gap-7.5">
                   <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
                     With the arrival of a new generation, the Beheyt family
                     transformed their workshop into a leading name in the
@@ -135,7 +135,7 @@ export function HistorySection() {
                   </p>
                 </div>
 
-                <div className="hidden w-full shrink-0 md:block md:w-[38%] md:max-w-[424px]">
+                <div className="hidden w-full shrink-0 md:block md:w-[38%] md:max-w-106">
                   <Image
                     src="/aboutus/history-1890.svg"
                     alt="Les Frères Beheyt workshop desk 1890 - 1920"
@@ -147,7 +147,7 @@ export function HistorySection() {
               </div>
 
               {/* Mobile collage for 1920 - 1890 */}
-              <div className="mt-[30px] flex flex-col md:hidden">
+              <div className="mt-7.5 flex flex-col md:hidden">
                 <Image
                   src="/aboutus/history-1890.svg"
                   alt="Les Frères Beheyt workshop desk 1890 - 1920"
@@ -160,54 +160,54 @@ export function HistorySection() {
                   alt="Beheyt family workshop archive"
                   width={205}
                   height={263}
-                  className="relative z-10 -mt-[40px] ml-[4%] h-auto w-[48%] rounded-[12px] object-cover"
+                  className="relative z-10 -mt-10 ml-[4%] h-auto w-[48%] rounded-[12px] object-cover"
                 />
                 <Image
                   src="/aboutus/history-craft.svg"
                   alt="Goldsmith crafting ring by hand"
                   width={165}
                   height={193}
-                  className="relative z-20 -mt-[60px] ml-[56%] h-auto w-[36%] rounded-[12px] object-cover"
+                  className="relative z-20 -mt-15 ml-[56%] h-auto w-[36%] rounded-[12px] object-cover"
                 />
               </div>
 
-              <div className="mt-[48px] hidden justify-start pl-[120px] md:flex lg:mt-[60px] lg:pl-[330px]">
+              <div className="mt-12 hidden justify-start pl-30 md:flex lg:mt-15 lg:pl-82.5">
                 <Image
                   src="/aboutus/history-1890-portrait.svg"
                   alt="Beheyt family workshop archive"
                   width={205}
                   height={263}
-                  className="h-[205px] w-[160px] rounded-[12px] object-cover lg:h-[263px] lg:w-[205px]"
+                  className="h-51.25 w-40 rounded-[12px] object-cover lg:h-65.75 lg:w-51.25"
                 />
               </div>
             </div>
 
             {/* Third history item: 1968 - 1955 */}
-            <div className="relative pl-[28px] md:pl-0">
+            <div className="relative pl-7 md:pl-0">
               {/* Mobile line segment below last dot (#CDC8B8) + dot + year */}
-              <div className="absolute top-[25px] bottom-0 left-[9px] border-l border-track-bg md:hidden" />
-              <div className="absolute top-[16px] left-0 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
-                <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              <div className="absolute top-6.25 bottom-0 left-2.25 border-l border-track-bg md:hidden" />
+              <div className="absolute top-4 left-0 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
+                <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
               </div>
-              <div className="mb-[18px] text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
+              <div className="mb-4.5 text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
                 1968 - 1955
               </div>
 
               {/* Tablet/Laptop rotated year, grey line below dot, and dot */}
-              <div className="pointer-events-none absolute top-1/2 -left-[145px] hidden -translate-y-1/2 items-center md:flex lg:-left-[340px]">
+              <div className="pointer-events-none absolute top-1/2 -left-36.25 hidden -translate-y-1/2 items-center md:flex lg:-left-85">
                 <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
                   1968 - 1955
                 </div>
               </div>
-              <div className="absolute top-1/2 bottom-0 -left-[60px] hidden border-l border-track-bg md:block lg:-left-[170px]" />
-              <div className="absolute top-1/2 -left-[69px] hidden -translate-y-1/2 md:flex lg:-left-[179px]">
-                <div className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-burgundy bg-cream">
-                  <div className="h-[6px] w-[6px] rounded-full bg-burgundy" />
+              <div className="absolute top-1/2 bottom-0 -left-15 hidden border-l border-track-bg md:block lg:-left-42.5" />
+              <div className="absolute top-1/2 -left-17.25 hidden -translate-y-1/2 md:flex lg:-left-44.75">
+                <div className="flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream">
+                  <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-[30px] md:flex-row md:items-start md:justify-between">
-                <div className="flex max-w-[440px] flex-1 flex-col gap-[24px] md:min-w-0 lg:gap-[30px]">
+              <div className="flex flex-col gap-7.5 md:flex-row md:items-start md:justify-between">
+                <div className="flex max-w-110 flex-1 flex-col gap-6 md:min-w-0 lg:gap-7.5">
                   <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
                     A new chapter began with the creation of SPRL Beheyt,
                     strengthening the company’s position in the growing
@@ -237,7 +237,7 @@ export function HistorySection() {
                   </p>
                 </div>
 
-                <div className="hidden w-full shrink-0 md:block md:w-[34%] md:max-w-[330px]">
+                <div className="hidden w-full shrink-0 md:block md:w-[34%] md:max-w-82.5">
                   <Image
                     src="/aboutus/history-1955-ring.svg"
                     alt="SPRL Beheyt jewellery workshop 1955 - 1968"
@@ -249,7 +249,7 @@ export function HistorySection() {
               </div>
 
               {/* Mobile collage for 1968 - 1955 */}
-              <div className="mt-[30px] flex flex-col md:hidden">
+              <div className="mt-7.5 flex flex-col md:hidden">
                 <Image
                   src="/aboutus/history-1955.svg"
                   alt="Handcrafted gold diamond wedding ring"
@@ -262,17 +262,17 @@ export function HistorySection() {
                   alt="SPRL Beheyt jewellery workshop 1955 - 1968"
                   width={330}
                   height={316}
-                  className="relative z-10 -mt-[45px] ml-auto h-auto w-[58%] rounded-[12px] object-cover"
+                  className="relative z-10 -mt-11.25 ml-auto h-auto w-[58%] rounded-[12px] object-cover"
                 />
               </div>
 
-              <div className="mt-[48px] hidden justify-start pl-[40px] md:flex lg:mt-[60px] lg:pl-[90px]">
+              <div className="mt-12 hidden justify-start pl-10 md:flex lg:mt-15 lg:pl-22.5">
                 <Image
                   src="/aboutus/history-1955.svg"
                   alt="Handcrafted gold diamond wedding ring"
                   width={424}
                   height={300}
-                  className="h-auto w-full max-w-[300px] rounded-[12px] object-cover lg:max-w-[424px]"
+                  className="h-auto w-full max-w-75 rounded-[12px] object-cover lg:max-w-106"
                 />
               </div>
             </div>

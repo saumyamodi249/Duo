@@ -19,7 +19,7 @@ export function BestSellingSection() {
   } = useBestSellingScroll();
   return (
     <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
-      <div className="flex flex-col justify-between gap-[20px] pl-2.5 pr-2.5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px]">
+      <div className="flex flex-col justify-between gap-5 pl-2.5 pr-2.5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-12.5 lg:pr-13">
         <div className="text-[24px] font-medium text-section-title text-burgundy-dark md:text-[28px] lg:text-[32px]">
           Best sellers
         </div>
@@ -27,7 +27,7 @@ export function BestSellingSection() {
         <div className="w-full md:w-auto">
           <Link
             href="/collections"
-            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-[30px] py-[22px] text-[15px] font-medium text-cream text-nav-btn md:w-[325px]"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-7.5 py-5.5 text-[15px] font-medium text-cream text-nav-btn md:w-81.25"
           >
             <div>View all rings</div>
             <Image
@@ -48,7 +48,7 @@ export function BestSellingSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-2.5 pr-2.5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-[50px] lg:pr-[52px] active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-2.5 pr-2.5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-12.5 lg:pr-13 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (
           <RingCard
@@ -56,7 +56,7 @@ export function BestSellingSection() {
             name={ring.name}
             price={ring.price}
             image={ring.image}
-            className="w-[72vw] flex-none sm:min-w-[240px] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
+            className="w-[72vw] flex-none sm:min-w-60 md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
           />
         ))}
       </div>
@@ -64,7 +64,7 @@ export function BestSellingSection() {
       <ScrollProgressBar
         indicatorRef={indicatorRef}
         onBarClick={handleBarClick}
-        className="pb-5 pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-[60px] lg:pr-[62px]"
+        className="pb-5 pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-15 lg:pr-15.5"
       />
     </section>
   );

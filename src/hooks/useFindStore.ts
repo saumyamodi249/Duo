@@ -97,9 +97,9 @@ export function LocationProvider({
       "section",
       {
         className:
-          "w-full px-2.5 py-20 md:px-8 md:py-16 lg:px-[50px] lg:py-[80px]",
+          "w-full px-2.5 py-20 md:px-8 md:py-16 lg:px-12.5 lg:py-20",
       },
-      createElement("div", { className: "flex flex-col gap-[30px]" }, children)
+      createElement("div", { className: "flex flex-col gap-7.5" }, children)
     )
   );
 }

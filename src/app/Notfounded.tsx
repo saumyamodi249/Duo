@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Notfounded() {
   return (
-    <main className="flex h-dvh w-full flex-col items-center justify-between overflow-hidden bg-cream-light px-5 pt-[34px] pb-[50px] md:px-0">
+    <main className="flex h-dvh w-full flex-col items-center justify-between overflow-hidden bg-cream-light px-5 pt-8.5 pb-12.5 md:px-0">
       <Link href="/" aria-label="DUO Home" className="shrink-0">
         <Image
           src="/notfoundpage/duo-logo.svg"
@@ -11,7 +11,7 @@ export default function Notfounded() {
           width={93}
           height={31}
           priority
-          className="h-[31px] w-[93px] object-contain"
+          className="h-7.75 w-23.25 object-contain"
         />
       </Link>
 
@@ -22,13 +22,13 @@ export default function Notfounded() {
           width={866}
           height={568}
           priority
-          className="h-auto max-h-full w-full max-w-[300px] object-contain sm:max-w-[380px] md:max-w-[540px] lg:max-w-[620px]"
+          className="h-auto max-h-full w-full max-w-75 object-contain sm:max-w-95 md:max-w-135 lg:max-w-155"
         />
       </div>
 
       <Link
         href="/"
-        className="inline-flex min-h-[48px] w-full max-w-[313px] items-center justify-between gap-2 rounded-[12px] bg-burgundy px-4 py-3 text-[13px] font-medium text-body text-cream sm:gap-3 sm:px-5 sm:py-3.5 md:h-[55px] md:whitespace-nowrap md:pt-[20px] md:pr-[20px] md:pb-[20px] md:pl-[30px] md:text-[15px]"
+        className="inline-flex min-h-12 w-full max-w-78.25 items-center justify-between gap-2 rounded-[12px] bg-burgundy px-4 py-3 text-[13px] font-medium text-body text-cream sm:gap-3 sm:px-5 sm:py-3.5 md:h-13.75 md:whitespace-nowrap md:pt-5 md:pr-5 md:pb-5 md:pl-7.5 md:text-[15px]"
       >
         <div>Back to homepage</div>
         <Image

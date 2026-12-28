@@ -25,7 +25,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
   return (
     <header
-      className={`relative z-40 w-full border-b px-5 pt-5 pb-[22px] md:px-8 md:pb-[27px] lg:px-12.5 ${
+      className={`relative z-40 w-full border-b px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5 ${
         isLight
           ? "border-burgundy/15 bg-cream-light"
           : "border-hero-text/30"
@@ -49,7 +49,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
         </Link>
 
         {/* Navigation */}
-        <nav className="relative z-10 hidden select-none items-center pt-[11px] pb-[15px] text-[15px] font-medium text-nav-btn lg:flex lg:gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:gap-10">
+        <nav className="relative z-10 hidden select-none items-center pt-2.75 pb-3.75 text-[15px] font-medium text-nav-btn lg:flex lg:gap-6 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:gap-10">
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.href, item.hasDropdown);
             const desktopLinkClass = `cursor-pointer ${
@@ -123,7 +123,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
           <button
             type="button"
-            className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[15px] font-medium text-body lg:flex lg:w-[210px] ${
+            className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[15px] font-medium text-body lg:flex lg:w-52.5 ${
               isLight ? "bg-burgundy text-cream" : "bg-cream text-burgundy"
             }`}
           >
@@ -150,7 +150,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           >
             {isMobileMenuOpen ? (
               <div
-                className={`flex h-[42px] w-[42px] items-center justify-center rounded-[8px] border ${
+                className={`flex h-10.5 w-10.5 items-center justify-center rounded-[8px] border ${
                   isLight
                     ? "border-burgundy/30 text-burgundy"
                     : "border-hero-text/50 text-hero-text"
@@ -159,7 +159,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
                 <LuX size={20} />
               </div>
             ) : isLight ? (
-              <div className="flex h-[42px] w-[42px] items-center justify-center rounded-[8px] border border-burgundy/30 text-burgundy">
+              <div className="flex h-10.5 w-10.5 items-center justify-center rounded-[8px] border border-burgundy/30 text-burgundy">
                 <LuMenu size={20} />
               </div>
             ) : (
@@ -168,7 +168,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
                 alt="Menu"
                 width={42}
                 height={42}
-                className="h-[42px] w-[42px]"
+                className="h-10.5 w-10.5"
               />
             )}
           </button>
@@ -208,7 +208,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
               type="button"
               onClick={toggleMobileMenu}
               aria-label="Close Menu"
-              className="flex h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-[8px] border border-burgundy/30 text-burgundy"
+              className="flex h-10.5 w-10.5 cursor-pointer items-center justify-center rounded-[8px] border border-burgundy/30 text-burgundy"
             >
               <LuX size={20} />
             </button>

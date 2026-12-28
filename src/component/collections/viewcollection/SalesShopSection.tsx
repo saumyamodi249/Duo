@@ -17,15 +17,15 @@ export function SalesShopSection() {
   } = useBestSellingScroll();
 
   return (
-    <section className="-mx-2.5 bg-burgundy-dark px-5 py-16 md:px-[42px] md:py-24 lg:px-[60px] lg:py-[120px]">
-      <div className="flex flex-col justify-between gap-[20px] lg:flex-row lg:items-center">
+    <section className="-mx-2.5 bg-burgundy-dark px-5 py-16 md:px-10.5 md:py-24 lg:px-15 lg:py-30">
+      <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
         <div className="text-[36px] font-medium text-section-title text-cream md:text-[40px] lg:text-[48px]">
           Sales shope
         </div>
 
         <button
           type="button"
-          className="inline-flex w-full max-w-[313px] cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rose-border py-[22px] pr-[20px] pl-[30px] text-[16px] font-medium text-cream text-nav-btn md:w-[313px] md:py-[20px] md:text-[13px]"
+          className="inline-flex w-full max-w-78.25 cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rose-border py-5.5 pr-5 pl-7.5 text-[16px] font-medium text-cream text-nav-btn md:w-78.25 md:py-5 md:text-[13px]"
         >
           <div>Find a store</div>
           <Image

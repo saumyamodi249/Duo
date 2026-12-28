@@ -23,7 +23,7 @@ export function StoreMap() {
 
   if (!libs) {
     return (
-      <div className="hidden h-[300px] w-full rounded-[12px] bg-[#EAE4D7] md:h-[400px] lg:block lg:h-[480px]" />
+      <div className="hidden h-75 w-full rounded-[12px] bg-[#EAE4D7] md:h-100 lg:block lg:h-120" />
     );
   }
 
@@ -32,7 +32,7 @@ export function StoreMap() {
   const defaultIcon = createPinIcon(libs.L, false);
 
   return (
-    <div className="relative hidden h-[300px] w-full overflow-hidden rounded-[12px] bg-[#EAE4D7] md:h-[400px] lg:block lg:h-[480px]">
+    <div className="relative hidden h-75 w-full overflow-hidden rounded-[12px] bg-[#EAE4D7] md:h-100 lg:block lg:h-120">
       <MapContainer
         key={mapKey}
         center={DEFAULT_MAP_CENTER}
@@ -59,7 +59,7 @@ export function StoreMap() {
             eventHandlers={{ click: () => setActiveStore(store) }}
           >
             <Popup closeButton={false}>
-              <div className="min-w-[220px] py-1 text-center font-sans">
+              <div className="min-w-55 py-1 text-center font-sans">
                 <div className="text-[14px] font-medium text-burgundy-dark">
                   {store.name}
                 </div>

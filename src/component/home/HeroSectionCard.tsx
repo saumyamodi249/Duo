@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export function HeroSectionCard() {
   return (
-    <div className="flex w-full flex-col items-stretch gap-3 rounded-[12px] bg-cream p-[8px] text-burgundy min-[360px]:flex-row md:block md:w-[210px] md:px-[5px] md:pt-[6px] md:pb-[13px]">
-      <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[8px] min-[360px]:aspect-auto min-[360px]:w-[116px] sm:w-[126px] md:w-full">
+    <div className="flex w-full flex-col items-stretch gap-3 rounded-[12px] bg-cream p-2 text-burgundy min-[360px]:flex-row md:block md:w-52.5 md:px-1.25 md:pt-1.5 md:pb-3.25">
+      <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[8px] min-[360px]:aspect-auto min-[360px]:w-29 sm:w-31.5 md:w-full">
         <Image
           src="/home/HeroSectionCard/Rectangle 3.svg"
           alt="Our latest 2026 Collection"

@@ -8,9 +8,9 @@ import {
 
 export function Footer() {
   return (
-    <footer className="-mx-2.5 -mb-2.5 bg-burgundy px-5 pt-16 pb-10 text-cream md:px-8 md:pt-16 md:pb-10 lg:px-[60px] lg:pt-20 lg:pb-12">
+    <footer className="-mx-2.5 -mb-2.5 bg-burgundy px-5 pt-16 pb-10 text-cream md:px-8 md:pt-16 md:pb-10 lg:px-15 lg:pt-20 lg:pb-12">
       <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-0">
-        <div className="flex flex-col gap-5 self-start text-[24px] font-medium text-section-title text-hero-text md:text-[28px] lg:max-w-[300px] lg:text-[32px]">
+        <div className="flex flex-col gap-5 self-start text-[24px] font-medium text-section-title text-hero-text md:text-[28px] lg:max-w-75 lg:text-[32px]">
           The perfect ring
           <br className="hidden lg:inline" /> to say yes.
         </div>
@@ -74,7 +74,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="-mx-5 mt-12 mb-8 h-0 border-t border-footer-divider md:-mx-8 lg:-mx-[60px] lg:mt-15 lg:mb-10" />
+      <div className="-mx-5 mt-12 mb-8 h-0 border-t border-footer-divider md:-mx-8 lg:-mx-15 lg:mt-15 lg:mb-10" />
 
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end md:gap-4 lg:gap-8">
         <div className="w-full md:w-auto md:shrink-0">
@@ -83,7 +83,7 @@ export function Footer() {
             alt="DUO"
             width={440}
             height={146}
-            className="h-auto w-full md:w-[210px] lg:w-[440px]"
+            className="h-auto w-full md:w-52.5 lg:w-110"
           />
         </div>
 

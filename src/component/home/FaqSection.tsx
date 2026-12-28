@@ -8,8 +8,8 @@ export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);
 
   return (
-    <section className="-mx-2.5 bg-card-bg px-2.5 py-16 md:px-8 md:py-24 lg:px-[50px] lg:py-40">
-      <div className="flex flex-col gap-[25px] lg:flex-row">
+    <section className="-mx-2.5 bg-card-bg px-2.5 py-16 md:px-8 md:py-24 lg:px-12.5 lg:py-40">
+      <div className="flex flex-col gap-6.25 lg:flex-row">
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">
           <div className="text-[28px] font-medium text-section-title text-burgundy-dark md:text-[30px] lg:text-[32px]">
@@ -70,7 +70,7 @@ export function FaqSection() {
                       {item.description}
                     </div>
 
-                    <div className="flex flex-col gap-[32px] pt-[32px]">
+                    <div className="flex flex-col gap-8 pt-8">
                       {item.points.map((point, pIdx) => (
                         <div
                           key={pIdx}

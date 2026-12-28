@@ -14,7 +14,7 @@ export function SearchBar() {
 
       <form
         onSubmit={handleSearch}
-        className="mt-5 flex w-full items-center justify-between gap-4 rounded-[12px] bg-hero-text px-[30px] py-[20px]"
+        className="mt-5 flex w-full items-center justify-between gap-4 rounded-[12px] bg-hero-text px-7.5 py-5"
       >
         <input
           type="text"
@@ -34,7 +34,7 @@ export function SearchBar() {
             alt="Search"
             width={15}
             height={15}
-            className="h-[15px] w-[15px]"
+            className="h-3.75 w-3.75"
           />
         </button>
       </form>

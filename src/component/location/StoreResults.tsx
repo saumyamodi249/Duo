@@ -23,7 +23,7 @@ export function StoreResults() {
   } = useFindStore();
 
   return (
-    <div className="lg:pt-[30px]">
+    <div className="lg:pt-7.5">
       <div className="flex items-center justify-between gap-4">
         <h3 className="text-[24px] font-medium text-subheading text-burgundy-dark">
           Results
@@ -42,7 +42,7 @@ export function StoreResults() {
               key={region}
               type="button"
               onClick={() => setSelectedRegion(region)}
-              className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[8px] border-[0.5px] px-[30px] py-[22px] text-[14px] font-medium leading-none transition-colors ${
+              className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[8px] border-[0.5px] px-7.5 py-5.5 text-[14px] font-medium leading-none transition-colors ${
                 isSelected
                   ? "border-transparent bg-burgundy text-hero-text"
                   : "border-muted-text bg-transparent text-burgundy-dark"
@@ -77,13 +77,13 @@ export function StoreResults() {
             alt="Search"
             width={15}
             height={15}
-            className="h-[15px] w-[15px]"
+            className="h-3.75 w-3.75"
           />
         </button>
       </form>
 
       {/* Mobile & Tablet: 2-col image cards; Desktop: 4-col white cards */}
-      <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-[42px] md:grid-cols-3 lg:mt-[30px] lg:grid-cols-4 lg:gap-5">
+      <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10.5 md:grid-cols-3 lg:mt-7.5 lg:grid-cols-4 lg:gap-5">
         {paginatedStores.map((store, idx) => {
           const isActive = activeStore.id === store.id;
           const mobileImg =
@@ -96,7 +96,7 @@ export function StoreResults() {
               key={store.id}
               type="button"
               onClick={() => setActiveStore(store)}
-              className={`flex cursor-pointer flex-col justify-between text-left transition-shadow lg:rounded-[8px] lg:bg-hero-text lg:p-[30px] ${
+              className={`flex cursor-pointer flex-col justify-between text-left transition-shadow lg:rounded-[8px] lg:bg-hero-text lg:p-7.5 ${
                 isActive
                   ? "lg:ring-1 lg:ring-burgundy/30"
                   : "lg:hover:shadow-sm"
@@ -116,7 +116,7 @@ export function StoreResults() {
                 {store.name}
               </div>
 
-              <div className="mt-2.5 text-[18px] font-extralight text-body text-muted-text lg:mt-[60px] lg:text-[15px]">
+              <div className="mt-2.5 text-[18px] font-extralight text-body text-muted-text lg:mt-15 lg:text-[15px]">
                 <div>{store.address}</div>
                 <div className="hidden lg:block">
                   {store.phone} &bull; {store.email}
@@ -133,7 +133,7 @@ export function StoreResults() {
         onPageChange={setCurrentPage}
         onPrevPage={handlePrevPage}
         onNextPage={handleNextPage}
-        className="mt-3 md:mt-5 lg:mt-[60px]"
+        className="mt-3 md:mt-5 lg:mt-15"
       />
     </div>
   );

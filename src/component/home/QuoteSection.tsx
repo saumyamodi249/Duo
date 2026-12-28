@@ -9,10 +9,10 @@ export function QuoteSection() {
           alt=""
           width={60}
           height={48}
-          className="h-auto w-[48px] md:w-[64px] lg:w-[78px]"
+          className="h-auto w-12 md:w-16 lg:w-19.5"
         />
 
-        <div className="max-w-[851px] text-[24px] font-medium text-section-title text-burgundy-dark md:text-[36px] lg:text-[48px]">
+        <div className="max-w-212.75 text-[24px] font-medium text-section-title text-burgundy-dark md:text-[36px] lg:text-[48px]">
        What we have once enjoyed we can never lose. All that we love deeply becomes a part of us.
         </div>
       </div>

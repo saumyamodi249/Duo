@@ -16,13 +16,13 @@ export function CollectionCircle({
 }: CollectionCircleProps) {
   return (
     <div className="flex items-center justify-center py-4 md:py-0">
-      <div className="relative flex h-[200px] w-[200px] items-center justify-center rounded-full border border-track-bg min-[360px]:h-[260px] min-[360px]:w-[260px] sm:h-[320px] sm:w-[320px] md:h-[340px] md:w-[340px] lg:h-[420px] lg:w-[420px] xl:h-[500px] xl:w-[500px]">
+      <div className="relative flex h-50 w-50 items-center justify-center rounded-full border border-track-bg min-[360px]:h-65 min-[360px]:w-65 sm:h-80 sm:w-80 md:h-85 md:w-85 lg:h-105 lg:w-105 xl:h-125 xl:w-125">
         <Image
           src={activeItem.image}
           alt={activeItem.name}
           width={290}
           height={290}
-          className="h-[115px] w-[115px] object-contain min-[360px]:h-[150px] min-[360px]:w-[150px] sm:h-[185px] sm:w-[185px] md:h-[195px] md:w-[195px] lg:h-[240px] lg:w-[240px] xl:h-[290px] xl:w-[290px]"
+          className="h-28.75 w-28.75 object-contain min-[360px]:h-37.5 min-[360px]:w-37.5 sm:h-46.25 sm:w-46.25 md:h-48.75 md:w-48.75 lg:h-60 lg:w-60 xl:h-72.5 xl:w-72.5"
         />
 
         {COLLECTION_ITEMS.map((item, idx) => {

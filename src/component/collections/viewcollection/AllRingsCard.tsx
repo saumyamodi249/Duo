@@ -51,7 +51,7 @@ export function AllRingsCard({
   return (
     <>
       {/* Filter Bar */}
-      <div className="px-2.5 pt-12 md:px-8 md:pt-20 lg:px-[50px] lg:pt-30">
+      <div className="px-2.5 pt-12 md:px-8 md:pt-20 lg:px-12.5 lg:pt-30">
         <div className="flex items-center justify-between gap-4">
           <div className="text-[20px] font-medium text-subheading text-burgundy-dark md:text-[24px]">
             Choose a collections
@@ -67,7 +67,7 @@ export function AllRingsCard({
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUpOrLeave}
           onMouseLeave={handleMouseUpOrLeave}
-          className="mt-5 flex flex-nowrap gap-2.5 overflow-x-auto select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-[30px]"
+          className="mt-5 flex flex-nowrap gap-2.5 overflow-x-auto select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mt-7.5"
         >
           {COLLECTION_FILTERS.map((filter, idx) => {
             const isActive = selectedIndex === idx;
@@ -80,7 +80,7 @@ export function AllRingsCard({
                   onSelectFilter(idx);
                 }}
                 aria-pressed={isActive}
-                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border-[0.5px] px-[30px] py-[22px] text-[16px] font-normal leading-[1.5] tracking-[0.02em] transition-colors lg:py-[14px] lg:px-[17.5px] lg:text-[12px] lg:font-medium lg:leading-none lg:tracking-normal ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border-[0.5px] px-7.5 py-5.5 text-[16px] font-normal leading-[1.5] tracking-[0.02em] transition-colors lg:py-3.5 lg:px-[17.5px] lg:text-[12px] lg:font-medium lg:leading-none lg:tracking-normal ${
                   isActive
                     ? "border-transparent bg-burgundy text-hero-text"
                     : "border-muted-text bg-transparent text-burgundy-dark hover:border-burgundy"
@@ -108,7 +108,7 @@ export function AllRingsCard({
       </div>
 
       {/* Laptop: Full 4-col grid */}
-      <div className="mt-[30px] hidden gap-x-5 gap-y-10 lg:grid lg:grid-cols-4 lg:px-[50px]">
+      <div className="mt-7.5 hidden gap-x-5 gap-y-10 lg:grid lg:grid-cols-4 lg:px-12.5">
         {rings.map((ring) => (
           <RingCard
             key={ring.id}

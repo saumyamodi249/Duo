@@ -10,7 +10,7 @@ export function Form() {
     useContactForm();
 
   return (
-    <section className="w-full bg-cream-light px-2.5 py-20 md:px-8 md:py-24 lg:px-[51px] lg:py-30">
+    <section className="w-full bg-cream-light px-2.5 py-20 md:px-8 md:py-24 lg:px-12.75 lg:py-30">
       <div className="flex flex-col justify-between gap-10 md:gap-12 lg:flex-row lg:gap-0">
         {/* Left: 30% */}
         <div className="w-full lg:w-[50%]">
@@ -18,7 +18,7 @@ export function Form() {
             Infos contact
           </div>
 
-          <div className="flex flex-col gap-[10px] pt-[30px] text-[16px] font-normal text-contact-text md:gap-[15px] md:pt-5 md:text-[15px]">
+          <div className="flex flex-col gap-2.5 pt-7.5 text-[16px] font-normal text-contact-text md:gap-3.75 md:pt-5 md:text-[15px]">
             {CONTACT_INFO.map((item) => (
               <div key={item.id} className="flex items-center gap-3">
                 <Image
@@ -37,9 +37,9 @@ export function Form() {
         {/* Right: 70% */}
         <form
           onSubmit={handleSubmit}
-          className="flex w-full lg:w-[70%] flex-col gap-[10px] md:gap-6"
+          className="flex w-full lg:w-[70%] flex-col gap-2.5 md:gap-6"
         >
-          <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
               <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 First Name
@@ -67,7 +67,7 @@ export function Form() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-[10px] md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
               <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Email
@@ -104,7 +104,7 @@ export function Form() {
               onChange={(val) => handleFieldChange("subject", val)}
               placeholder="Choisissez un sujet"
               ariaLabel="Sujets"
-              menuClassName="-inset-x-[21px]"
+              menuClassName="-inset-x-5.25"
               options={CONTACT_SUBJECTS.map((s) => ({ label: s, value: s }))}
             />
           </div>
@@ -159,7 +159,7 @@ export function Form() {
           <div className="pt-2 md:pt-1 lg:pt-0">
             <button
               type="submit"
-              className="inline-flex w-full max-w-[350px] cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-[260px] md:whitespace-nowrap md:px-[30px] md:py-[22px] md:text-[15px]"
+              className="inline-flex w-full max-w-87.5 cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-65 md:whitespace-nowrap md:px-7.5 md:py-5.5 md:text-[15px]"
             >
               <div>Send your message</div>
               <Image
