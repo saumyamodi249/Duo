@@ -159,7 +159,7 @@ export function Form() {
           <div className="pt-2 md:pt-1 lg:pt-0">
             <button
               type="submit"
-              className="inline-flex w-full max-w-87.5 cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-65 md:whitespace-nowrap md:px-7.5 md:py-5.5 md:text-[15px]"
+              className="inline-flex w-full max-w-87.5 cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-65 md:whitespace-nowrap md:px-7.5 md:py-5.5 md:text-[16px]"
             >
               <div>Send your message</div>
               <Image

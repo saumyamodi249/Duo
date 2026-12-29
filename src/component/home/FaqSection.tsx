@@ -8,11 +8,11 @@ export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);
 
   return (
-    <section className="-mx-2.5 bg-card-bg px-2.5 py-16 md:px-8 md:py-24 lg:px-12.5 lg:py-40">
-      <div className="flex flex-col gap-6.25 lg:flex-row">
+    <section className="-mx-2.5 bg-card-bg px-5 py-20 md:px-8 md:py-24 lg:px-12.5 lg:py-40">
+      <div className="flex flex-col gap-10 lg:flex-row">
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">
-          <div className="text-[28px] font-medium text-section-title text-burgundy-dark md:text-[30px] lg:text-[32px]">
+          <div className="text-[24px] font-medium text-section-title text-burgundy-dark md:text-[30px] lg:text-[32px]">
             Questions?
             <br />
             We have the answers.
@@ -26,7 +26,7 @@ export function FaqSection() {
             return (
               <div
                 key={item.id}
-                className="border-b border-divider-faq py-8 first:pt-0"
+                className="border-b border-divider-faq py-[30px] first:pt-0"
               >
                 <button
                   type="button"
@@ -34,7 +34,7 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                 >
-                  <div className="text-[17px] font-medium text-card-title text-burgundy-dark md:text-[19px] lg:text-[20px]">
+                  <div className="text-[18px] font-medium text-card-title text-burgundy-dark md:text-[19px] lg:text-[20px]">
                     {item.question}
                   </div>
                   <div className="flex h-3 w-3 shrink-0 items-center justify-center text-burgundy">
@@ -66,7 +66,7 @@ export function FaqSection() {
 
                 {isOpen && (
                   <div className="pt-8">
-                    <div className="text-[15px] font-normal text-body text-muted-text">
+                    <div className="text-[16px] font-normal text-body text-muted-text">
                       {item.description}
                     </div>
 
@@ -74,7 +74,7 @@ export function FaqSection() {
                       {item.points.map((point, pIdx) => (
                         <div
                           key={pIdx}
-                          className="flex items-center gap-4 text-[15px] font-normal text-body text-muted-text"
+                          className="flex items-center gap-4 text-[16px] font-normal text-body text-muted-text"
                         >
                           <Image
                             src="/home/FaqSection/faq-dot.svg"

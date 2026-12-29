@@ -99,7 +99,7 @@ export function StorySection() {
           <div className="relative z-10 w-full md:w-auto">
             <button
               type="button"
-              className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-burgundy px-7.5 py-5 text-[15px] font-medium text-nav-btn text-cream md:w-85"
+              className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-burgundy px-7.5 py-5 text-[16px] font-medium text-nav-btn text-cream md:w-85"
             >
               <div>Discover our story</div>
               <Image

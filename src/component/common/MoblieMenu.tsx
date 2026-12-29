@@ -108,7 +108,7 @@ export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
             <button
               type="button"
               onClick={onClose}
-              className="flex h-[55px] w-full cursor-pointer items-center justify-between rounded-[12px] bg-[#F2EDDF] px-[30px] py-[22px] text-[15px] font-medium text-body text-[#75242D]"
+              className="flex h-[55px] w-full cursor-pointer items-center justify-between rounded-[12px] bg-[#F2EDDF] px-[30px] py-[22px] text-[16px] font-medium text-body text-[#75242D]"
             >
               <div>Start my creation</div>
               <Image

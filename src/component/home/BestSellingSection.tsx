@@ -27,7 +27,7 @@ export function BestSellingSection() {
         <div className="w-full md:w-auto">
           <Link
             href="/collections"
-            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-7.5 py-5.5 text-[15px] font-medium text-cream text-nav-btn md:w-81.25"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-7.5 py-5.5 text-[16px] font-medium text-cream text-nav-btn md:w-81.25"
           >
             <div>View all rings</div>
             <Image
@@ -48,7 +48,7 @@ export function BestSellingSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
         onMouseLeave={stopDragging}
-        className="flex cursor-grab select-none gap-5 overflow-x-auto pl-2.5 pr-2.5 pt-10 pb-20 md:pl-8 md:pr-8 lg:pl-12.5 lg:pr-13 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-2.5 flex cursor-grab select-none gap-5 overflow-x-auto px-5 pt-10 pb-10 md:px-10.5 lg:px-15 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (
           <RingCard
@@ -64,7 +64,7 @@ export function BestSellingSection() {
       <ScrollProgressBar
         indicatorRef={indicatorRef}
         onBarClick={handleBarClick}
-        className="pb-5 pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-15 lg:pr-15.5"
+        className=" pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-15 lg:pr-15.5"
       />
     </section>
   );

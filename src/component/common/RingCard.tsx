@@ -32,7 +32,7 @@ export function RingCard({
       <div className="pt-7.5">
         <button
           type="button"
-          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-[12px] border border-burgundy/40 px-7.5 py-5.5 text-center text-[16px] font-normal text-burgundy text-nav-btn transition-colors hover:border-burgundy md:justify-between md:text-left md:text-[15px]"
+          className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-[12px] border border-burgundy/40 px-7.5 py-5.5 text-center text-[16px] font-normal text-burgundy text-nav-btn transition-colors hover:border-burgundy md:justify-between md:text-left"
         >
           <div>{buttonLabel}</div>
           {buttonIcon ?? (

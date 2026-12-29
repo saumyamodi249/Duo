@@ -29,10 +29,10 @@ export function FindStoreSection() {
           </div>
         </div>
 
-        <div className="flex w-full justify-center px-2.5">
+        <div className="flex w-full justify-center px-5">
           <button
             type="button"
-            className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-cream px-7.5 py-5.5 text-[15px] font-medium text-nav-btn text-burgundy md:w-78.25"
+            className="inline-flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-cream px-7.5 py-5.5 text-[16px] font-medium text-nav-btn text-burgundy md:w-78.25"
           >
             <div>Find a store</div>
             <Image

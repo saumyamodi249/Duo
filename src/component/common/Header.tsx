@@ -128,7 +128,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
           <button
             type="button"
-            className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[15px] font-medium text-body lg:flex lg:w-52.5 ${
+            className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[16px] font-medium text-body lg:flex lg:w-52.5 ${
               isLight ? "bg-burgundy text-cream" : "bg-cream text-burgundy"
             }`}
           >
