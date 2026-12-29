@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
+import { OurCollection } from "@/component/ourcollection/OurCollection";
 import { useHeader } from "@/hooks/useHeader";
 import type { HeaderProps } from "@/types/common";
 import { NAV_ITEMS } from "@/utils/header";
@@ -14,37 +15,51 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
   const pathname = usePathname();
   const { language, isMobileMenuOpen, toggleMobileMenu, cycleLanguage } =
     useHeader();
+  const [isCollectionsOpen, setIsCollectionsOpen] = useState(false);
 
-  const isCollectionsPage = pathname.startsWith("/collections");
+  const isCollectionsPage = pathname.startsWith("/ourcollection");
   const isLight = variant === "light" || isCollectionsPage;
+  const isLightHeader = isLight || isCollectionsOpen;
 
   const isNavActive = (href?: string, hasDropdown?: boolean) => {
-    if (hasDropdown) return isCollectionsPage;
+    if (hasDropdown) return isCollectionsPage || isCollectionsOpen;
     if (!href) return false;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
     <>
-      {isLight && (
+      {(isLight || isCollectionsOpen) && (
         <div aria-hidden="true" className="h-[82px] shrink-0 md:h-[94px]" />
       )}
+      {isCollectionsOpen && (
+        <div
+          aria-hidden="true"
+          onMouseEnter={() => setIsCollectionsOpen(false)}
+          className="fixed inset-0 z-30 hidden bg-black/25 lg:block"
+        />
+      )}
       <header
-        className={`z-40 border-b px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5 ${
-          isLight
-            ? "fixed top-2.5 right-2.5 left-2.5 w-auto border-burgundy/15 bg-cream-light"
-            : "relative w-full border-hero-text/30"
+        onMouseLeave={() => setIsCollectionsOpen(false)}
+        className={`z-40 border-b ${
+          isCollectionsOpen
+            ? "fixed top-0 right-0 left-0 w-full border-burgundy/15 bg-dropdown-bg px-7.5 pt-7.5 pb-5.5 md:px-10.5 md:pb-6.75 lg:px-15"
+            : isLight
+              ? "fixed top-2.5 right-2.5 left-2.5 w-auto border-burgundy/15 bg-cream-light px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5"
+              : "relative w-full border-hero-text/30 px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5"
         }`}
       >
       <div
         className={`relative flex items-center justify-between text-[15px] font-medium ${
-          isLight ? "text-burgundy-dark" : "text-hero-text"
+          isLightHeader ? "text-burgundy-dark" : "text-hero-text"
         }`}
       >
         {/* Logo */}
         <Link href="/" className="flex items-center">
           <Image
-            src={isLight ? "/notfoundpage/duo-logo.svg" : "/header/logo.svg"}
+            src={
+              isLightHeader ? "/notfoundpage/duo-logo.svg" : "/header/logo.svg"
+            }
             alt="DUO"
             width={96}
             height={32}
@@ -59,7 +74,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
             const active = isNavActive(item.href, item.hasDropdown);
             const desktopLinkClass = `cursor-pointer ${
               active
-                ? isLight
+                ? isLightHeader
                   ? "text-burgundy"
                   : "text-hero-text"
                 : ""
@@ -68,13 +83,15 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
             return item.hasDropdown ? (
               <Link
                 key={item.label}
-                href="/collections"
+                href="/ourcollection/collections"
+                onMouseEnter={() => setIsCollectionsOpen(true)}
+                onClick={() => setIsCollectionsOpen(false)}
                 className={`flex items-center gap-1.5 ${desktopLinkClass}`}
               >
                 <div>{item.label}</div>
                 <LuChevronDown
                   size={14}
-                  className={`${
+                  className={`transition-transform ${
                     active ? "rotate-180" : ""
                   }`}
                 />
@@ -112,7 +129,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
             <div
               className={`h-3.5 border-l ${
-                isLight ? "border-burgundy/30" : "border-hero-text"
+                isLightHeader ? "border-burgundy/30" : "border-hero-text"
               }`}
             />
 
@@ -129,13 +146,15 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           <button
             type="button"
             className={`hidden cursor-pointer items-center justify-between rounded-[8px] px-5 py-3 text-[16px] font-medium text-body lg:flex lg:w-52.5 ${
-              isLight ? "bg-burgundy text-cream" : "bg-cream text-burgundy"
+              isLightHeader
+                ? "bg-burgundy text-cream"
+                : "bg-cream text-burgundy"
             }`}
           >
             <div>Start my creation</div>
             <Image
               src={
-                isLight
+                isLightHeader
                   ? "/common-assets/arrow-up-right.svg"
                   : "/header/arrow-up-right.svg"
               }
@@ -179,6 +198,11 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           </button>
         </div>
       </div>
+        {isCollectionsOpen && (
+          <div className="absolute top-full right-0 left-0 z-40 hidden border-t border-burgundy/10 bg-dropdown-bg px-2.5 shadow-lg lg:block">
+            <OurCollection onClose={() => setIsCollectionsOpen(false)} />
+          </div>
+        )}
       </header>
 
       <MoblieMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} />

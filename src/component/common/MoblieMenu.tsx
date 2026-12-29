@@ -14,7 +14,7 @@ interface MoblieMenuProps {
 
 export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
   const pathname = usePathname();
-  const isCollectionsPage = pathname.startsWith("/collections");
+  const isCollectionsPage = pathname.startsWith("/ourcollection");
 
   const isNavActive = (href?: string, hasDropdown?: boolean) => {
     if (hasDropdown) return isCollectionsPage;
@@ -75,7 +75,7 @@ export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
               return item.hasDropdown ? (
                 <Link
                   key={item.label}
-                  href="/collections"
+                  href="/ourcollection/collections"
                   onClick={onClose}
                   className={linkClass}
                 >
