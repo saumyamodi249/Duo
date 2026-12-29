@@ -48,7 +48,13 @@ export interface CollectionsOverlayProps {
   onClose: () => void;
 }
 
+export interface OurCollectionProps {
+  onClose?: () => void;
+}
+
 export interface CollectionHeroSectionProps {
+  initialSlug?: string;
+  initialImage?: string;
   activeIndex?: number;
   activeItem?: CollectionItem;
   onPrev?: () => void;
@@ -103,6 +109,7 @@ export interface ClientTestimonial {
 }
 
 export interface CollectionListProps {
+  collectionSlug?: string;
   activeItem: CollectionItem;
   onPrev: () => void;
   onNext: () => void;
@@ -131,4 +138,9 @@ export interface PaginationProps {
   onPrevPage: () => void;
   onNextPage: () => void;
   className?: string;
+}
+
+export interface CollectionImageProps {
+  src: string;
+  alt: string;
 }

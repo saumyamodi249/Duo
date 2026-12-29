@@ -5,18 +5,18 @@ import type {
 } from "@/types/common";
 
 export const COLLECTION_ITEMS: CollectionItem[] = [
-  { id: "col-1", name: "Silver Heart 658", image: "/rings/ring-1.svg" },
-  { id: "col-2", name: "Classique 276", image: "/rings/ring-2.svg" },
-  { id: "col-3", name: "Bicolor 011", image: "/rings/ring-3.svg" },
-  { id: "col-4", name: "Silver Heart 658", image: "/rings/ring-1.svg" },
-  { id: "col-5", name: "Classique 276", image: "/rings/ring-2.svg" },
-  { id: "col-6", name: "Bicolor 011", image: "/rings/ring-3.svg" },
-  { id: "col-7", name: "Silver Heart 658", image: "/rings/ring-1.svg" },
-  { id: "col-8", name: "Classique 276", image: "/rings/ring-2.svg" },
-  { id: "col-9", name: "Bicolor 011", image: "/rings/ring-3.svg" },
-  { id: "col-10", name: "Silver Heart 658", image: "/rings/ring-1.svg" },
-  { id: "col-11", name: "Classique 276", image: "/rings/ring-2.svg" },
-  { id: "col-12", name: "Bicolor 011", image: "/rings/ring-3.svg" },
+  { id: "col-1", name: "Silver heart", image: "/rings/ring-1.svg" },
+  { id: "col-2", name: "Perlé", image: "/rings/ring-2.svg" },
+  { id: "col-3", name: "Romance", image: "/rings/ring-3.svg" },
+  { id: "col-4", name: "Vintage", image: "/rings/ring-4.svg" },
+  { id: "col-5", name: "Classic", image: "/rings/ring-5.svg" },
+  { id: "col-6", name: "Contemporain", image: "/rings/ring-6.svg" },
+  { id: "col-7", name: "Artisanal", image: "/rings/ring-7.svg" },
+  { id: "col-8", name: "Brillant", image: "/rings/ring-8.svg" },
+  { id: "col-9", name: "Bicolore", image: "/rings/ring-9.svg" },
+  { id: "col-10", name: "Marked by love", image: "/rings/ring-10.svg" },
+  { id: "col-11", name: "Steals your heart", image: "/rings/ring-11.svg" },
+  { id: "col-12", name: "Multicolor", image: "/rings/ring-12.svg" },
 ];
 
 export const DOT_ROTATIONS = [
