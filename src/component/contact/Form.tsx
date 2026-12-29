@@ -40,7 +40,7 @@ export function Form() {
           className="flex w-full lg:w-[70%] flex-col gap-2.5 md:gap-6"
         >
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
+            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
               <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 First Name
               </div>
@@ -53,7 +53,7 @@ export function Form() {
               />
             </div>
 
-            <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
+            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
               <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Last Name
               </div>
@@ -68,7 +68,7 @@ export function Form() {
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
+            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
               <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Email
               </div>
@@ -81,7 +81,7 @@ export function Form() {
               />
             </div>
 
-            <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
+            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
               <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
                 Phone
               </div>
@@ -95,7 +95,7 @@ export function Form() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
+          <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
             <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
               Sujets
             </div>
@@ -122,7 +122,7 @@ export function Form() {
             />
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="my-2.5 flex items-center gap-3 md:my-0">
             <button
               type="button"
               onClick={toggleAgreed}
