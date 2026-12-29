@@ -9,6 +9,7 @@ import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
 import { useHeader } from "@/hooks/useHeader";
 import type { HeaderProps } from "@/types/common";
 import { NAV_ITEMS } from "@/utils/header";
+import { MoblieMenu } from "./MoblieMenu";
 
 function HeaderContent({ variant = "dark" }: HeaderProps) {
   const pathname = usePathname();
@@ -76,7 +77,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
               active
                 ? isLight
                   ? "text-burgundy"
-                  : "text-hero-text underline decoration-1 underline-offset-8"
+                  : "text-hero-text"
                 : ""
             }`;
 
@@ -196,84 +197,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
       </div>
     </motion.header>
 
-      <div
-        onClick={toggleMobileMenu}
-        className={`fixed inset-0 z-50 bg-black/50 lg:hidden ${
-          isMobileMenuOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className={`w-full bg-cream-light pb-5 text-burgundy-dark shadow-lg ${
-            isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
-          }`}
-        >
-          <div className="flex items-center justify-between border-b border-burgundy/20 px-5 pt-5 pb-4">
-            <Link
-              href="/"
-              onClick={toggleMobileMenu}
-              className="flex items-center"
-            >
-              <Image
-                src="/notfoundpage/duo-logo.svg"
-                alt="DUO"
-                width={96}
-                height={32}
-                className="h-8 w-auto"
-              />
-            </Link>
-
-            <button
-              type="button"
-              onClick={toggleMobileMenu}
-              aria-label="Close Menu"
-              className="flex h-10.5 w-10.5 cursor-pointer items-center justify-center rounded-[8px] border border-burgundy/30 text-burgundy"
-            >
-              <LuX size={20} />
-            </button>
-          </div>
-
-          <div className="mx-5 flex flex-col gap-2 border-b border-divider-faq py-5 text-[15px] font-medium text-burgundy-dark">
-            {NAV_ITEMS.map((item) => {
-              const active = isNavActive(item.href, item.hasDropdown);
-              const mobileLinkClass = `-mx-3 cursor-pointer rounded-[8px] px-3 py-2.5 text-left ${
-                active ? "bg-burgundy/10 text-burgundy" : ""
-              }`;
-
-              return item.hasDropdown ? (
-                <Link
-                  key={item.label}
-                  href="/collections"
-                  onClick={toggleMobileMenu}
-                  className={mobileLinkClass}
-                >
-                  {item.label}
-                </Link>
-              ) : item.href ? (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={toggleMobileMenu}
-                  className={mobileLinkClass}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={toggleMobileMenu}
-                  className={mobileLinkClass}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <MoblieMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} />
     </>
   );
 }
