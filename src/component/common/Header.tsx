@@ -3,8 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Suspense } from "react";
 import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
 import { useHeader } from "@/hooks/useHeader";
 import type { HeaderProps } from "@/types/common";
@@ -15,24 +14,9 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
   const pathname = usePathname();
   const { language, isMobileMenuOpen, toggleMobileMenu, cycleLanguage } =
     useHeader();
-  const { scrollY } = useScroll();
-  const previousScrollY = useRef(0);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 
   const isCollectionsPage = pathname.startsWith("/collections");
   const isLight = variant === "light" || isCollectionsPage;
-
-  useMotionValueEvent(scrollY, "change", (currentScrollY) => {
-    const previous = previousScrollY.current;
-
-    if (currentScrollY < 1 || currentScrollY < previous) {
-      setIsHeaderVisible(true);
-    } else if (currentScrollY > previous) {
-      setIsHeaderVisible(false);
-    }
-
-    previousScrollY.current = currentScrollY;
-  });
 
   const isNavActive = (href?: string, hasDropdown?: boolean) => {
     if (hasDropdown) return isCollectionsPage;
@@ -42,16 +26,16 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
   return (
     <>
-    <motion.header
-      initial={false}
-      animate={{ y: isHeaderVisible ? 0 : "-110%" }}
-      transition={{ duration: 0.24, ease: "easeOut" }}
-      className={`fixed top-2.5 right-2.5 left-2.5 z-40 w-auto border-b px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5 ${
-        isLight
-          ? "border-burgundy/15 bg-cream-light"
-          : "border-hero-text/30"
-      }`}
-    >
+      {isLight && (
+        <div aria-hidden="true" className="h-[82px] shrink-0 md:h-[94px]" />
+      )}
+      <header
+        className={`z-40 border-b px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5 ${
+          isLight
+            ? "fixed top-2.5 right-2.5 left-2.5 w-auto border-burgundy/15 bg-cream-light"
+            : "relative w-full border-hero-text/30"
+        }`}
+      >
       <div
         className={`relative flex items-center justify-between text-[15px] font-medium ${
           isLight ? "text-burgundy-dark" : "text-hero-text"
@@ -195,7 +179,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           </button>
         </div>
       </div>
-    </motion.header>
+      </header>
 
       <MoblieMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} />
     </>
@@ -204,11 +188,8 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 
 export function Header(props: HeaderProps) {
   return (
-    <>
-      <div aria-hidden="true" className="h-[82px] shrink-0 md:h-[94px]" />
-      <Suspense fallback={null}>
-        <HeaderContent {...props} />
-      </Suspense>
-    </>
+    <Suspense fallback={null}>
+      <HeaderContent {...props} />
+    </Suspense>
   );
 }
