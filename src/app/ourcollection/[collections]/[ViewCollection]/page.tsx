@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { ViewCollectionPage } from "@/component/collections/viewcollection/ViewCollectionPage";
+import { ViewCollectionPage } from "@/component/ourcollection/collections/viewcollection/ViewCollectionPage";
 import { Footer } from "@/component/common/Footer";
 import { Header } from "@/component/common/Header";
 
