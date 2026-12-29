@@ -1,0 +1,85 @@
+"use client";
+
+import Image from "next/image";
+import { ScrollProgressBar } from "@/component/common/ScrollProgressBar";
+import { SALES_SHOPS } from "@/data/collections";
+import { useBestSellingScroll } from "@/hooks/useHome";
+
+export function SalesShopSection() {
+  const {
+    scrollRef,
+    indicatorRef,
+    handleScroll,
+    handleMouseDown,
+    handleMouseMove,
+    stopDragging,
+    handleBarClick,
+  } = useBestSellingScroll();
+
+  return (
+    <section className="-mx-2.5 bg-burgundy-dark px-5 py-16 md:px-10.5 md:py-24 lg:px-15 lg:py-30">
+      <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+        <div className="text-[36px] font-medium text-section-title text-cream md:text-[40px] lg:text-[48px]">
+          Sales shope
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex w-full max-w-78.25 cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rose-border py-5.5 pr-5 pl-7.5 text-[16px] font-medium text-cream text-nav-btn md:w-78.25 md:py-5 md:text-[13px]"
+        >
+          <div>Find a store</div>
+          <Image
+            src="/common-assets/arrow-up-right.svg"
+            alt=""
+            width={9}
+            height={9}
+            className="h-2.5 w-2.5 shrink-0"
+          />
+        </button>
+      </div>
+
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={stopDragging}
+        onMouseLeave={stopDragging}
+        className="mt-10 flex cursor-grab select-none gap-4 overflow-x-auto active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:cursor-auto lg:grid-cols-3 lg:gap-5 lg:overflow-visible"
+      >
+        {SALES_SHOPS.map((shop) => (
+          <div
+            key={shop.id}
+            className="flex w-[72vw] flex-none flex-col md:w-[45vw] lg:w-auto"
+          >
+            <div className="aspect-[1.2] w-full overflow-hidden rounded-[8px] bg-burgundy-dark">
+              <Image
+                src={shop.image}
+                alt={shop.name}
+                width={420}
+                height={350}
+                draggable={false}
+                className="pointer-events-none h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="pt-5 text-[18px] font-medium leading-[1.4] text-cream md:text-[20px]">
+              {shop.name}
+            </div>
+            <div className="pt-2.5 text-[16px] font-normal text-body text-footer-muted lg:text-[15px]">
+              {shop.address}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <ScrollProgressBar
+        indicatorRef={indicatorRef}
+        onBarClick={handleBarClick}
+        trackClassName="bg-cream/20"
+        indicatorClassName="w-1/3 bg-cream"
+        className="mt-10 lg:hidden"
+      />
+    </section>
+  );
+}
