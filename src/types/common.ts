@@ -69,6 +69,7 @@ export interface PageHeroProps {
 
 export interface OurCollectionProps {
   onClose?: () => void;
+  disableCurtain?: boolean;
 }
 
 export interface CollectionHeroSectionProps {

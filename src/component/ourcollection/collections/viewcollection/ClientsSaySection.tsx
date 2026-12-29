@@ -1,18 +1,41 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "motion/react";
 import { CLIENT_TESTIMONIALS } from "@/data/collections";
+
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ClientsSaySection() {
   return (
     <section className="w-full px-2.5 pt-20 pb-16 md:px-8 md:pt-28 md:pb-20 lg:px-12.5 lg:pt-59.25 lg:pb-30">
-      <div className="text-4xl font-medium text-section-title text-burgundy-dark md:text-[2.5rem] lg:text-5xl">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
+        className="text-4xl font-medium text-section-title text-burgundy-dark md:text-[2.5rem] lg:text-5xl"
+      >
         What clients say
-      </div>
+      </motion.div>
 
       <div className="mt-7.5 grid grid-cols-1 gap-5.5 md:mt-10 lg:grid-cols-3">
-        {CLIENT_TESTIMONIALS.map((item) => (
-          <div
+        {CLIENT_TESTIMONIALS.map((item, idx) => (
+          <motion.div
             key={item.id}
-            className="flex flex-col justify-between rounded-xl border border-testimonial-border p-7.5 md:p-9"
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            whileHover={{
+              y: -5,
+              transition: { duration: 0.28, ease: EDITORIAL_EASE },
+            }}
+            transition={{
+              duration: 0.75,
+              delay: 0.1 + idx * 0.12,
+              ease: EDITORIAL_EASE,
+            }}
+            className="flex flex-col justify-between rounded-xl border border-testimonial-border p-7.5 transition-shadow duration-300 hover:shadow-md md:p-9"
           >
             <div>
               <Image
@@ -52,7 +75,7 @@ export function ClientsSaySection() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

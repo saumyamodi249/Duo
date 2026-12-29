@@ -15,8 +15,12 @@ export function BestSellingSection() {
     handleMouseDown,
     handleMouseMove,
     stopDragging,
+    handleMouseEnter,
+    handleMouseLeave,
+    handleTouchStart,
+    handleTouchEnd,
     handleBarClick,
-  } = useBestSellingScroll();
+  } = useBestSellingScroll({ autoScroll: true });
   return (
     <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
       <div className="flex flex-col justify-between gap-5 px-2.5 md:flex-row md:items-center md:gap-4 md:px-8 lg:pl-12.5 lg:pr-13">
@@ -47,7 +51,11 @@ export function BestSellingSection() {
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
-        onMouseLeave={stopDragging}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         className="-mx-2.5 flex cursor-grab select-none gap-5 overflow-x-auto px-5 pt-10 pb-10 md:px-10.5 lg:px-15 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {BEST_SELLING_RINGS.map((ring) => (

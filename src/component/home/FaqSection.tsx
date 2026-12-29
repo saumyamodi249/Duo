@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "motion/react";
 import { LuMinus, LuPlus } from "react-icons/lu";
 import { FAQ_ITEMS } from "@/data/home";
 import { useFaq } from "@/hooks/useHome";
@@ -13,11 +14,17 @@ export function FaqSection() {
       <div className="flex flex-col gap-10 lg:flex-row">
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">
-          <div className="text-2xl font-medium text-section-title text-burgundy-dark md:text-[1.875rem] lg:text-[2rem]">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            className="text-2xl font-medium text-section-title text-burgundy-dark md:text-[1.875rem] lg:text-[2rem]"
+          >
             Questions?
             <br />
             We have the answers.
-          </div>
+          </motion.div>
         </div>
 
         {/* Right 60% */}
@@ -25,8 +32,16 @@ export function FaqSection() {
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
-              <div
+              <motion.div
                 key={item.id}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.1 + index * 0.1,
+                  ease: "easeOut",
+                }}
                 className="border-b border-divider-faq py-7.5 first:pt-0"
               >
                 <button
@@ -72,7 +87,7 @@ export function FaqSection() {
                     </div>
                   </div>
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>

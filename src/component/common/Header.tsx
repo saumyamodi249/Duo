@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
 import { OurCollection } from "@/component/ourcollection/OurCollection";
 import { useHeader } from "@/hooks/useHeader";
@@ -10,36 +11,49 @@ import type { HeaderProps } from "@/types/common";
 import { NAV_ITEMS } from "@/utils/header";
 import { MoblieMenu } from "./MoblieMenu";
 
+const CURTAIN_EASE = [0.37, 0, 0.2, 1] as const;
+const CURTAIN_EXIT_EASE = [0.4, 0, 0.2, 1] as const;
+
 function HeaderContent({ variant = "dark" }: HeaderProps) {
   const {
     language,
     isMobileMenuOpen,
     isCollectionsOpen,
+    isHeaderExpanded,
     isLight,
     isLightHeader,
     isNavActive,
     toggleMobileMenu,
     openCollections,
+    scheduleCloseCollections,
     closeCollections,
+    handleDropdownExitComplete,
     cycleLanguage,
   } = useHeader(variant);
 
   return (
     <>
-      {(isLight || isCollectionsOpen) && (
+      {(isLight || isHeaderExpanded) && (
         <div aria-hidden="true" className="h-20.5 shrink-0 md:h-23.5" />
       )}
-      {isCollectionsOpen && (
-        <div
-          aria-hidden="true"
-          onMouseEnter={closeCollections}
-          className="fixed inset-0 z-30 hidden bg-black/25 lg:block"
-        />
-      )}
+      <AnimatePresence>
+        {isCollectionsOpen && (
+          <motion.div
+            key="collections-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
+            transition={{ duration: 0.9, ease: CURTAIN_EASE }}
+            aria-hidden="true"
+            onMouseEnter={closeCollections}
+            className="fixed inset-0 z-30 hidden bg-black/25 will-change-[opacity] lg:block"
+          />
+        )}
+      </AnimatePresence>
       <header
-        onMouseLeave={closeCollections}
-        className={`z-40 border-b ${
-          isCollectionsOpen
+        onMouseLeave={scheduleCloseCollections}
+        className={`z-40 border-b transition-colors duration-300 ease-out ${
+          isHeaderExpanded
             ? "fixed top-0 right-0 left-0 w-full border-burgundy/15 bg-dropdown-bg px-7.5 pt-7.5 pb-5.5 md:px-10.5 md:pb-6.75 lg:px-15"
             : isLight
               ? "fixed top-2.5 right-2.5 left-2.5 w-auto border-burgundy/15 bg-cream-light px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5"
@@ -195,11 +209,38 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           </button>
         </div>
       </div>
-        {isCollectionsOpen && (
-          <div className="absolute top-full right-0 left-0 z-40 hidden border-t border-burgundy/10 bg-dropdown-bg px-2.5 shadow-lg lg:block">
-            <OurCollection onClose={closeCollections} />
-          </div>
-        )}
+        <AnimatePresence onExitComplete={handleDropdownExitComplete}>
+          {isCollectionsOpen && (
+            <motion.div
+              key="collections-dropdown"
+              onMouseEnter={openCollections}
+              initial={{
+                clipPath: "inset(0% 0% 100% 100%)",
+                opacity: 0.92,
+              }}
+              animate={{
+                clipPath: "inset(0% 0% 0% 0%)",
+                opacity: 1,
+                transition: {
+                  clipPath: { duration: 1.25, ease: CURTAIN_EASE },
+                  opacity: { duration: 0.45, ease: "easeOut" },
+                },
+              }}
+              exit={{
+                clipPath: "inset(0% 0% 100% 100%)",
+                opacity: 0.4,
+                pointerEvents: "none",
+                transition: {
+                  clipPath: { duration: 0.85, ease: CURTAIN_EXIT_EASE },
+                  opacity: { duration: 0.45, delay: 0.35, ease: "easeIn" },
+                },
+              }}
+              className="absolute top-full right-0 left-0 z-40 hidden overflow-hidden border-t border-burgundy/10 bg-dropdown-bg px-2.5 shadow-lg will-change-[clip-path,opacity] lg:block"
+            >
+              <OurCollection onClose={closeCollections} disableCurtain />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <MoblieMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} />
