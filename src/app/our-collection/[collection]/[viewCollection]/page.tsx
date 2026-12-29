@@ -6,16 +6,16 @@ import { Header } from "@/component/common/Header";
 async function ViewCollectionContent({
   params,
 }: {
-  params: Promise<{ ViewCollection: string }>;
+  params: Promise<{ collection: string; viewCollection: string }>;
 }) {
-  const { ViewCollection } = await params;
-  return <ViewCollectionPage collectionSlug={ViewCollection} />;
+  const { viewCollection } = await params;
+  return <ViewCollectionPage collectionSlug={viewCollection} />;
 }
 
 export default function ViewCollectionRoute({
   params,
 }: {
-  params: Promise<{ ViewCollection: string }>;
+  params: Promise<{ collection: string; viewCollection: string }>;
 }) {
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-cream-light p-2.5">
