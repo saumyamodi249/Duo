@@ -15,14 +15,14 @@ export function CollectionCircle({
   onSelect,
 }: CollectionCircleProps) {
   return (
-    <div className="flex items-center justify-center py-4 md:py-0">
-      <div className="relative flex h-50 w-50 items-center justify-center rounded-full border border-track-bg min-[360px]:h-65 min-[360px]:w-65 sm:h-80 sm:w-80 md:h-85 md:w-85 lg:h-105 lg:w-105 xl:h-125 xl:w-125">
+    <div className="flex items-center justify-center py-4 md:py-10">
+      <div className="relative flex h-[calc(100vw-48px)] w-[calc(100vw-48px)] max-h-[380px] max-w-[380px] items-center justify-center rounded-full border border-track-bg md:h-85 md:w-85 md:max-h-none md:max-w-none lg:h-105 lg:w-105 xl:h-125 xl:w-125">
         <Image
           src={activeItem.image}
           alt={activeItem.name}
           width={290}
           height={290}
-          className="h-28.75 w-28.75 object-contain min-[360px]:h-37.5 min-[360px]:w-37.5 sm:h-46.25 sm:w-46.25 md:h-48.75 md:w-48.75 lg:h-60 lg:w-60 xl:h-72.5 xl:w-72.5"
+          className="h-[58%] w-[58%] object-contain md:h-48.75 md:w-48.75 lg:h-60 lg:w-60 xl:h-72.5 xl:w-72.5"
         />
 
         {COLLECTION_ITEMS.map((item, idx) => {
@@ -51,11 +51,11 @@ export function CollectionCircle({
                   </div>
                 )}
                 {isActive ? (
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-burgundy bg-cream-light ring-[10px] ring-cream-light">
-                    <div className="h-2 w-2 rounded-full bg-burgundy" />
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full border border-burgundy bg-cream-light ring-[6px] ring-cream-light md:h-7 md:w-7 md:ring-[10px]">
+                    <div className="h-1.5 w-1.5 rounded-full bg-burgundy md:h-2 md:w-2" />
                   </div>
                 ) : (
-                  <div className="h-2 w-2 rounded-full bg-muted-text ring-[6px] ring-cream-light transition-colors group-hover:bg-burgundy" />
+                  <div className="h-1.5 w-1.5 rounded-full bg-muted-text ring-[4px] ring-cream-light transition-colors group-hover:bg-burgundy md:h-2 md:w-2 md:ring-[6px]" />
                 )}
               </button>
             </div>
