@@ -29,7 +29,7 @@ export function HeroSectionCard() {
         </div>
 
         <Link
-          href="/ourcollection/collections"
+          href="/our-collection/collection"
           className="mt-3 flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3 text-[13px] font-medium text-cream text-nav-btn sm:px-5 sm:py-[13.5px] sm:text-[14px] md:mt-[18.5px]"
         >
           <div>Discover</div>

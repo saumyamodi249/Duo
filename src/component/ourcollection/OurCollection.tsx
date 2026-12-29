@@ -19,8 +19,8 @@ export function OurCollection({ onClose }: OurCollectionProps) {
     const isActive = hoveredFilter === label;
     const slug = encodeURIComponent(label.toLowerCase().replace(/\s+/g, "-"));
     const href = isActive
-      ? `/ourcollection/${slug}?img=${encodeURIComponent(previewImage)}`
-      : `/ourcollection/${slug}`;
+      ? `/our-collection/${slug}?img=${encodeURIComponent(previewImage)}`
+      : `/our-collection/${slug}`;
 
     return (
       <Link

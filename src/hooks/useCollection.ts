@@ -4,7 +4,13 @@ import { useState } from "react";
 import { COLLECTION_ITEMS } from "@/data/collections";
 
 function resolveInitialIndex(initialSlug?: string): number {
-  if (!initialSlug || initialSlug === "collections") return 0;
+  if (
+    !initialSlug ||
+    initialSlug === "collections" ||
+    initialSlug === "collection"
+  ) {
+    return 0;
+  }
   const decoded = decodeURIComponent(initialSlug)
     .replace(/-/g, " ")
     .trim()
@@ -22,6 +28,10 @@ function resolveInitialIndex(initialSlug?: string): number {
   return partialMatch >= 0 ? partialMatch : 0;
 }
 
+function toSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, "-");
+}
+
 export function useCollection(initialSlug?: string, initialImage?: string) {
   const [activeIndex, setActiveIndex] = useState(() =>
     resolveInitialIndex(initialSlug)
@@ -29,19 +39,25 @@ export function useCollection(initialSlug?: string, initialImage?: string) {
   const [hasInteracted, setHasInteracted] = useState(false);
   const total = COLLECTION_ITEMS.length;
 
-  const handlePrev = () => {
+  const updateIndex = (nextIndex: number) => {
     setHasInteracted(true);
-    setActiveIndex((prev) => (prev - 1 + total) % total);
+    setActiveIndex(nextIndex);
+    if (initialSlug && typeof window !== "undefined") {
+      const nextSlug = encodeURIComponent(toSlug(COLLECTION_ITEMS[nextIndex].name));
+      window.history.replaceState(null, "", `/our-collection/${nextSlug}`);
+    }
+  };
+
+  const handlePrev = () => {
+    updateIndex((activeIndex - 1 + total) % total);
   };
 
   const handleNext = () => {
-    setHasInteracted(true);
-    setActiveIndex((prev) => (prev + 1) % total);
+    updateIndex((activeIndex + 1) % total);
   };
 
   const handleSelect = (index: number) => {
-    setHasInteracted(true);
-    setActiveIndex(index);
+    updateIndex(index);
   };
 
   const baseItem = COLLECTION_ITEMS[activeIndex];
@@ -49,10 +65,14 @@ export function useCollection(initialSlug?: string, initialImage?: string) {
     !hasInteracted && initialImage
       ? { ...baseItem, image: initialImage }
       : baseItem;
+  const activeCollectionSlug = hasInteracted
+    ? toSlug(baseItem.name)
+    : initialSlug;
 
   return {
     activeIndex,
     activeItem,
+    activeCollectionSlug,
     handlePrev,
     handleNext,
     handleSelect,

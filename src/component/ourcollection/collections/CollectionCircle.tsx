@@ -15,8 +15,8 @@ export function CollectionCircle({
   onSelect,
 }: CollectionCircleProps) {
   return (
-    <div className="flex items-center justify-center py-4 md:py-10">
-      <div className="relative flex h-[calc(100vw-48px)] w-[calc(100vw-48px)] max-h-[380px] max-w-[380px] items-center justify-center rounded-full border border-track-bg md:h-85 md:w-85 md:max-h-none md:max-w-none lg:h-105 lg:w-105 xl:h-125 xl:w-125">
+    <div className="flex items-center justify-center py-4 md:py-4">
+      <div className="relative flex h-[calc(100vw-48px)] w-[calc(100vw-48px)] max-h-[380px] max-w-[380px] items-center justify-center rounded-full border border-track-bg md:h-85 md:w-85 md:max-h-none md:max-w-none lg:h-95 lg:w-95 xl:h-110 xl:w-110">
         <Image
           src={activeItem.image}
           alt={activeItem.name}

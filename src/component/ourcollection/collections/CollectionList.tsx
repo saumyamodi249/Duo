@@ -5,6 +5,7 @@ import { LuArrowLeft, LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import type { CollectionListProps } from "@/types/common";
 
 export function CollectionList({
+  collectionSlug = "collection",
   activeItem,
   onPrev,
   onNext,
@@ -39,7 +40,9 @@ export function CollectionList({
           {activeItem.name}
         </div>
         <Link
-          href={`/ourcollection/collections/${encodeURIComponent(
+          href={`/our-collection/${encodeURIComponent(
+            decodeURIComponent(collectionSlug)
+          )}/${encodeURIComponent(
             activeItem.name.toLowerCase().replace(/\s+/g, "-")
           )}`}
           onClick={onClose}

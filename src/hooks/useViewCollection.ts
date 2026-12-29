@@ -1,5 +1,6 @@
 "use client";
 
+import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { COLLECTION_FILTERS } from "@/data/collections";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
@@ -13,6 +14,12 @@ function formatCollectionTitle(slug: string): string {
 }
 
 export function useViewCollection(collectionSlug: string) {
+  const router = useRouter();
+  const params = useParams<{ collection?: string }>();
+  const currentCollection =
+    typeof params?.collection === "string"
+      ? decodeURIComponent(params.collection)
+      : "collection";
   const defaultTitle = formatCollectionTitle(collectionSlug);
   const matchedIdx = COLLECTION_FILTERS.findIndex(
     (f) => f !== "All" && defaultTitle.toLowerCase().includes(f.toLowerCase())
@@ -45,6 +52,16 @@ export function useViewCollection(collectionSlug: string) {
   const handleSelectFilter = (index: number) => {
     setSelectedIndex(index);
     setCurrentPage(1);
+    const filterName = COLLECTION_FILTERS[index] ?? "All";
+    const slug = encodeURIComponent(
+      filterName.toLowerCase().replace(/\s+/g, "-")
+    );
+    router.replace(
+      `/our-collection/${encodeURIComponent(currentCollection)}/${slug}`,
+      {
+        scroll: false,
+      }
+    );
   };
 
   const handlePrevPage = () => {

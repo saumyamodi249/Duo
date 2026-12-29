@@ -17,7 +17,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
     useHeader();
   const [isCollectionsOpen, setIsCollectionsOpen] = useState(false);
 
-  const isCollectionsPage = pathname.startsWith("/ourcollection");
+  const isCollectionsPage = pathname.startsWith("/our-collection");
   const isLight = variant === "light" || isCollectionsPage;
   const isLightHeader = isLight || isCollectionsOpen;
 
@@ -83,7 +83,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
             return item.hasDropdown ? (
               <Link
                 key={item.label}
-                href="/ourcollection/collections"
+                href="/our-collection/collection"
                 onMouseEnter={() => setIsCollectionsOpen(true)}
                 onClick={() => setIsCollectionsOpen(false)}
                 className={`flex items-center gap-1.5 ${desktopLinkClass}`}
