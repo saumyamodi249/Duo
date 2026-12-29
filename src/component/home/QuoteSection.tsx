@@ -3,7 +3,7 @@ import Image from "next/image";
 export function QuoteSection() {
   return (
     <section className="w-full px-2.5 py-20 md:px-8 md:py-28 lg:py-40">
-      <div className="flex flex-col items-center gap-10 text-center ">
+      <div className="flex flex-col items-center gap-10 text-center">
         <Image
           src="/home/QuoteSection/quote.svg"
           alt=""
@@ -12,8 +12,9 @@ export function QuoteSection() {
           className="h-auto w-12 md:w-16 lg:w-19.5"
         />
 
-        <div className="max-w-212.75 text-[36px] font-medium text-section-title text-burgundy-dark md:text-[36px] lg:text-[48px]">
-       What we have once enjoyed we can never lose. All that we love deeply becomes a part of us.
+        <div className="max-w-212.75 text-4xl font-medium text-section-title text-burgundy-dark lg:text-5xl">
+          What we have once enjoyed we can never lose. All that we love deeply
+          becomes a part of us.
         </div>
       </div>
     </section>

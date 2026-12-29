@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useFaq } from "@/hooks/useHome";
+import { LuMinus, LuPlus } from "react-icons/lu";
 import { FAQ_ITEMS } from "@/data/home";
+import { useFaq } from "@/hooks/useHome";
 
 export function FaqSection() {
   const { openIndex, toggleItem } = useFaq(1);
@@ -12,7 +13,7 @@ export function FaqSection() {
       <div className="flex flex-col gap-10 lg:flex-row">
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">
-          <div className="text-[24px] font-medium text-section-title text-burgundy-dark md:text-[30px] lg:text-[32px]">
+          <div className="text-2xl font-medium text-section-title text-burgundy-dark md:text-[1.875rem] lg:text-[2rem]">
             Questions?
             <br />
             We have the answers.
@@ -26,7 +27,7 @@ export function FaqSection() {
             return (
               <div
                 key={item.id}
-                className="border-b border-divider-faq py-[30px] first:pt-0"
+                className="border-b border-divider-faq py-7.5 first:pt-0"
               >
                 <button
                   type="button"
@@ -34,39 +35,21 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                 >
-                  <div className="text-[18px] font-medium text-card-title text-burgundy-dark md:text-[19px] lg:text-[20px]">
+                  <div className="text-lg font-medium text-card-title text-burgundy-dark md:text-[1.1875rem] lg:text-xl">
                     {item.question}
                   </div>
                   <div className="flex h-3 w-3 shrink-0 items-center justify-center text-burgundy">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M1 6H11"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                      />
-                      {!isOpen && (
-                        <path
-                          d="M6 1V11"
-                          stroke="currentColor"
-                          strokeWidth="1.4"
-                          strokeLinecap="round"
-                        />
-                      )}
-                    </svg>
+                    {isOpen ? (
+                      <LuMinus size={12} strokeWidth={1.6} aria-hidden="true" />
+                    ) : (
+                      <LuPlus size={12} strokeWidth={1.6} aria-hidden="true" />
+                    )}
                   </div>
                 </button>
 
                 {isOpen && (
                   <div className="pt-8">
-                    <div className="text-[16px] font-normal text-body text-muted-text">
+                    <div className="text-base font-normal text-body text-muted-text">
                       {item.description}
                     </div>
 
@@ -74,14 +57,14 @@ export function FaqSection() {
                       {item.points.map((point, pIdx) => (
                         <div
                           key={pIdx}
-                          className="flex items-center gap-4 text-[16px] font-normal text-body text-muted-text"
+                          className="flex items-center gap-4 text-base font-normal text-body text-muted-text"
                         >
                           <Image
                             src="/home/FaqSection/faq-dot.svg"
                             alt=""
                             width={6}
                             height={6}
-                            className=" h-1.5 w-1.5 shrink-0"
+                            className="h-1.5 w-1.5 shrink-0"
                           />
                           <div>{point}</div>
                         </div>

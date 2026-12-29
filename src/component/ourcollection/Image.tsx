@@ -5,7 +5,7 @@ import type { CollectionImageProps } from "@/types/common";
 
 export function CollectionImage({ src, alt }: CollectionImageProps) {
   return (
-    <div className="flex h-64 w-full items-center justify-center rounded-[12px] bg-card-bg p-6 sm:h-72 md:h-80 lg:h-full">
+    <div className="flex h-64 w-full items-center justify-center rounded-xl bg-card-bg p-6 sm:h-72 md:h-80 lg:h-full">
       <NextImage
         src={src}
         alt={alt}

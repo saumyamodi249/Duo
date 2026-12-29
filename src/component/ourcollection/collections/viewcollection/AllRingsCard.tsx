@@ -1,17 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { LuShoppingBag } from "react-icons/lu";
 import { Pagination } from "@/component/common/Pagination";
 import { RingCard } from "@/component/common/RingCard";
 import { COLLECTION_FILTERS } from "@/data/collections";
-import {
-  attachHorizontalWheelScroll,
-  beginHorizontalDrag,
-  createInitialDragState,
-  endHorizontalDrag,
-  moveHorizontalDrag,
-} from "@/services/scroll";
+import { useHorizontalDragScroll } from "@/hooks/useHorizontalDragScroll";
 import type { AllRingsCardProps } from "@/types/common";
 
 export function AllRingsCard({
@@ -25,38 +18,23 @@ export function AllRingsCard({
   onPrevPage,
   onNextPage,
 }: AllRingsCardProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const dragState = useRef(createInitialDragState());
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    return attachHorizontalWheelScroll(el);
-  }, []);
-
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!scrollRef.current) return;
-    beginHorizontalDrag(scrollRef.current, e.pageX, dragState.current);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!scrollRef.current) return;
-    moveHorizontalDrag(scrollRef.current, e.pageX, dragState.current);
-  };
-
-  const handleMouseUpOrLeave = () => {
-    endHorizontalDrag(dragState.current);
-  };
+  const {
+    scrollRef,
+    handleMouseDown,
+    handleMouseMove,
+    handleMouseUpOrLeave,
+    hasDragged,
+  } = useHorizontalDragScroll();
 
   return (
     <>
       {/* Filter Bar */}
       <div className="px-2.5 pt-12 md:px-8 md:pt-20 lg:px-12.5 lg:pt-30">
         <div className="flex items-center justify-between gap-4">
-          <div className="text-[20px] font-medium text-subheading text-burgundy-dark md:text-[24px]">
+          <div className="text-xl font-medium text-subheading text-burgundy-dark md:text-2xl">
             Choose a collections
           </div>
-          <div className="text-[12px] font-normal text-muted-text">
+          <div className="text-xs font-normal text-muted-text">
             Products: {rings.length}
           </div>
         </div>
@@ -76,11 +54,11 @@ export function AllRingsCard({
                 key={`${filter}-${idx}`}
                 type="button"
                 onClick={() => {
-                  if (dragState.current.moved) return;
+                  if (hasDragged()) return;
                   onSelectFilter(idx);
                 }}
                 aria-pressed={isActive}
-                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border-[0.5px] px-7.5 py-5.5 text-[16px] font-normal leading-[1.5] tracking-[0.02em] transition-colors lg:py-3.5 lg:px-[17.5px] lg:text-[12px] lg:font-medium lg:leading-none lg:tracking-normal ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-md border-[0.5px] px-7.5 py-5.5 text-base font-normal leading-normal tracking-[0.02em] transition-colors lg:px-[1.09375rem] lg:py-3.5 lg:text-xs lg:font-medium lg:leading-none lg:tracking-normal ${
                   isActive
                     ? "border-transparent bg-burgundy text-hero-text"
                     : "border-muted-text bg-transparent text-burgundy-dark hover:border-burgundy"

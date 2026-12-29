@@ -23,7 +23,7 @@ export function Pagination({
             aria-label="Previous page"
             disabled={currentPage === 1}
             onClick={onPrevPage}
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors ${
               currentPage === 1
                 ? "border-track-bg text-muted-text"
                 : "cursor-pointer border-burgundy-dark text-burgundy-dark"
@@ -32,7 +32,7 @@ export function Pagination({
             <LuArrowLeft size={14} />
           </button>
 
-          <div className="flex items-center gap-3 text-[15px] font-medium text-burgundy-dark">
+          <div className="flex items-center gap-3 text-[0.9375rem] font-medium text-burgundy-dark">
             {paginationItems.map((item, idx) => {
               if (item === "...") {
                 return (
@@ -48,7 +48,7 @@ export function Pagination({
                   type="button"
                   onClick={() => onPageChange(item)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] transition-colors ${
+                  className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-md transition-colors ${
                     isActive
                       ? "bg-burgundy text-hero-text"
                       : "text-burgundy-dark hover:bg-card-bg"
@@ -65,7 +65,7 @@ export function Pagination({
             aria-label="Next page"
             disabled={currentPage === totalPages}
             onClick={onNextPage}
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors ${
               currentPage === totalPages
                 ? "border-track-bg text-muted-text"
                 : "cursor-pointer border-burgundy-dark text-burgundy-dark"

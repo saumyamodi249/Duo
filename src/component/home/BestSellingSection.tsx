@@ -19,15 +19,15 @@ export function BestSellingSection() {
   } = useBestSellingScroll();
   return (
     <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
-      <div className="flex flex-col justify-between gap-5 pl-2.5 pr-2.5 md:flex-row md:items-center md:gap-4 md:pl-8 md:pr-8 lg:pl-12.5 lg:pr-13">
-        <div className="text-[24px] font-medium text-section-title text-burgundy-dark md:text-[28px] lg:text-[32px]">
+      <div className="flex flex-col justify-between gap-5 px-2.5 md:flex-row md:items-center md:gap-4 md:px-8 lg:pl-12.5 lg:pr-13">
+        <div className="text-2xl font-medium text-section-title text-burgundy-dark md:text-[1.75rem] lg:text-[2rem]">
           Best sellers
         </div>
 
         <div className="w-full md:w-auto">
           <Link
             href="/our-collection/collection"
-            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-7.5 py-5.5 text-[16px] font-medium text-cream text-nav-btn md:w-81.25"
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg bg-burgundy px-7.5 py-5.5 text-base font-medium text-cream text-nav-btn md:w-81.25"
           >
             <div>View all rings</div>
             <Image
@@ -56,7 +56,7 @@ export function BestSellingSection() {
             name={ring.name}
             price={ring.price}
             image={ring.image}
-            className="w-[72vw] flex-none sm:min-w-60 md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
+            className="w-[72vw] flex-none sm:min-w-60 md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]"
           />
         ))}
       </div>
@@ -64,7 +64,7 @@ export function BestSellingSection() {
       <ScrollProgressBar
         indicatorRef={indicatorRef}
         onBarClick={handleBarClick}
-        className=" pl-2.5 pr-2.5 md:pl-8 md:pr-8 lg:pl-15 lg:pr-15.5"
+        className="px-2.5 md:px-8 lg:pl-15 lg:pr-15.5"
       />
     </section>
   );

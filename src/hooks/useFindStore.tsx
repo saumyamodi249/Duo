@@ -1,12 +1,9 @@
 "use client";
 
-import { createContext, createElement, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { LOCATION_PARTNER_LOGOS, LOCATION_STORES } from "@/data/location";
 import { findMatchingStore } from "@/services/map";
-import type {
-  LocationContextValue,
-  StoreLocation,
-} from "@/types/location";
+import type { LocationContextValue, StoreLocation } from "@/types/location";
 
 const STORES_PER_PAGE = 12;
 export const REGION_FILTERS = [
@@ -20,7 +17,15 @@ export const REGION_FILTERS = [
 
 const REGION_CITIES: Record<string, string[]> = {
   Brussels: ["Brussels", "Ixelles", "Uccle"],
-  Flanders: ["Antwerp", "Gent", "Leuven", "Brugge", "Mechelen", "Hasselt", "Kortrijk"],
+  Flanders: [
+    "Antwerp",
+    "Gent",
+    "Leuven",
+    "Brugge",
+    "Mechelen",
+    "Hasselt",
+    "Kortrijk",
+  ],
   Wallonia: ["Liège", "Namur", "Mons", "Waterloo"],
 };
 
@@ -72,10 +77,9 @@ export function LocationProvider({
   const handleNextPage = () =>
     setCurrentPage((p) => Math.min(totalPages, p + 1));
 
-  return createElement(
-    LocationContext.Provider,
-    {
-      value: {
+  return (
+    <LocationContext.Provider
+      value={{
         query,
         setQuery,
         selectedRegion,
@@ -91,16 +95,12 @@ export function LocationProvider({
         handlePrevPage,
         handleNextPage,
         partnerLogos: LOCATION_PARTNER_LOGOS,
-      },
-    },
-    createElement(
-      "section",
-      {
-        className:
-          "w-full px-2.5 py-20 md:px-8 md:py-16 lg:px-12.5 lg:py-20",
-      },
-      createElement("div", { className: "flex flex-col gap-7.5" }, children)
-    )
+      }}
+    >
+      <section className="w-full px-2.5 py-20 md:px-8 md:py-16 lg:px-12.5 lg:py-20">
+        <div className="flex flex-col gap-7.5">{children}</div>
+      </section>
+    </LocationContext.Provider>
   );
 }
 

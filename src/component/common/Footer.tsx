@@ -35,7 +35,7 @@ export function Footer() {
   return (
     <footer className="-mx-2.5 -mb-2.5 bg-burgundy px-5 pt-16 pb-10 text-cream md:px-8 md:pt-16 md:pb-10 lg:px-15 lg:pt-20 lg:pb-12">
       <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-0">
-        <div className="flex flex-col gap-5 self-start text-[24px] font-medium text-section-title text-hero-text md:text-[28px] lg:max-w-75 lg:text-[32px]">
+        <div className="flex flex-col gap-5 self-start text-2xl font-medium text-section-title text-hero-text md:text-[1.75rem] lg:max-w-75 lg:text-[2rem]">
           The perfect ring
           <br className="hidden lg:inline" /> to say yes.
         </div>
@@ -43,10 +43,10 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 md:gap-12 lg:gap-20">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="flex flex-col gap-5">
-              <div className="text-[13px] font-normal text-footer-muted">
+              <div className="text-[0.8125rem] font-normal text-footer-muted">
                 {col.title}
               </div>
-              <div className="flex flex-col gap-4 text-[15px] font-normal text-hero-text md:gap-5">
+              <div className="flex flex-col gap-4 text-[0.9375rem] font-normal text-hero-text md:gap-5">
                 {col.items.map((item, idx) => {
                   const linkClass = item.underline
                     ? "w-fit cursor-pointer whitespace-pre-line text-left underline-offset-4 hover:underline active:underline focus:underline"
@@ -93,10 +93,10 @@ export function Footer() {
           ))}
 
           <div className="flex flex-col gap-5 md:hidden">
-            <div className="text-[13px] font-normal text-footer-muted">
+            <div className="text-[0.8125rem] font-normal text-footer-muted">
               {FOOTER_ADDITIONAL_LINKS.title}
             </div>
-            <div className="flex flex-col gap-4 text-[15px] font-normal text-hero-text">
+            <div className="flex flex-col gap-4 text-[0.9375rem] font-normal text-hero-text">
               {FOOTER_ADDITIONAL_LINKS.items.map((item, idx) => (
                 <div key={idx}>{item.label}</div>
               ))}
@@ -118,7 +118,7 @@ export function Footer() {
           />
         </div>
 
-        <div className="hidden items-center gap-6 text-[11px] font-medium tracking-widest text-hero-text md:flex md:flex-nowrap md:gap-4 md:text-[10px] lg:gap-10 lg:text-[11px]">
+        <div className="hidden items-center gap-6 text-[0.6875rem] font-medium tracking-widest text-hero-text md:flex md:flex-nowrap md:gap-4 md:text-[0.625rem] lg:gap-10 lg:text-[0.6875rem]">
           {FOOTER_LEGAL_LINKS.map((label, idx) => (
             <button
               key={idx}

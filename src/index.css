@@ -9,10 +9,12 @@
   --theme-cream: #f2eddf;
   --theme-cream-light: #f7f4eb;
   --theme-card-bg: #e9e5d9;
+  --theme-map-placeholder: #eae4d7;
   --theme-burgundy: #75242d;
   --theme-burgundy-dark: #45161b;
   --theme-muted-text: #827e72;
   --theme-contact-text: #524e44;
+  --theme-history-year: #a9a497;
   --theme-track-bg: #cdc8b8;
   --theme-divider-faq: #cdc8bd;
   --theme-footer-muted: #d5aaae;
@@ -31,10 +33,12 @@
   --color-cream: var(--theme-cream);
   --color-cream-light: var(--theme-cream-light);
   --color-card-bg: var(--theme-card-bg);
+  --color-map-placeholder: var(--theme-map-placeholder);
   --color-burgundy: var(--theme-burgundy);
   --color-burgundy-dark: var(--theme-burgundy-dark);
   --color-muted-text: var(--theme-muted-text);
   --color-contact-text: var(--theme-contact-text);
+  --color-history-year: var(--theme-history-year);
   --color-track-bg: var(--theme-track-bg);
   --color-divider-faq: var(--theme-divider-faq);
   --color-footer-muted: var(--theme-footer-muted);
@@ -43,6 +47,11 @@
   --color-rose-border: var(--theme-rose-border);
   --color-testimonial-border: var(--theme-testimonial-border);
   --color-client-avatar: var(--theme-client-avatar);
+  --radius-checkbox: 0.1875rem;
+  --radius-hero: 0.625rem;
+  --radius-feature: 1.125rem;
+  --radius-story-sm: 0.266875rem;
+  --radius-story-md: 0.40375rem;
   --font-sans: "PP Neue Montreal", var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
 }
@@ -72,51 +81,61 @@ body {
 }
 
 @utility text-hero-title {
+  --tw-leading: 1;
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
 @utility text-section-title {
+  --tw-leading: 1.1;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
 
 @utility text-subheading {
+  --tw-leading: 1.4;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
 @utility text-card-title {
+  --tw-leading: 1.4;
   line-height: 1.4;
   letter-spacing: 0;
 }
 
 @utility text-body {
+  --tw-leading: 1.4;
   line-height: 1.4;
   letter-spacing: 0.02em;
 }
 
 @utility text-nav-btn {
+  --tw-leading: 1;
   line-height: 1;
   letter-spacing: 0.02em;
 }
 
 @utility text-year-display {
+  --tw-leading: 0.9;
   line-height: 0.9;
   letter-spacing: -0.01em;
 }
 
 @utility text-form-label {
+  --tw-leading: 1.5;
   line-height: 1.5;
   letter-spacing: 0.15em;
 }
 
 @utility text-collection-title {
+  --tw-leading: 1.2;
   line-height: 1.2;
   letter-spacing: -0.05em;
 }
 
 @utility text-collection-display {
+  --tw-leading: 0.9;
   line-height: 0.9;
   letter-spacing: -0.05em;
 }

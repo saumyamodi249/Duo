@@ -12,7 +12,7 @@ import { NAV_ITEMS } from "@/utils/header";
 export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
   const {
     isCollectionsViewOpen,
-    activeCollectionSlug,
+    collectionItems,
     isNavActive,
     openCollectionsView,
     closeCollectionsView,
@@ -59,7 +59,7 @@ export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
               type="button"
               onClick={handleClose}
               aria-label="Close Menu"
-              className={`flex h-10.5 w-10.5 cursor-pointer items-center justify-center rounded-[8px] border ${
+              className={`flex h-10.5 w-10.5 cursor-pointer items-center justify-center rounded-lg border ${
                 isCollectionsViewOpen
                   ? "border-divider-faq text-burgundy-dark"
                   : "border-hero-text/50 text-hero-text"
@@ -71,18 +71,18 @@ export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
 
           {isCollectionsViewOpen ? (
             <MobileCollectionsMenu
-              activeSlug={activeCollectionSlug}
+              items={collectionItems}
               onBack={closeCollectionsView}
               onSelect={handleClose}
             />
           ) : (
             <>
               {/* Navigation Links */}
-              <nav className="flex flex-col gap-[15px]">
+              <nav className="flex flex-col gap-3.75">
                 {NAV_ITEMS.map((item) => {
                   const active = isNavActive(item.href, item.hasDropdown);
                   const linkClass =
-                    "flex w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap text-left text-[32px] font-medium text-hero-title text-hero-text min-[360px]:text-[36px] min-[430px]:text-[50px]";
+                    "flex w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap text-left text-[2rem] font-medium text-hero-title text-hero-text min-[22.5rem]:text-4xl min-[26.875rem]:text-[3.125rem]";
                   const content = (
                     <>
                       <div className="whitespace-nowrap">{item.label}</div>
@@ -131,7 +131,7 @@ export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex h-[55px] w-full cursor-pointer items-center justify-between rounded-[12px] bg-cream px-[30px] py-[22px] text-[16px] font-medium text-body text-burgundy"
+                  className="flex h-13.75 w-full cursor-pointer items-center justify-between rounded-xl bg-cream px-7.5 py-5.5 text-base font-medium text-body text-burgundy"
                 >
                   <div>Start my creation</div>
                   <Image

@@ -25,7 +25,7 @@ export function SelectMenu({
         aria-label={ariaLabel}
         aria-expanded={open}
         onClick={toggle}
-        className={`flex w-full cursor-pointer items-center justify-between gap-2 text-left text-[14px] outline-none ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-2 text-left text-sm outline-none ${
           current ? "text-burgundy-dark" : "text-muted-text"
         } ${className}`}
       >
@@ -42,7 +42,7 @@ export function SelectMenu({
         <div
           ref={listRef}
           role="listbox"
-          className={`absolute z-50 max-h-52 overflow-y-auto rounded-[12px] border border-burgundy/20 bg-hero-text p-1.5 shadow-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:max-h-64 ${menuClassName} ${
+          className={`absolute z-50 max-h-52 overflow-y-auto rounded-xl border border-burgundy/20 bg-hero-text p-1.5 shadow-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:max-h-64 ${menuClassName} ${
             openUp ? "bottom-full mb-3" : "top-full mt-3"
           }`}
         >
@@ -58,7 +58,7 @@ export function SelectMenu({
                   onChange(o.value);
                   setOpen(false);
                 }}
-                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-[14px] transition ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
                   active
                     ? "bg-cream font-medium text-burgundy"
                     : "text-burgundy-dark hover:bg-cream-light"

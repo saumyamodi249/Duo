@@ -20,14 +20,14 @@ export function findMatchingStore(query: string): StoreLocation | undefined {
 
 export function createPinIcon(leaflet: typeof L, active: boolean) {
   const size = active ? 16 : 12;
-  const bg = active ? "#75242d" : "#45161b";
-  const ring = active ? "0 0 0 5px rgba(117, 36, 45, 0.25)" : "none";
 
   return leaflet.divIcon({
-    className: "",
+    className: active
+      ? "cursor-pointer rounded-full bg-burgundy ring-5 ring-burgundy/25"
+      : "cursor-pointer rounded-full bg-burgundy-dark",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -10],
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};box-shadow:${ring};cursor:pointer;"></div>`,
+    html: "",
   });
 }

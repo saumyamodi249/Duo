@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { COLLECTION_ITEMS } from "@/data/collections";
+import { encodeCollectionSlug, toCollectionSlug } from "@/utils/slug";
 
 function resolveInitialIndex(initialSlug?: string): number {
   if (
@@ -28,10 +29,6 @@ function resolveInitialIndex(initialSlug?: string): number {
   return partialMatch >= 0 ? partialMatch : 0;
 }
 
-function toSlug(name: string): string {
-  return name.toLowerCase().replace(/\s+/g, "-");
-}
-
 export function useCollection(initialSlug?: string, initialImage?: string) {
   const [activeIndex, setActiveIndex] = useState(() =>
     resolveInitialIndex(initialSlug)
@@ -43,7 +40,7 @@ export function useCollection(initialSlug?: string, initialImage?: string) {
     setHasInteracted(true);
     setActiveIndex(nextIndex);
     if (initialSlug && typeof window !== "undefined") {
-      const nextSlug = encodeURIComponent(toSlug(COLLECTION_ITEMS[nextIndex].name));
+      const nextSlug = encodeCollectionSlug(COLLECTION_ITEMS[nextIndex].name);
       window.history.replaceState(null, "", `/our-collection/${nextSlug}`);
     }
   };
@@ -66,7 +63,7 @@ export function useCollection(initialSlug?: string, initialImage?: string) {
       ? { ...baseItem, image: initialImage }
       : baseItem;
   const activeCollectionSlug = hasInteracted
-    ? toSlug(baseItem.name)
+    ? toCollectionSlug(baseItem.name)
     : initialSlug;
 
   return {

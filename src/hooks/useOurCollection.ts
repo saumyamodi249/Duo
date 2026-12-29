@@ -8,6 +8,8 @@ import {
   OUR_COLLECTION_FILTERS,
   OUR_COLLECTION_RING_POOLS,
 } from "@/data/ourcollection";
+import type { CollectionMenuLinkItem } from "@/types/common";
+import { encodeCollectionSlug } from "@/utils/slug";
 
 function pickRandomRing(pool: string[], currentImage: string): string {
   const candidates = pool.filter((img) => img !== currentImage);
@@ -23,9 +25,6 @@ export function useOurCollection() {
     DEFAULT_COLLECTION_IMAGE
   );
 
-  const leftColumn = OUR_COLLECTION_FILTERS.slice(0, 6);
-  const rightColumn = OUR_COLLECTION_FILTERS.slice(6);
-
   const handleFilterHover = (filterName: string) => {
     setHoveredFilter(filterName);
     const pool =
@@ -33,11 +32,26 @@ export function useOurCollection() {
     setPreviewImage(pickRandomRing(pool, previewImage));
   };
 
+  const toItem = (label: string): CollectionMenuLinkItem => {
+    const isActive = hoveredFilter === label;
+    const slug = encodeCollectionSlug(label);
+    return {
+      label,
+      isActive,
+      href: isActive
+        ? `/our-collection/${slug}?img=${encodeURIComponent(previewImage)}`
+        : `/our-collection/${slug}`,
+    };
+  };
+
+  const leftItems = OUR_COLLECTION_FILTERS.slice(0, 6).map(toItem);
+  const rightItems = OUR_COLLECTION_FILTERS.slice(6).map(toItem);
+
   return {
     hoveredFilter,
     previewImage,
-    leftColumn,
-    rightColumn,
+    leftItems,
+    rightItems,
     handleFilterHover,
   };
 }

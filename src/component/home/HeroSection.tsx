@@ -1,21 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion } from "motion/react";
 import { Header } from "@/component/common/Header";
+import { useHeroScroll } from "@/hooks/useHome";
 import { HeroSectionCard } from "./HeroSectionCard";
 
 export function HeroSection() {
-  const { scrollY } = useScroll();
-  const [hasScrolled, setHasScrolled] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (currentScrollY) => {
-    if (currentScrollY > 1) setHasScrolled(true);
-  });
+  const hasScrolled = useHeroScroll();
 
   return (
-    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/moblie-img/home-hero-bg.svg')] bg-cover bg-center text-hero-text md:bg-[url('/home/HeroSection/hero-bg.svg')]">
+    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-hero bg-neutral-900 bg-[url('/moblie-img/home-hero-bg.svg')] bg-cover bg-center text-hero-text md:bg-[url('/home/HeroSection/hero-bg.svg')]">
       <Header />
 
       <div className="relative flex flex-1 items-end px-5 pb-6.5 pt-16 md:items-end md:px-8 md:pb-7.75 md:pt-12 lg:items-center lg:px-12.5 lg:pb-0 lg:pt-0">
@@ -30,7 +25,7 @@ export function HeroSection() {
                     : { opacity: 0, y: 55 }
                 }
                 transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
-                className="hidden text-[18px] font-medium leading-[1.4] text-hero-text md:block lg:text-[20px]"
+                className="hidden text-lg font-medium leading-[1.4] text-hero-text md:block lg:text-xl"
               >
                 Made in Belgium
               </motion.div>
@@ -42,7 +37,7 @@ export function HeroSection() {
                     : { opacity: 0, y: 75 }
                 }
                 transition={{ duration: 0.85, delay: 0.48, ease: "easeOut" }}
-                className="text-[50px] font-medium text-hero-title text-hero-text md:text-[52px] lg:text-[74px]"
+                className="text-[3.125rem] font-medium text-hero-title text-hero-text md:text-[3.25rem] lg:text-[4.625rem]"
               >
                 The perfect wedding ring to say yes!
               </motion.h1>
@@ -54,7 +49,7 @@ export function HeroSection() {
                     : { opacity: 0, y: 65 }
                 }
                 transition={{ duration: 0.8, delay: 0.68, ease: "easeOut" }}
-                className="text-[18px] font-normal text-body text-hero-text lg:text-[20px]"
+                className="text-lg font-normal text-body text-hero-text lg:text-xl"
               >
                 Create rings that reflect who you are,
                 <br className="hidden md:inline" /> at the heart of your story.
@@ -70,7 +65,7 @@ export function HeroSection() {
               }
               transition={{ duration: 0.75, delay: 0.85, ease: "easeOut" }}
               type="button"
-              className="mt-7.5 flex w-full cursor-pointer items-center justify-between rounded-[8px] bg-cream px-5 py-4 text-[16px] font-medium text-body text-burgundy md:w-65 lg:hidden"
+              className="mt-7.5 flex w-full cursor-pointer items-center justify-between rounded-lg bg-cream px-5 py-4 text-base font-medium text-body text-burgundy md:w-65 lg:hidden"
             >
               <div>Start my creation</div>
               <Image

@@ -15,8 +15,14 @@ export interface MoblieMenuProps {
   onClose: () => void;
 }
 
+export interface CollectionMenuLinkItem {
+  label: string;
+  href: string;
+  isActive: boolean;
+}
+
 export interface MobileCollectionsMenuProps {
-  activeSlug: string | null;
+  items: CollectionMenuLinkItem[];
   onBack: () => void;
   onSelect: () => void;
 }
@@ -54,9 +60,11 @@ export interface CollectionItem {
   image: string;
 }
 
-export interface CollectionsOverlayProps {
-  isOpen: boolean;
-  onClose: () => void;
+export interface PageHeroProps {
+  backgroundClassName: string;
+  contentClassName?: string;
+  title: React.ReactNode;
+  description: React.ReactNode;
 }
 
 export interface OurCollectionProps {

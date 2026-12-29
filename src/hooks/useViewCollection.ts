@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { COLLECTION_FILTERS } from "@/data/collections";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
+import { encodeCollectionSlug } from "@/utils/slug";
 
 const MOBILE_PAGE_SIZE = 6;
 
@@ -53,9 +54,7 @@ export function useViewCollection(collectionSlug: string) {
     setSelectedIndex(index);
     setCurrentPage(1);
     const filterName = COLLECTION_FILTERS[index] ?? "All";
-    const slug = encodeURIComponent(
-      filterName.toLowerCase().replace(/\s+/g, "-")
-    );
+    const slug = encodeCollectionSlug(filterName);
     router.replace(
       `/our-collection/${encodeURIComponent(currentCollection)}/${slug}`,
       {

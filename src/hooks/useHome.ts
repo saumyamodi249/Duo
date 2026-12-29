@@ -1,6 +1,18 @@
 "use client";
 
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { useRef, useState } from "react";
+
+export function useHeroScroll() {
+  const { scrollY } = useScroll();
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (currentScrollY) => {
+    if (currentScrollY > 1) setHasScrolled(true);
+  });
+
+  return hasScrolled;
+}
 
 export function useBestSellingScroll() {
   const scrollRef = useRef<HTMLDivElement>(null);

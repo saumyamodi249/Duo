@@ -15,7 +15,7 @@ export function HistorySection() {
 
         {/* Right content column */}
         <div className="flex-1 md:pl-8.75 lg:pl-30">
-          <h2 className="pl-7 text-[50px] font-medium text-hero-title text-burgundy-dark md:pl-0 md:text-[56px] lg:text-[74px]">
+          <h2 className="pl-7 text-[3.125rem] font-medium text-hero-title text-burgundy-dark md:pl-0 md:text-[3.5rem] lg:text-[4.625rem]">
             {HISTORY_SECTION_TITLE}
           </h2>
 
@@ -29,13 +29,13 @@ export function HistorySection() {
                 <div className="absolute top-4 left-0 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream md:hidden">
                   <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
                 </div>
-                <div className="mb-7.5 text-[50px] font-medium text-hero-title text-[#A9A497] md:hidden">
+                <div className="mb-7.5 text-[3.125rem] font-medium text-hero-title text-history-year md:hidden">
                   {item.year}
                 </div>
 
                 {/* Tablet/Laptop rotated year, optional grey line below dot, and dot */}
                 <div className="pointer-events-none absolute top-1/2 -left-36.25 hidden -translate-y-1/2 items-center md:flex lg:-left-85">
-                  <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[64px] font-medium text-year-display whitespace-nowrap text-[#A9A497] select-none lg:text-[120px]">
+                  <div className="[writing-mode:vertical-rl] rotate-180 text-center text-[4rem] font-medium text-year-display whitespace-nowrap text-history-year select-none lg:text-[7.5rem]">
                     {item.year}
                   </div>
                 </div>
@@ -56,14 +56,14 @@ export function HistorySection() {
                   } md:justify-between`}
                 >
                   <div className="flex max-w-110 flex-1 flex-col gap-6 md:min-w-0 lg:gap-7.5">
-                    <h3 className="text-[18px] font-medium text-subheading text-burgundy-dark md:text-[18px] lg:text-[24px]">
+                    <h3 className="text-lg font-medium text-subheading text-burgundy-dark lg:text-2xl">
                       {item.heading}
                     </h3>
 
                     {item.paragraphs.map((paragraph, index) => (
                       <p
                         key={index}
-                        className="text-[16px] font-normal text-body text-muted-text md:text-[14px] lg:text-[15px]"
+                        className="text-base font-normal text-body text-muted-text md:text-sm lg:text-[0.9375rem]"
                       >
                         {paragraph}
                       </p>
@@ -84,7 +84,7 @@ export function HistorySection() {
                             item.stackedImages.primary.mobileHeight ??
                             item.stackedImages.primary.height
                           }
-                          className="h-auto w-full rounded-[12px] object-cover md:hidden"
+                          className="h-auto w-full rounded-xl object-cover md:hidden"
                         />
                       )}
                       <Image
@@ -92,14 +92,14 @@ export function HistorySection() {
                         alt={item.stackedImages.primary.alt}
                         width={item.stackedImages.primary.width}
                         height={item.stackedImages.primary.height}
-                        className="hidden h-auto w-full rounded-[12px] object-cover md:block"
+                        className="hidden h-auto w-full rounded-xl object-cover md:block"
                       />
                       <Image
                         src={item.stackedImages.secondary.src}
                         alt={item.stackedImages.secondary.alt}
                         width={item.stackedImages.secondary.width}
                         height={item.stackedImages.secondary.height}
-                        className="hidden h-35 w-30 rounded-[12px] object-cover md:block lg:h-48.25 lg:w-41.25"
+                        className="hidden h-35 w-30 rounded-xl object-cover md:block lg:h-48.25 lg:w-41.25"
                       />
                     </div>
                   )}
@@ -111,7 +111,7 @@ export function HistorySection() {
                         alt={item.desktopRightImage.alt}
                         width={item.desktopRightImage.width}
                         height={item.desktopRightImage.height}
-                        className="h-auto w-full rounded-[12px] object-cover"
+                        className="h-auto w-full rounded-xl object-cover"
                       />
                     </div>
                   )}

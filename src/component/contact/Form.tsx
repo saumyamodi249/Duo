@@ -1,9 +1,38 @@
 "use client";
 
 import Image from "next/image";
+import { LuCheck } from "react-icons/lu";
 import { SelectMenu } from "@/component/common/SelectMenu";
 import { CONTACT_INFO, CONTACT_SUBJECTS } from "@/data/contact";
 import { useContactForm } from "@/hooks/useContactForm";
+import type { ContactFormState } from "@/types/contact";
+
+type TextFieldKey = Exclude<keyof ContactFormState, "agreed" | "subject" | "message">;
+
+interface FormFieldConfig {
+  key: TextFieldKey;
+  label: string;
+  type: "text" | "email" | "tel";
+  placeholder: string;
+  placeholderClassName?: string;
+}
+
+const TEXT_FIELD_ROWS: FormFieldConfig[][] = [
+  [
+    { key: "firstName", label: "First Name", type: "text", placeholder: "Macke..." },
+    {
+      key: "lastName",
+      label: "Last Name",
+      type: "text",
+      placeholder: "Benoit",
+      placeholderClassName: "placeholder:text-burgundy-dark",
+    },
+  ],
+  [
+    { key: "email", label: "Email", type: "email", placeholder: "Name@email.com" },
+    { key: "phone", label: "Phone", type: "tel", placeholder: "+32 475 89 23 14" },
+  ],
+];
 
 export function Form() {
   const { form, handleFieldChange, toggleAgreed, handleSubmit } =
@@ -12,13 +41,13 @@ export function Form() {
   return (
     <section className="w-full bg-cream-light px-2.5 py-20 md:px-8 md:py-24 lg:px-12.75 lg:py-30">
       <div className="flex flex-col justify-between gap-10 md:gap-12 lg:flex-row lg:gap-0">
-        {/* Left: 30% */}
+        {/* Left: Contact Info */}
         <div className="w-full lg:w-[50%]">
-          <div className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[42px] lg:text-[48px]">
+          <div className="text-4xl font-medium text-section-title text-burgundy-dark md:text-[2.625rem] lg:text-5xl">
             Infos contact
           </div>
 
-          <div className="flex flex-col gap-2.5 pt-7.5 text-[16px] font-normal text-contact-text md:gap-3.75 md:pt-5 md:text-[15px]">
+          <div className="flex flex-col gap-2.5 pt-7.5 text-base font-normal text-contact-text md:gap-3.75 md:pt-5 md:text-[0.9375rem]">
             {CONTACT_INFO.map((item) => (
               <div key={item.id} className="flex items-center gap-3">
                 <Image
@@ -34,69 +63,37 @@ export function Form() {
           </div>
         </div>
 
-        {/* Right: 70% */}
+        {/* Right: Contact Form */}
         <form
           onSubmit={handleSubmit}
-          className="flex w-full lg:w-[70%] flex-col gap-2.5 md:gap-6"
+          className="flex w-full flex-col gap-2.5 md:gap-6 lg:w-[70%]"
         >
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
-                First Name
-              </div>
-              <input
-                type="text"
-                value={form.firstName}
-                onChange={(e) => handleFieldChange("firstName", e.target.value)}
-                placeholder="Macke..."
-                className="w-full bg-transparent text-[14px] text-burgundy-dark placeholder:text-muted-text/70 focus:outline-none"
-              />
+          {TEXT_FIELD_ROWS.map((row, rowIdx) => (
+            <div key={rowIdx} className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+              {row.map((field) => (
+                <div
+                  key={field.key}
+                  className="flex h-15.75 flex-col justify-center gap-1 rounded-xl border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy"
+                >
+                  <div className="text-[0.6875rem] font-medium text-form-label uppercase text-burgundy">
+                    {field.label}
+                  </div>
+                  <input
+                    type={field.type}
+                    value={form[field.key]}
+                    onChange={(e) => handleFieldChange(field.key, e.target.value)}
+                    placeholder={field.placeholder}
+                    className={`w-full bg-transparent text-sm text-burgundy-dark focus:outline-none ${
+                      field.placeholderClassName ?? "placeholder:text-muted-text/70"
+                    }`}
+                  />
+                </div>
+              ))}
             </div>
+          ))}
 
-            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
-                Last Name
-              </div>
-              <input
-                type="text"
-                value={form.lastName}
-                onChange={(e) => handleFieldChange("lastName", e.target.value)}
-                placeholder="Benoit"
-                className="w-full bg-transparent text-[14px] text-burgundy-dark placeholder:text-burgundy-dark focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
-                Email
-              </div>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => handleFieldChange("email", e.target.value)}
-                placeholder="Name@email.com"
-                className="w-full bg-transparent text-[14px] text-burgundy-dark placeholder:text-muted-text/70 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
-              <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
-                Phone
-              </div>
-              <input
-                type="tel"
-                value={form.phone}
-                onChange={(e) => handleFieldChange("phone", e.target.value)}
-                placeholder="+32 475 89 23 14"
-                className="w-full bg-transparent text-[14px] text-burgundy-dark placeholder:text-muted-text/70 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="flex h-[63px] flex-col justify-center gap-1 rounded-[12px] border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
-            <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
+          <div className="flex h-15.75 flex-col justify-center gap-1 rounded-xl border border-transparent bg-hero-text px-5 py-2 focus-within:border-burgundy">
+            <div className="text-[0.6875rem] font-medium text-form-label uppercase text-burgundy">
               Sujets
             </div>
             <SelectMenu
@@ -109,8 +106,8 @@ export function Form() {
             />
           </div>
 
-          <div className="flex flex-col gap-3 rounded-[12px] border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
-            <div className="text-[11px] font-medium text-form-label uppercase text-burgundy">
+          <div className="flex flex-col gap-3 rounded-xl border border-transparent bg-hero-text px-5 py-4 focus-within:border-burgundy">
+            <div className="text-[0.6875rem] font-medium text-form-label uppercase text-burgundy">
               Message
             </div>
             <textarea
@@ -118,7 +115,7 @@ export function Form() {
               value={form.message}
               onChange={(e) => handleFieldChange("message", e.target.value)}
               placeholder="Votre message..."
-              className="w-full resize-none bg-transparent text-[14px] text-burgundy-dark placeholder:text-muted-text/70 focus:outline-none"
+              className="w-full resize-none bg-transparent text-sm text-burgundy-dark placeholder:text-muted-text/70 focus:outline-none"
             />
           </div>
 
@@ -127,30 +124,13 @@ export function Form() {
               type="button"
               onClick={toggleAgreed}
               aria-pressed={form.agreed}
-              className="flex h-4 w-4 cursor-pointer items-center justify-center rounded-[3px] bg-burgundy text-hero-text"
+              className="flex h-4 w-4 cursor-pointer items-center justify-center rounded-checkbox bg-burgundy text-hero-text"
             >
-              {form.agreed && (
-                <svg
-                  width="10"
-                  height="8"
-                  viewBox="0 0 10 8"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 4L3.5 6.5L9 1"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              )}
+              {form.agreed && <LuCheck size={10} strokeWidth={2.5} aria-hidden="true" />}
             </button>
-            <div className="text-[13px] text-burgundy-dark">
+            <div className="text-[0.8125rem] text-burgundy-dark">
               I agree to the{" "}
-              <button type="button" className="underline cursor-pointer">
+              <button type="button" className="cursor-pointer underline">
                 privacy policy
               </button>
             </div>
@@ -159,7 +139,7 @@ export function Form() {
           <div className="pt-2 md:pt-1 lg:pt-0">
             <button
               type="submit"
-              className="inline-flex w-full max-w-87.5 cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3.5 text-[14px] font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-65 md:whitespace-nowrap md:px-7.5 md:py-5.5 md:text-[16px]"
+              className="inline-flex w-full max-w-87.5 cursor-pointer items-center justify-between gap-2 rounded-lg bg-burgundy px-4 py-3.5 text-sm font-medium text-nav-btn text-cream sm:gap-3 sm:px-5 sm:py-4 md:w-65 md:whitespace-nowrap md:px-7.5 md:py-5.5 md:text-base"
             >
               <div>Send your message</div>
               <Image

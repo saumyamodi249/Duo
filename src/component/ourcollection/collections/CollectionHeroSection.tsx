@@ -24,7 +24,7 @@ export function CollectionHeroSection({
   const handleSelect = controlledSelect ?? internal.handleSelect;
 
   return (
-    <div className="relative flex min-h-[calc(100dvh-8rem)] flex-1 flex-col items-center justify-center gap-[30px] px-2.5 pt-[60px] pb-[40px] md:flex-row md:items-center md:justify-between md:gap-4 md:px-8 md:pt-8 md:pb-10 lg:gap-6 lg:pt-[13px] lg:pr-12.75 lg:pb-10 lg:pl-[49.5px]">
+    <div className="relative flex min-h-[calc(100dvh-8rem)] flex-1 flex-col items-center justify-center gap-7.5 px-2.5 pt-15 pb-10 md:flex-row md:justify-between md:gap-4 md:px-8 md:pt-8 md:pb-10 lg:gap-6 lg:pt-3.25 lg:pr-12.75 lg:pb-10 lg:pl-[3.09375rem]">
       <ExploreOurCollections />
 
       <CollectionCircle

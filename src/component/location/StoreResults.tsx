@@ -2,15 +2,13 @@
 
 import Image from "next/image";
 import { Pagination } from "@/component/common/Pagination";
+import { StoreSearchForm } from "@/component/location/StoreSearchForm";
 import { REGION_FILTERS, useFindStore } from "@/hooks/useFindStore";
 
 export function StoreResults() {
   const {
-    query,
-    setQuery,
     selectedRegion,
     setSelectedRegion,
-    handleSearch,
     stores,
     paginatedStores,
     activeStore,
@@ -25,10 +23,10 @@ export function StoreResults() {
   return (
     <div className="lg:pt-7.5">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-[24px] font-medium text-subheading text-burgundy-dark">
+        <h3 className="text-2xl font-medium text-subheading text-burgundy-dark">
           Results
         </h3>
-        <div className="text-[16px] font-normal text-muted-text lg:text-[14px]">
+        <div className="text-base font-normal text-muted-text lg:text-sm">
           Résultat {stores.length}
         </div>
       </div>
@@ -42,7 +40,7 @@ export function StoreResults() {
               key={region}
               type="button"
               onClick={() => setSelectedRegion(region)}
-              className={`flex h-[55px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[8px] border-[0.5px] px-7.5 text-[14px] font-medium leading-none transition-colors ${
+              className={`flex h-13.75 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border-[0.5px] px-7.5 text-sm font-medium leading-none transition-colors ${
                 isSelected
                   ? "border-transparent bg-burgundy text-hero-text"
                   : "border-muted-text bg-transparent text-burgundy-dark"
@@ -55,32 +53,10 @@ export function StoreResults() {
       </div>
 
       {/* Mobile Search Bar */}
-      <form
-        onSubmit={handleSearch}
-        className="mt-5 flex w-full items-center justify-between gap-4 rounded-[12px] bg-hero-text px-5 py-[15px] lg:hidden"
-      >
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Street, ZIP code, City"
-          aria-label="Street, ZIP code, City"
-          className="min-w-0 flex-1 bg-transparent text-[14px] font-normal text-burgundy-dark placeholder:text-muted-text focus:outline-none"
-        />
-        <button
-          type="submit"
-          aria-label="Search stores"
-          className="shrink-0 cursor-pointer"
-        >
-          <Image
-            src="/location/search.svg"
-            alt="Search"
-            width={15}
-            height={15}
-            className="h-3.75 w-3.75"
-          />
-        </button>
-      </form>
+      <StoreSearchForm
+        className="mt-5 px-5 py-3.75 lg:hidden"
+        inputClassName="text-sm"
+      />
 
       {/* Mobile & Tablet: 2-col image cards; Desktop: 4-col white cards */}
       <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10.5 md:grid-cols-3 lg:mt-7.5 lg:grid-cols-4 lg:gap-5">
@@ -96,13 +72,13 @@ export function StoreResults() {
               key={store.id}
               type="button"
               onClick={() => setActiveStore(store)}
-              className={`flex cursor-pointer flex-col justify-start text-left transition-shadow lg:justify-between lg:rounded-[8px] lg:bg-hero-text lg:p-7.5 ${
+              className={`flex cursor-pointer flex-col justify-start text-left transition-shadow lg:justify-between lg:rounded-lg lg:bg-hero-text lg:p-7.5 ${
                 isActive
                   ? "lg:ring-1 lg:ring-burgundy/30"
                   : "lg:hover:shadow-sm"
               }`}
             >
-              <div className="mb-5 block aspect-[165/216] w-full overflow-hidden rounded-[8px] lg:hidden">
+              <div className="mb-5 block aspect-[165/216] w-full overflow-hidden rounded-lg lg:hidden">
                 <Image
                   src={mobileImg}
                   alt={store.name}
@@ -112,11 +88,11 @@ export function StoreResults() {
                 />
               </div>
 
-              <div className="text-[18px] font-medium text-card-title text-burgundy-dark lg:text-[20px]">
+              <div className="text-lg font-medium text-card-title text-burgundy-dark lg:text-xl">
                 {store.name}
               </div>
 
-              <div className="mt-2.5 text-[18px] font-extralight text-body text-muted-text lg:mt-15 lg:text-[15px]">
+              <div className="mt-2.5 text-lg font-extralight text-body text-muted-text lg:mt-15 lg:text-[0.9375rem]">
                 <div>{store.address}</div>
                 <div className="hidden lg:block">
                   {store.phone} &bull; {store.email}

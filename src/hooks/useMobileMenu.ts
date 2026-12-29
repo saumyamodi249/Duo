@@ -3,10 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { OUR_COLLECTION_FILTERS } from "@/data/ourcollection";
-
-function toCollectionSlug(label: string): string {
-  return label.toLowerCase().replace(/\s+/g, "-");
-}
+import type { CollectionMenuLinkItem } from "@/types/common";
+import { encodeCollectionSlug, toCollectionSlug } from "@/utils/slug";
 
 export function useMobileMenu(onClose: () => void) {
   const pathname = usePathname();
@@ -33,12 +31,23 @@ export function useMobileMenu(onClose: () => void) {
     ? toCollectionSlug(matchedFilter)
     : toCollectionSlug(OUR_COLLECTION_FILTERS[0]);
 
+  const collectionItems: CollectionMenuLinkItem[] = OUR_COLLECTION_FILTERS.map(
+    (label) => {
+      const slug = toCollectionSlug(label);
+      return {
+        label,
+        href: `/our-collection/${encodeCollectionSlug(label)}`,
+        isActive: activeCollectionSlug === slug,
+      };
+    }
+  );
+
   const openCollectionsView = () => setIsCollectionsViewOpen(true);
   const closeCollectionsView = () => setIsCollectionsViewOpen(false);
 
   return {
     isCollectionsViewOpen,
-    activeCollectionSlug,
+    collectionItems,
     isNavActive,
     openCollectionsView,
     closeCollectionsView,

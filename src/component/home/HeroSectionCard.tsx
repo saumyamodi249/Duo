@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export function HeroSectionCard() {
   return (
-    <div className="flex w-full flex-row items-stretch gap-3 rounded-[12px] bg-cream p-2 text-burgundy md:block md:w-52.5 md:px-1.25 md:pt-1.5 md:pb-3.25">
-      <div className="w-28 shrink-0 overflow-hidden rounded-[8px] min-[360px]:w-29 sm:w-31.5 md:w-full">
+    <div className="flex w-full flex-row items-stretch gap-3 rounded-xl bg-cream p-2 text-burgundy md:block md:w-52.5 md:px-1.25 md:pt-1.5 md:pb-3.25">
+      <div className="w-28 shrink-0 overflow-hidden rounded-lg min-[22.5rem]:w-29 sm:w-31.5 md:w-full">
         <Image
           src="/moblie-img/home-hero-card.svg"
           alt="Our latest 2026 Collection"
@@ -22,7 +22,7 @@ export function HeroSectionCard() {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between py-1 md:block md:py-0">
-        <div className="px-1 text-[14px] font-medium text-nav-btn sm:text-[15px] md:mt-[14.5px] md:px-2">
+        <div className="px-1 text-sm font-medium text-nav-btn sm:text-[0.9375rem] md:mt-[0.90625rem] md:px-2">
           Our latest 2026
           <br />
           Collection
@@ -30,7 +30,7 @@ export function HeroSectionCard() {
 
         <Link
           href="/our-collection/collection"
-          className="mt-3 flex w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-burgundy px-4 py-3 text-[13px] font-medium text-cream text-nav-btn sm:px-5 sm:py-[13.5px] sm:text-[14px] md:mt-[18.5px]"
+          className="mt-3 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-burgundy px-4 py-3 text-[0.8125rem] font-medium text-cream text-nav-btn sm:px-5 sm:py-[0.84375rem] sm:text-sm md:mt-[1.15625rem]"
         >
           <div>Discover</div>
           <Image

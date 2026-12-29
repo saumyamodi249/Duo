@@ -4,7 +4,7 @@ import { CLIENT_TESTIMONIALS } from "@/data/collections";
 export function ClientsSaySection() {
   return (
     <section className="w-full px-2.5 pt-20 pb-16 md:px-8 md:pt-28 md:pb-20 lg:px-12.5 lg:pt-59.25 lg:pb-30">
-      <div className="text-[36px] font-medium text-section-title text-burgundy-dark md:text-[40px] lg:text-[48px]">
+      <div className="text-4xl font-medium text-section-title text-burgundy-dark md:text-[2.5rem] lg:text-5xl">
         What clients say
       </div>
 
@@ -12,7 +12,7 @@ export function ClientsSaySection() {
         {CLIENT_TESTIMONIALS.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col justify-between rounded-[12px] border border-testimonial-border p-7.5 md:p-9"
+            className="flex flex-col justify-between rounded-xl border border-testimonial-border p-7.5 md:p-9"
           >
             <div>
               <Image
@@ -23,12 +23,12 @@ export function ClientsSaySection() {
                 className="h-auto w-7"
               />
 
-              <div className="py-10 text-[18px] font-medium text-card-title text-contact-text md:pt-14 md:pb-12 lg:pb-17 lg:text-[20px]">
+              <div className="py-10 text-lg font-medium text-card-title text-contact-text md:pt-14 md:pb-12 lg:pb-17 lg:text-xl">
                 {item.quote}
               </div>
             </div>
 
-            <div className="flex items-center gap-[11.5px]">
+            <div className="flex items-center gap-[0.71875rem]">
               {item.avatar ? (
                 <Image
                   src={item.avatar}
@@ -38,16 +38,16 @@ export function ClientsSaySection() {
                   className="h-12 w-12 shrink-0 rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-client-avatar text-[15px] font-medium text-hero-text">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-client-avatar text-[0.9375rem] font-medium text-hero-text">
                   {item.initials}
                 </div>
               )}
 
               <div className="flex flex-col">
-                <div className="text-[18px] font-medium text-card-title text-burgundy-dark lg:text-[20px]">
+                <div className="text-lg font-medium text-card-title text-burgundy-dark lg:text-xl">
                   {item.name}
                 </div>
-                <div className="pt-2.5 text-[16px] font-normal text-body text-muted-text lg:text-[15px]">
+                <div className="pt-2.5 text-base font-normal text-body text-muted-text lg:text-[0.9375rem]">
                   {item.city}
                 </div>
               </div>

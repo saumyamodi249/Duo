@@ -19,13 +19,13 @@ export function SalesShopSection() {
   return (
     <section className="-mx-2.5 bg-burgundy-dark px-5 py-16 md:px-10.5 md:py-24 lg:px-15 lg:py-30">
       <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-        <div className="text-[36px] font-medium text-section-title text-cream md:text-[40px] lg:text-[48px]">
+        <div className="text-4xl font-medium text-section-title text-cream md:text-[2.5rem] lg:text-5xl">
           Sales shope
         </div>
 
         <button
           type="button"
-          className="inline-flex w-full max-w-78.25 cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-rose-border py-5.5 pr-5 pl-7.5 text-[16px] font-medium text-cream text-nav-btn md:w-78.25 md:py-5 md:text-[13px]"
+          className="inline-flex w-full max-w-78.25 cursor-pointer items-center justify-between gap-3 rounded-xl border border-rose-border py-5.5 pr-5 pl-7.5 text-base font-medium text-cream text-nav-btn md:w-78.25 md:py-5 md:text-[0.8125rem]"
         >
           <div>Find a store</div>
           <Image
@@ -52,7 +52,7 @@ export function SalesShopSection() {
             key={shop.id}
             className="flex w-[72vw] flex-none flex-col md:w-[45vw] lg:w-auto"
           >
-            <div className="aspect-[1.2] w-full overflow-hidden rounded-[8px] bg-burgundy-dark">
+            <div className="aspect-[1.2] w-full overflow-hidden rounded-lg bg-burgundy-dark">
               <Image
                 src={shop.image}
                 alt={shop.name}
@@ -63,10 +63,10 @@ export function SalesShopSection() {
               />
             </div>
 
-            <div className="pt-5 text-[18px] font-medium leading-[1.4] text-cream md:text-[20px]">
+            <div className="pt-5 text-lg font-medium leading-[1.4] text-cream md:text-xl">
               {shop.name}
             </div>
-            <div className="pt-2.5 text-[16px] font-normal text-body text-footer-muted lg:text-[15px]">
+            <div className="pt-2.5 text-base font-normal text-body text-footer-muted lg:text-[0.9375rem]">
               {shop.address}
             </div>
           </div>

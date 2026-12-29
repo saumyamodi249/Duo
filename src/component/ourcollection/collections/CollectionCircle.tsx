@@ -15,8 +15,8 @@ export function CollectionCircle({
   onSelect,
 }: CollectionCircleProps) {
   return (
-    <div className="flex items-center justify-center py-4 md:py-4">
-      <div className="relative flex h-[calc(100vw-48px)] w-[calc(100vw-48px)] max-h-[380px] max-w-[380px] items-center justify-center rounded-full border border-track-bg md:h-85 md:w-85 md:max-h-none md:max-w-none lg:h-95 lg:w-95 xl:h-110 xl:w-110">
+    <div className="flex items-center justify-center py-4">
+      <div className="relative flex h-[calc(100vw-3rem)] w-[calc(100vw-3rem)] max-h-95 max-w-95 items-center justify-center rounded-full border border-track-bg md:h-85 md:w-85 md:max-h-none md:max-w-none lg:h-95 lg:w-95 xl:h-110 xl:w-110">
         <Image
           src={activeItem.image}
           alt={activeItem.name}
@@ -44,18 +44,18 @@ export function CollectionCircle({
                     className={`pointer-events-none absolute top-1/2 left-1/2 hidden h-0 w-0 md:block ${COUNTER_ROTATIONS[idx]}`}
                   >
                     <div
-                      className={`absolute whitespace-nowrap text-[12px] font-medium text-burgundy ${LABEL_OFFSETS[idx]}`}
+                      className={`absolute whitespace-nowrap text-xs font-medium text-burgundy ${LABEL_OFFSETS[idx]}`}
                     >
                       {item.name}
                     </div>
                   </div>
                 )}
                 {isActive ? (
-                  <div className="flex h-5 w-5 items-center justify-center rounded-full border border-burgundy bg-cream-light ring-[6px] ring-cream-light md:h-7 md:w-7 md:ring-[10px]">
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full border border-burgundy bg-cream-light ring-6 ring-cream-light md:h-7 md:w-7 md:ring-10">
                     <div className="h-1.5 w-1.5 rounded-full bg-burgundy md:h-2 md:w-2" />
                   </div>
                 ) : (
-                  <div className="h-1.5 w-1.5 rounded-full bg-muted-text ring-[4px] ring-cream-light transition-colors group-hover:bg-burgundy md:h-2 md:w-2 md:ring-[6px]" />
+                  <div className="h-1.5 w-1.5 rounded-full bg-muted-text ring-4 ring-cream-light transition-colors group-hover:bg-burgundy md:h-2 md:w-2 md:ring-6" />
                 )}
               </button>
             </div>
