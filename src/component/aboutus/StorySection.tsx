@@ -8,7 +8,7 @@ export function StorySection() {
         craftsmanship and innovation to create meaningful wedding rings.
       </h2>
 
-      <div className="mt-7.5 flex flex-col-reverse gap-10 md:mt-12 md:flex-row md:items-start md:justify-between md:gap-7.5 lg:mt-15">
+      <div className="mt-6 flex flex-col-reverse gap-10 md:mt-12 md:flex-row md:items-start md:justify-between md:gap-7.5 lg:mt-15">
         <div className="flex w-full shrink-0 justify-center md:w-[38%] md:max-w-106 lg:w-106">
           <Image
             src="/moblie-img/about-workshop.svg"
