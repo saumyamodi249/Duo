@@ -3,6 +3,7 @@
 
 :root {
   --theme-background: #ffffff;
+  --theme-dropdown-bg: #ffffff;
   --theme-foreground: #171717;
   --theme-hero-text: #ffffff;
   --theme-cream: #f2eddf;
@@ -24,6 +25,7 @@
 
 @theme inline {
   --color-background: var(--theme-background);
+  --color-dropdown-bg: var(--theme-dropdown-bg);
   --color-foreground: var(--theme-foreground);
   --color-hero-text: var(--theme-hero-text);
   --color-cream: var(--theme-cream);
