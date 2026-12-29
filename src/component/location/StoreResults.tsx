@@ -42,7 +42,7 @@ export function StoreResults() {
               key={region}
               type="button"
               onClick={() => setSelectedRegion(region)}
-              className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[8px] border-[0.5px] px-7.5 py-5.5 text-[14px] font-medium leading-none transition-colors ${
+              className={`flex h-[55px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[8px] border-[0.5px] px-7.5 text-[14px] font-medium leading-none transition-colors ${
                 isSelected
                   ? "border-transparent bg-burgundy text-hero-text"
                   : "border-muted-text bg-transparent text-burgundy-dark"
@@ -57,7 +57,7 @@ export function StoreResults() {
       {/* Mobile Search Bar */}
       <form
         onSubmit={handleSearch}
-        className="mt-5 flex w-full items-center justify-between gap-4 rounded-[12px] bg-hero-text px-5 py-4 lg:hidden"
+        className="mt-5 flex w-full items-center justify-between gap-4 rounded-[12px] bg-hero-text px-5 py-[15px] lg:hidden"
       >
         <input
           type="text"
@@ -96,19 +96,19 @@ export function StoreResults() {
               key={store.id}
               type="button"
               onClick={() => setActiveStore(store)}
-              className={`flex cursor-pointer flex-col justify-between text-left transition-shadow lg:rounded-[8px] lg:bg-hero-text lg:p-7.5 ${
+              className={`flex cursor-pointer flex-col justify-start text-left transition-shadow lg:justify-between lg:rounded-[8px] lg:bg-hero-text lg:p-7.5 ${
                 isActive
                   ? "lg:ring-1 lg:ring-burgundy/30"
                   : "lg:hover:shadow-sm"
               }`}
             >
-              <div className="mb-5 block w-full overflow-hidden rounded-[8px] lg:hidden">
+              <div className="mb-5 block aspect-[165/216] w-full overflow-hidden rounded-[8px] lg:hidden">
                 <Image
                   src={mobileImg}
                   alt={store.name}
                   width={165}
                   height={216}
-                  className="aspect-[165/216] w-full object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
 
