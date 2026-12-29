@@ -6,7 +6,7 @@ const CITIES_ROW_2 = ["Brussels", "Antwerp", "Gent", "Luik", "Namen", "Bergen"];
 export function FindStoreSection() {
   return (
     <section className="w-full pt-20 md:pt-28 lg:pt-40">
-      <div className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/home/FindStoreSection/find-store-bg.svg')] bg-cover bg-center pt-11.25 pb-10 text-hero-text">
+      <div className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[10px] bg-neutral-900 bg-[url('/moblie-img/home-find-store-bg.png')] bg-cover bg-center pt-11.25 pb-10 text-hero-text md:bg-[url('/home/FindStoreSection/find-store-bg.svg')]">
         <div className="px-2.5 text-center text-[24px] font-medium text-section-title text-hero-text md:text-[28px] lg:text-[32px]">
           Find a store near you
         </div>

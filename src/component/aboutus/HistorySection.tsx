@@ -67,11 +67,18 @@ export function HistorySection() {
 
                 <div className="flex w-full shrink-0 flex-col items-center gap-6 md:w-[38%] md:max-w-106 md:items-end lg:gap-7.5">
                   <Image
+                    src="/moblie-img/about-history-1810.svg"
+                    alt="Historic silversmith workshop 1810 - 1879"
+                    width={309}
+                    height={313}
+                    className="h-auto w-full rounded-[12px] object-cover md:hidden"
+                  />
+                  <Image
                     src="/aboutus/history-1810.svg"
                     alt="Historic silversmith workshop 1810 - 1879"
                     width={424}
                     height={429}
-                    className="h-auto w-full rounded-[12px] object-cover"
+                    className="hidden h-auto w-full rounded-[12px] object-cover md:block"
                   />
                   <Image
                     src="/aboutus/history-craft.svg"
@@ -149,24 +156,24 @@ export function HistorySection() {
               {/* Mobile collage for 1920 - 1890 */}
               <div className="mt-7.5 flex flex-col md:hidden">
                 <Image
-                  src="/aboutus/history-1890.svg"
+                  src="/moblie-img/about-history-1890.svg"
                   alt="Les Frères Beheyt workshop desk 1890 - 1920"
-                  width={424}
-                  height={300}
+                  width={309}
+                  height={219}
                   className="ml-auto h-auto w-[92%] rounded-[12px] object-cover"
                 />
                 <Image
-                  src="/aboutus/history-1890-portrait.svg"
+                  src="/moblie-img/about-history-1890-portrait.svg"
                   alt="Beheyt family workshop archive"
-                  width={205}
-                  height={263}
+                  width={145}
+                  height={186}
                   className="relative z-10 -mt-10 ml-[4%] h-auto w-[48%] rounded-[12px] object-cover"
                 />
                 <Image
-                  src="/aboutus/history-craft.svg"
+                  src="/moblie-img/about-history-craft.svg"
                   alt="Goldsmith crafting ring by hand"
-                  width={165}
-                  height={193}
+                  width={103}
+                  height={121}
                   className="relative z-20 -mt-15 ml-[56%] h-auto w-[36%] rounded-[12px] object-cover"
                 />
               </div>
@@ -251,17 +258,17 @@ export function HistorySection() {
               {/* Mobile collage for 1968 - 1955 */}
               <div className="mt-7.5 flex flex-col md:hidden">
                 <Image
-                  src="/aboutus/history-1955.svg"
+                  src="/moblie-img/about-history-1955.svg"
                   alt="Handcrafted gold diamond wedding ring"
-                  width={424}
-                  height={300}
+                  width={309}
+                  height={219}
                   className="h-auto w-[84%] rounded-[12px] object-cover"
                 />
                 <Image
-                  src="/aboutus/history-1955-ring.svg"
+                  src="/moblie-img/about-history-1955-workshop.svg"
                   alt="SPRL Beheyt jewellery workshop 1955 - 1968"
-                  width={330}
-                  height={316}
+                  width={210}
+                  height={201}
                   className="relative z-10 -mt-11.25 ml-auto h-auto w-[58%] rounded-[12px] object-cover"
                 />
               </div>

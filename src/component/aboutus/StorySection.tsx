@@ -11,11 +11,18 @@ export function StorySection() {
       <div className="mt-7.5 flex flex-col-reverse gap-10 md:mt-12 md:flex-row md:items-start md:justify-between md:gap-7.5 lg:mt-15">
         <div className="flex w-full shrink-0 justify-center md:w-[38%] md:max-w-106 lg:w-106">
           <Image
+            src="/moblie-img/about-workshop.svg"
+            alt="DUO historic goldsmith workshop"
+            width={350}
+            height={255}
+            className="h-auto w-full rounded-[12px] object-cover md:hidden"
+          />
+          <Image
             src="/aboutus/workshop.svg"
             alt="DUO historic goldsmith workshop"
             width={424}
             height={255}
-            className="h-auto w-full rounded-[12px] object-cover"
+            className="hidden h-auto w-full rounded-[12px] object-cover md:block"
           />
         </div>
 

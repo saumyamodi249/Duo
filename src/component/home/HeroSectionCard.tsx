@@ -6,11 +6,18 @@ export function HeroSectionCard() {
     <div className="flex w-full flex-col items-stretch gap-3 rounded-[12px] bg-cream p-2 text-burgundy min-[360px]:flex-row md:block md:w-52.5 md:px-1.25 md:pt-1.5 md:pb-3.25">
       <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[8px] min-[360px]:aspect-auto min-[360px]:w-29 sm:w-31.5 md:w-full">
         <Image
+          src="/moblie-img/home-hero-card.svg"
+          alt="Our latest 2026 Collection"
+          width={140}
+          height={122}
+          className="h-full w-full object-cover md:hidden"
+        />
+        <Image
           src="/home/HeroSectionCard/Rectangle 3.svg"
           alt="Our latest 2026 Collection"
           width={200}
           height={150}
-          className="h-full w-full object-cover md:h-auto"
+          className="hidden h-auto w-full object-cover md:block"
         />
       </div>
 

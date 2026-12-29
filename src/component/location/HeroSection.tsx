@@ -2,7 +2,7 @@ import { Header } from "@/component/common/Header";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[12px] bg-neutral-900 bg-[url('/location/hero-bg.svg')] bg-cover bg-center text-hero-text">
+    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-[12px] bg-neutral-900 bg-[url('/moblie-img/location-hero-bg.svg')] bg-cover bg-center text-hero-text md:bg-[url('/location/hero-bg.svg')]">
       <Header />
 
       <div className="relative flex flex-1 items-end px-2.5 pb-7.25 pt-16 md:px-8 md:pb-7.75 md:pt-12 lg:items-center lg:px-12.5 lg:pb-0 lg:pt-0">
