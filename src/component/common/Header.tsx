@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
 import { useHeader } from "@/hooks/useHeader";
 import type { HeaderProps } from "@/types/common";
@@ -13,9 +14,24 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
   const pathname = usePathname();
   const { language, isMobileMenuOpen, toggleMobileMenu, cycleLanguage } =
     useHeader();
+  const { scrollY } = useScroll();
+  const previousScrollY = useRef(0);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 
   const isCollectionsPage = pathname.startsWith("/collections");
   const isLight = variant === "light" || isCollectionsPage;
+
+  useMotionValueEvent(scrollY, "change", (currentScrollY) => {
+    const previous = previousScrollY.current;
+
+    if (currentScrollY < 1 || currentScrollY < previous) {
+      setIsHeaderVisible(true);
+    } else if (currentScrollY > previous) {
+      setIsHeaderVisible(false);
+    }
+
+    previousScrollY.current = currentScrollY;
+  });
 
   const isNavActive = (href?: string, hasDropdown?: boolean) => {
     if (hasDropdown) return isCollectionsPage;
@@ -24,8 +40,12 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
   };
 
   return (
-    <header
-      className={`relative z-40 w-full border-b px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5 ${
+    <>
+    <motion.header
+      initial={false}
+      animate={{ y: isHeaderVisible ? 0 : "-110%" }}
+      transition={{ duration: 0.24, ease: "easeOut" }}
+      className={`fixed top-2.5 right-2.5 left-2.5 z-40 w-auto border-b px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5 ${
         isLight
           ? "border-burgundy/15 bg-cream-light"
           : "border-hero-text/30"
@@ -69,7 +89,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
                 <div>{item.label}</div>
                 <LuChevronDown
                   size={14}
-                  className={`transition-transform ${
+                  className={`${
                     active ? "rotate-180" : ""
                   }`}
                 />
@@ -174,10 +194,11 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           </button>
         </div>
       </div>
+    </motion.header>
 
       <div
         onClick={toggleMobileMenu}
-        className={`fixed inset-0 z-50 bg-black/50 transition-opacity duration-300 ease-out lg:hidden ${
+        className={`fixed inset-0 z-50 bg-black/50 lg:hidden ${
           isMobileMenuOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -185,7 +206,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`w-full bg-cream-light pb-5 text-burgundy-dark shadow-lg transition-transform duration-300 ease-out ${
+          className={`w-full bg-cream-light pb-5 text-burgundy-dark shadow-lg ${
             isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
           }`}
         >
@@ -253,14 +274,17 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }
 
 export function Header(props: HeaderProps) {
   return (
-    <Suspense fallback={null}>
-      <HeaderContent {...props} />
-    </Suspense>
+    <>
+      <div aria-hidden="true" className="h-[82px] shrink-0 md:h-[94px]" />
+      <Suspense fallback={null}>
+        <HeaderContent {...props} />
+      </Suspense>
+    </>
   );
 }

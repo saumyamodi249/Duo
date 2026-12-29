@@ -5,7 +5,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Navigation",
     items: [
       { label: "Home", href: "/", underline: true },
-      { label: "Our Collections", href: "/", underline: true },
+      { label: "Our Collections", href: "/collections", underline: true },
       { label: "About Us", href: "/about", underline: true },
       { label: "Store locator", href: "/location", underline: true },
       { label: "Contact", href: "/contact", underline: true },

@@ -1,10 +1,35 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { animate } from "motion";
 import {
   FOOTER_ADDITIONAL_LINKS,
   FOOTER_COLUMNS,
   FOOTER_LEGAL_LINKS,
 } from "@/data/footer";
+
+function normalizePath(path: string) {
+  return path.replace(/\/+$/, "") || "/";
+}
+
+function handleFooterLinkClick(
+  e: React.MouseEvent<HTMLAnchorElement>,
+  href: string
+) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+    return;
+  }
+
+  if (normalizePath(window.location.pathname) === normalizePath(href)) {
+    e.preventDefault();
+    animate(window.scrollY, 0, {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (y) => window.scrollTo(0, y),
+    });
+  }
+}
 
 export function Footer() {
   return (
@@ -28,8 +53,14 @@ export function Footer() {
                     : "whitespace-pre-line";
 
                   if (item.href?.startsWith("/")) {
+                    const href = item.href;
                     return (
-                      <Link key={idx} href={item.href} className={linkClass}>
+                      <Link
+                        key={idx}
+                        href={href}
+                        className={linkClass}
+                        onClick={(e) => handleFooterLinkClick(e, href)}
+                      >
                         {item.label}
                       </Link>
                     );
