@@ -26,7 +26,7 @@ export function BestSellingSection() {
 
         <div className="w-full md:w-auto">
           <Link
-            href="/collections"
+            href="/ourcollection/collections"
             className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-burgundy px-7.5 py-5.5 text-[16px] font-medium text-cream text-nav-btn md:w-81.25"
           >
             <div>View all rings</div>
