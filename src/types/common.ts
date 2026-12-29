@@ -10,6 +10,17 @@ export interface HeaderProps {
   variant?: "dark" | "light";
 }
 
+export interface MoblieMenuProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export interface MobileCollectionsMenuProps {
+  activeSlug: string | null;
+  onBack: () => void;
+  onSelect: () => void;
+}
+
 export interface FooterItem {
   label: string;
   href?: string;
