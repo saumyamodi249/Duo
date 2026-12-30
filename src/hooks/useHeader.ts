@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import type { HeaderProps } from "@/types/common";
 
 const CLOSE_DELAY_MS = 90;
+const SCROLL_HIDE_THRESHOLD = 80;
+const SCROLL_DELTA_THRESHOLD = 6;
 
 export function useHeader(variant: HeaderProps["variant"] = "dark") {
   const pathname = usePathname();
@@ -12,15 +14,57 @@ export function useHeader(variant: HeaderProps["variant"] = "dark") {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCollectionsOpen, setIsCollectionsOpen] = useState(false);
   const [isHeaderExpanded, setIsHeaderExpanded] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isOpenRef = useRef(false);
+  const lastScrollYRef = useRef(0);
 
   const isCollectionsPage = pathname.startsWith("/our-collection");
   const isLight = variant === "light" || isCollectionsPage;
-  const isLightHeader = isLight || isHeaderExpanded;
+  const isFloating = isScrolled;
+  const isLightHeader = isLight || isHeaderExpanded || isFloating;
 
   useEffect(() => {
+    lastScrollYRef.current = Math.max(window.scrollY, 0);
+    if (lastScrollYRef.current > SCROLL_HIDE_THRESHOLD) {
+      // Wait for user scroll before hiding on initial load/refresh
+      lastScrollYRef.current = window.scrollY;
+    }
+
+    let rafId = 0;
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const currentY = Math.max(window.scrollY, 0);
+        const delta = currentY - lastScrollYRef.current;
+
+        if (currentY <= SCROLL_HIDE_THRESHOLD) {
+          setIsScrolled(false);
+          setIsHeaderVisible(true);
+        } else {
+          setIsScrolled(true);
+          if (delta > SCROLL_DELTA_THRESHOLD && !isOpenRef.current) {
+            setIsHeaderVisible(false);
+          } else if (delta < -SCROLL_DELTA_THRESHOLD) {
+            setIsHeaderVisible(true);
+          }
+        }
+
+        if (
+          Math.abs(delta) > SCROLL_DELTA_THRESHOLD ||
+          currentY <= SCROLL_HIDE_THRESHOLD
+        ) {
+          lastScrollYRef.current = currentY;
+        }
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, []);
@@ -76,6 +120,8 @@ export function useHeader(variant: HeaderProps["variant"] = "dark") {
     isMobileMenuOpen,
     isCollectionsOpen,
     isHeaderExpanded,
+    isFloating,
+    isHeaderVisible,
     isLight,
     isLightHeader,
     isNavActive,

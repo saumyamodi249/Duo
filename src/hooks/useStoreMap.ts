@@ -1,5 +1,6 @@
 "use client";
 
+import { LOCATION_MAP_FLY_DURATION } from "@/animation/storelocation";
 import type L from "leaflet";
 import { useEffect, useId, useRef, useState } from "react";
 import type { MapLibs, StoreLocation } from "@/types/location";
@@ -70,7 +71,7 @@ export function useMapSync(
       return;
     }
     map.flyTo([activeStore.lat, activeStore.lng], map.getZoom(), {
-      duration: 0.6,
+      duration: LOCATION_MAP_FLY_DURATION,
     });
     markers.current[activeStore.id]?.openPopup();
   }, [activeStore, map, markers]);

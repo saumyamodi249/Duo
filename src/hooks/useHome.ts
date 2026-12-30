@@ -1,5 +1,6 @@
 "use client";
 
+import { STORY_ORBIT_DURATION, STORY_ORBIT_EASE } from "@/animation/home";
 import {
   animate,
   useInView,
@@ -233,8 +234,8 @@ function runOrbitAnimation({
   if (origins.some((item) => item.el.offsetWidth === 0)) return undefined;
 
   return animate(0, 1, {
-    duration: 1.85,
-    ease: [0.45, 0, 0.2, 1],
+    duration: STORY_ORBIT_DURATION,
+    ease: STORY_ORBIT_EASE,
     onUpdate: (progress) => {
       const theta = -Math.PI * 2 * (1 - progress);
       const cosT = Math.cos(theta);
