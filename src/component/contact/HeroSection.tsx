@@ -1,4 +1,5 @@
 import { PageHero } from "@/component/common/PageHero";
+import { CONTACT_HERO_CONTENT } from "@/data/contact";
 
 export function HeroSection() {
   return (
@@ -7,16 +8,16 @@ export function HeroSection() {
       contentClassName="pb-7.25"
       title={
         <>
-          Need advice?
+          {CONTACT_HERO_CONTENT.titleLine1}
           <br />
-          We are here
+          {CONTACT_HERO_CONTENT.titleLine2}
         </>
       }
       description={
         <>
-          Every love story is unique. Let DUO Alliances create the
-          <br className="hidden lg:inline" /> perfect, custom rings to represent
-          yours. Contact us today.
+          {CONTACT_HERO_CONTENT.descriptionLine1}
+          <br className="hidden lg:inline" />{" "}
+          {CONTACT_HERO_CONTENT.descriptionLine2}
         </>
       }
     />
