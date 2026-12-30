@@ -13,3 +13,16 @@ export interface ContactFormState {
   message: string;
   agreed: boolean;
 }
+
+export type TextFieldKey = Exclude<
+  keyof ContactFormState,
+  "agreed" | "subject" | "message"
+>;
+
+export interface FormFieldConfig {
+  key: TextFieldKey;
+  label: string;
+  type: "text" | "email" | "tel";
+  placeholder: string;
+  placeholderClassName?: string;
+}
