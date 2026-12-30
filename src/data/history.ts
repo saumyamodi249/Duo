@@ -15,8 +15,8 @@ export const HISTORY_ITEMS: HistoryItem[] = [
     desktopAlign: "center",
     stackedImages: {
       primary: {
-        src: "/aboutus/history-1810.svg",
-        mobileSrc: "/moblie-img/about-history-1810.svg",
+        src: "/aboutus/history-1810.webp",
+        mobileSrc: "/moblie-img/about-history-1810.webp",
         alt: "Historic silversmith workshop 1810 - 1879",
         width: 424,
         height: 429,
@@ -24,7 +24,7 @@ export const HISTORY_ITEMS: HistoryItem[] = [
         mobileHeight: 313,
       },
       secondary: {
-        src: "/aboutus/history-craft.svg",
+        src: "/aboutus/history-craft.webp",
         alt: "Goldsmith crafting ring by hand",
         width: 165,
         height: 193,
@@ -42,14 +42,14 @@ export const HISTORY_ITEMS: HistoryItem[] = [
     ],
     desktopAlign: "center",
     desktopRightImage: {
-      src: "/aboutus/history-1890.svg",
+      src: "/aboutus/history-1890.webp",
       alt: "Les Frères Beheyt workshop desk 1890 - 1920",
       width: 424,
       height: 300,
       wrapperClassName: "hidden w-full shrink-0 md:block md:w-[38%] md:max-w-106",
     },
     desktopBottomImage: {
-      src: "/aboutus/history-1890-portrait.svg",
+      src: "/aboutus/history-1890-portrait.webp",
       alt: "Beheyt family workshop archive",
       width: 205,
       height: 263,
@@ -58,21 +58,21 @@ export const HISTORY_ITEMS: HistoryItem[] = [
     },
     mobileCollage: [
       {
-        src: "/moblie-img/about-history-1890.svg",
+        src: "/moblie-img/about-history-1890.webp",
         alt: "Les Frères Beheyt workshop desk 1890 - 1920",
         width: 309,
         height: 219,
         className: "ml-auto h-auto w-[92%] rounded-xl object-cover",
       },
       {
-        src: "/moblie-img/about-history-1890-portrait.svg",
+        src: "/moblie-img/about-history-1890-portrait.webp",
         alt: "Beheyt family workshop archive",
         width: 145,
         height: 186,
         className: "relative z-10 -mt-10 ml-[4%] h-auto w-[48%] rounded-xl object-cover",
       },
       {
-        src: "/moblie-img/about-history-craft.svg",
+        src: "/moblie-img/about-history-craft.webp",
         alt: "Goldsmith crafting ring by hand",
         width: 103,
         height: 121,
@@ -93,14 +93,14 @@ export const HISTORY_ITEMS: HistoryItem[] = [
     ],
     desktopAlign: "start",
     desktopRightImage: {
-      src: "/aboutus/history-1955-ring.svg",
+      src: "/aboutus/history-1955-ring.webp",
       alt: "SPRL Beheyt jewellery workshop 1955 - 1968",
       width: 330,
       height: 316,
       wrapperClassName: "hidden w-full shrink-0 md:block md:w-[34%] md:max-w-82.5",
     },
     desktopBottomImage: {
-      src: "/aboutus/history-1955.svg",
+      src: "/aboutus/history-1955.webp",
       alt: "Handcrafted gold diamond wedding ring",
       width: 424,
       height: 300,
@@ -109,14 +109,14 @@ export const HISTORY_ITEMS: HistoryItem[] = [
     },
     mobileCollage: [
       {
-        src: "/moblie-img/about-history-1955.svg",
+        src: "/moblie-img/about-history-1955.webp",
         alt: "Handcrafted gold diamond wedding ring",
         width: 309,
         height: 219,
         className: "h-auto w-[84%] rounded-xl object-cover",
       },
       {
-        src: "/moblie-img/about-history-1955-workshop.svg",
+        src: "/moblie-img/about-history-1955-workshop.webp",
         alt: "SPRL Beheyt jewellery workshop 1955 - 1968",
         width: 210,
         height: 201,

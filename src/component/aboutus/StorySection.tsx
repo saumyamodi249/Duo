@@ -30,14 +30,14 @@ export function StorySection() {
           >
             <motion.div {...ABOUT_IMAGE_ZOOM_MOTION} className="w-full">
               <Image
-                src="/moblie-img/about-workshop.svg"
+                src="/moblie-img/about-workshop.webp"
                 alt={ABOUT_STORY_CONTENT.imageAlt}
                 width={350}
                 height={255}
                 className="h-auto w-full rounded-xl object-cover md:hidden"
               />
               <Image
-                src="/aboutus/workshop.svg"
+                src="/aboutus/workshop.webp"
                 alt={ABOUT_STORY_CONTENT.imageAlt}
                 width={424}
                 height={255}

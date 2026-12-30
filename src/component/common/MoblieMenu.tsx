@@ -53,8 +53,8 @@ export function MoblieMenu({ isOpen, onClose }: MoblieMenuProps) {
               <Image
                 src={
                   isCollectionsViewOpen
-                    ? "/notfoundpage/duo-logo.svg"
-                    : "/header/logo.svg"
+                    ? "/notfoundpage/duo-logo.webp"
+                    : "/header/logo.webp"
                 }
                 alt="DUO"
                 width={96}

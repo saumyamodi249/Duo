@@ -4,7 +4,7 @@ import { CONTACT_HERO_CONTENT } from "@/data/contact";
 export function HeroSection() {
   return (
     <PageHero
-      backgroundClassName="bg-[url('/moblie-img/contact-hero-bg.svg')] md:bg-[url('/contact/hero-bg.svg')]"
+      backgroundClassName="bg-[url('/moblie-img/contact-hero-bg.webp')] md:bg-[url('/contact/hero-bg.webp')]"
       contentClassName="pb-7.25"
       title={
         <>

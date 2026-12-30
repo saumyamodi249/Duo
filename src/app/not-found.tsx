@@ -6,7 +6,7 @@ export default function NotFound() {
     <main className="flex h-dvh w-full flex-col items-center justify-between overflow-hidden bg-cream-light px-5 pt-8.5 pb-12.5 md:px-0">
       <Link href="/" aria-label="DUO Home" className="shrink-0">
         <Image
-          src="/notfoundpage/duo-logo.svg"
+          src="/notfoundpage/duo-logo.webp"
           alt="DUO"
           width={93}
           height={31}
@@ -17,7 +17,7 @@ export default function NotFound() {
 
       <div className="flex min-h-0 w-full flex-1 items-center justify-center py-4">
         <Image
-          src="/notfoundpage/404-ring.svg"
+          src="/notfoundpage/404-ring.webp"
           alt="404"
           width={866}
           height={568}

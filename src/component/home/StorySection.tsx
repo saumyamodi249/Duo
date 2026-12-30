@@ -38,7 +38,7 @@ export function StorySection() {
             className="w-[65%] shrink-0 opacity-0 motion-reduce:opacity-100"
           >
             <Image
-              src="/moblie-img/home-story-craft-bench.svg"
+              src="/moblie-img/home-story-craft-bench.webp"
               alt="Craftsmanship bench"
               width={228}
               height={148}
@@ -50,7 +50,7 @@ export function StorySection() {
             className="-ml-[10%] mt-8 w-[41%] shrink-0 opacity-0 motion-reduce:opacity-100"
           >
             <Image
-              src="/moblie-img/home-story-craft-filing.svg"
+              src="/moblie-img/home-story-craft-filing.webp"
               alt="Ring filing"
               width={144}
               height={168}
@@ -80,7 +80,7 @@ export function StorySection() {
             className="absolute top-3 left-6 z-10 w-50 opacity-0 motion-reduce:opacity-100 lg:left-20 lg:w-75"
           >
             <Image
-              src="/home/StorySection/craft-bench.svg"
+              src="/home/StorySection/craft-bench.webp"
               alt="Craftsmanship bench"
               width={240}
               height={160}
@@ -92,7 +92,7 @@ export function StorySection() {
             className="absolute top-6 right-12 w-30 opacity-0 motion-reduce:opacity-100 lg:right-38 lg:w-40"
           >
             <Image
-              src="/home/StorySection/craft-filing.svg"
+              src="/home/StorySection/craft-filing.webp"
               alt="Ring filing"
               width={140}
               height={140}
@@ -104,7 +104,7 @@ export function StorySection() {
             className="absolute bottom-0 left-16 z-10 w-30 opacity-0 motion-reduce:opacity-100 lg:left-28 lg:w-40 xl:left-50"
           >
             <Image
-              src="/home/StorySection/craft-setting.svg"
+              src="/home/StorySection/craft-setting.webp"
               alt="Stone setting"
               width={150}
               height={160}
@@ -116,7 +116,7 @@ export function StorySection() {
             className="absolute top-148 left-32 w-45 opacity-0 motion-reduce:opacity-100 lg:left-44 lg:w-65 xl:left-65"
           >
             <Image
-              src="/home/StorySection/craft-soldering.svg"
+              src="/home/StorySection/craft-soldering.webp"
               alt="Diamond inspection with tweezers"
               width={180}
               height={130}
@@ -128,7 +128,7 @@ export function StorySection() {
             className="absolute top-140 right-48 w-27.5 opacity-0 motion-reduce:opacity-100 lg:right-52 lg:w-35 xl:right-85"
           >
             <Image
-              src="/home/StorySection/craft-loupe.svg"
+              src="/home/StorySection/craft-loupe.webp"
               alt="Diamond inspection with loupe"
               width={140}
               height={150}
@@ -140,7 +140,7 @@ export function StorySection() {
             className="absolute bottom-12 right-0 w-47.5 opacity-0 motion-reduce:opacity-100 md:-right-7.5 lg:-right-1.25 lg:w-75"
           >
             <Image
-              src="/home/StorySection/craft-tweezers.svg"
+              src="/home/StorySection/craft-tweezers.webp"
               alt="Ring soldering"
               width={220}
               height={150}
@@ -203,7 +203,7 @@ export function StorySection() {
             className="mt-14 -mr-5 ml-auto w-[46%] opacity-0 motion-reduce:opacity-100"
           >
             <Image
-              src="/moblie-img/home-story-craft-tweezers.svg"
+              src="/moblie-img/home-story-craft-tweezers.webp"
               alt="Ring soldering"
               width={162}
               height={148}
@@ -216,7 +216,7 @@ export function StorySection() {
               className="z-10 w-[40%] opacity-0 motion-reduce:opacity-100"
             >
               <Image
-                src="/moblie-img/home-story-craft-setting.svg"
+                src="/moblie-img/home-story-craft-setting.webp"
                 alt="Stone setting"
                 width={140}
                 height={164}
@@ -228,7 +228,7 @@ export function StorySection() {
               className="relative z-20 -mt-16 ml-[20%] w-[56%] opacity-0 motion-reduce:opacity-100"
             >
               <Image
-                src="/moblie-img/home-story-craft-soldering.svg"
+                src="/moblie-img/home-story-craft-soldering.webp"
                 alt="Diamond inspection with tweezers"
                 width={199}
                 height={141}

@@ -38,14 +38,14 @@ export function ConfiguratorSection() {
           {/* IMAGE SECTION */}
           <div className="mt-2 aspect-square w-full overflow-hidden rounded-xl md:mt-4 md:aspect-[1.4] lg:mt-0 lg:aspect-auto lg:h-full lg:w-1/2">
             <Image
-              src="/moblie-img/home-configurator-ring.svg"
+              src="/moblie-img/home-configurator-ring.webp"
               alt={CONFIGURATOR_CONTENT.imageAlt}
               width={360}
               height={339}
               className="h-full w-full object-cover md:hidden"
             />
             <Image
-              src="/home/ConfiguratorSection/RoseRing.svg"
+              src="/home/ConfiguratorSection/RoseRing.webp"
               alt={CONFIGURATOR_CONTENT.imageAlt}
               width={600}
               height={600}

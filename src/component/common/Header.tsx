@@ -45,7 +45,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
       <Link href="/" className="flex items-center">
         <Image
           src={
-            useLightStyle ? "/notfoundpage/duo-logo.svg" : "/header/logo.svg"
+            useLightStyle ? "/notfoundpage/duo-logo.webp" : "/header/logo.webp"
           }
           alt="DUO"
           width={96}

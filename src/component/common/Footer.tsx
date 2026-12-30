@@ -129,7 +129,7 @@ export function Footer() {
           className="w-full md:w-auto md:shrink-0"
         >
           <Image
-            src="/header/logo.svg"
+            src="/header/logo.webp"
             alt="DUO"
             width={440}
             height={146}

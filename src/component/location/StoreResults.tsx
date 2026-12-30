@@ -84,8 +84,8 @@ export function StoreResults() {
           const isActive = activeStore.id === store.id;
           const mobileImg =
             idx % 2 === 0
-              ? "/location/store-card-1.svg"
-              : "/location/store-card-2.svg";
+              ? "/location/store-card-1.webp"
+              : "/location/store-card-2.webp";
 
           return (
             <motion.button

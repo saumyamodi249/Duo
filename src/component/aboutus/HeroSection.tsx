@@ -4,7 +4,7 @@ import { ABOUT_HERO_CONTENT } from "@/data/aboutus";
 export function HeroSection() {
   return (
     <PageHero
-      backgroundClassName="bg-[url('/moblie-img/about-hero-bg.svg')] md:bg-[url('/aboutus/hero-bg.svg')]"
+      backgroundClassName="bg-[url('/moblie-img/about-hero-bg.webp')] md:bg-[url('/aboutus/hero-bg.webp')]"
       contentClassName="pb-8.75"
       title={
         <>

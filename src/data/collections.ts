@@ -34,18 +34,18 @@ export const SALES_SHOP_CONTENT = {
 };
 
 export const COLLECTION_ITEMS: CollectionItem[] = [
-  { id: "col-1", name: "Silver heart", image: "/rings/ring-1.svg" },
-  { id: "col-2", name: "Perlé", image: "/rings/ring-2.svg" },
-  { id: "col-3", name: "Romance", image: "/rings/ring-3.svg" },
-  { id: "col-4", name: "Vintage", image: "/rings/ring-4.svg" },
-  { id: "col-5", name: "Classic", image: "/rings/ring-5.svg" },
-  { id: "col-6", name: "Contemporain", image: "/rings/ring-6.svg" },
-  { id: "col-7", name: "Artisanal", image: "/rings/ring-7.svg" },
-  { id: "col-8", name: "Brillant", image: "/rings/ring-8.svg" },
-  { id: "col-9", name: "Bicolore", image: "/rings/ring-9.svg" },
-  { id: "col-10", name: "Marked by love", image: "/rings/ring-10.svg" },
-  { id: "col-11", name: "Steals your heart", image: "/rings/ring-11.svg" },
-  { id: "col-12", name: "Multicolor", image: "/rings/ring-12.svg" },
+  { id: "col-1", name: "Silver heart", image: "/rings/ring-1.webp" },
+  { id: "col-2", name: "Perlé", image: "/rings/ring-2.webp" },
+  { id: "col-3", name: "Romance", image: "/rings/ring-3.webp" },
+  { id: "col-4", name: "Vintage", image: "/rings/ring-4.webp" },
+  { id: "col-5", name: "Classic", image: "/rings/ring-5.webp" },
+  { id: "col-6", name: "Contemporain", image: "/rings/ring-6.webp" },
+  { id: "col-7", name: "Artisanal", image: "/rings/ring-7.webp" },
+  { id: "col-8", name: "Brillant", image: "/rings/ring-8.webp" },
+  { id: "col-9", name: "Bicolore", image: "/rings/ring-9.webp" },
+  { id: "col-10", name: "Marked by love", image: "/rings/ring-10.webp" },
+  { id: "col-11", name: "Steals your heart", image: "/rings/ring-11.webp" },
+  { id: "col-12", name: "Multicolor", image: "/rings/ring-12.webp" },
 ];
 
 export const DOT_ROTATIONS = [
@@ -116,7 +116,7 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     name: "Pierre-Germain Marlier",
     city: "Bruxelles",
     initials: "PG",
-    avatar: "/collection/client-pierre.svg",
+    avatar: "/collection/client-pierre.webp",
   },
   {
     id: "client-2",
@@ -131,7 +131,7 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     name: "Antoine Jude",
     city: "Tournai",
     initials: "AJ",
-    avatar: "/collection/client-antoine.svg",
+    avatar: "/collection/client-antoine.webp",
   },
 ];
 
@@ -140,18 +140,18 @@ export const SALES_SHOPS: SalesShopItem[] = [
     id: "shop-1",
     name: "Aurélia jewellery",
     address: "Avenue des cerf 132 - 1050 Ixelles",
-    image: "/home/FindStoreSection/find-store-bg.svg",
+    image: "/home/FindStoreSection/find-store-bg.webp",
   },
   {
     id: "shop-2",
     name: "Aura jewellery",
     address: "Avenue des cerf 132 - 1050 Ixelles",
-    image: "/contact/hero-bg.svg",
+    image: "/contact/hero-bg.webp",
   },
   {
     id: "shop-3",
     name: "Atelier des gemmes",
     address: "Avenue des cerf 132 - 1050 Ixelles",
-    image: "/home/FindStoreSection/find-store-bg.svg",
+    image: "/home/FindStoreSection/find-store-bg.webp",
   },
 ];

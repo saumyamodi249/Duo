@@ -8,7 +8,7 @@ import {
 export function FindStoreSection() {
   return (
     <section className="w-full pt-20 md:pt-28 lg:pt-40">
-      <div className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-hero bg-neutral-900 bg-[url('/moblie-img/home-find-store-bg.png')] bg-cover bg-center pt-11.25 pb-10 text-hero-text md:bg-[url('/home/FindStoreSection/find-store-bg.svg')]">
+      <div className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-hero bg-neutral-900 bg-[url('/moblie-img/home-find-store-bg.webp')] bg-cover bg-center pt-11.25 pb-10 text-hero-text md:bg-[url('/home/FindStoreSection/find-store-bg.webp')]">
         <div className="px-2.5 text-center text-2xl font-medium text-section-title text-hero-text md:text-[1.75rem] lg:text-[2rem]">
           {FIND_STORE_CONTENT.title}
         </div>

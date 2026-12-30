@@ -16,18 +16,18 @@ export const OUR_COLLECTION_FILTERS = [
 ] as const;
 
 export const OUR_COLLECTION_RING_POOLS: Record<string, string[]> = {
-  "Silver heart": ["/rings/ring-1.svg", "/rings/ring-5.svg", "/rings/ring-9.svg"],
-  Perlé: ["/rings/ring-2.svg", "/rings/ring-6.svg", "/rings/ring-10.svg"],
-  Romance: ["/rings/ring-3.svg", "/rings/ring-7.svg", "/rings/ring-11.svg"],
-  Vintage: ["/rings/ring-4.svg", "/rings/ring-8.svg", "/rings/ring-12.svg"],
-  Classic: ["/rings/ring-2.svg", "/rings/ring-5.svg", "/rings/ring-8.svg"],
-  Contemporain: ["/rings/ring-6.svg", "/rings/ring-9.svg", "/rings/ring-12.svg"],
-  Artisanal: ["/rings/ring-1.svg", "/rings/ring-7.svg", "/rings/ring-10.svg"],
-  Brillant: ["/rings/ring-4.svg", "/rings/ring-11.svg", "/rings/ring-3.svg"],
-  Bicolore: ["/rings/ring-3.svg", "/rings/ring-8.svg", "/rings/ring-11.svg"],
-  "Marked by love": ["/rings/ring-1.svg", "/rings/ring-4.svg", "/rings/ring-10.svg"],
-  "Steals your heart": ["/rings/ring-5.svg", "/rings/ring-7.svg", "/rings/ring-12.svg"],
-  Multicolor: ["/rings/ring-12.svg", "/rings/ring-3.svg", "/rings/ring-8.svg"],
+  "Silver heart": ["/rings/ring-1.webp", "/rings/ring-5.webp", "/rings/ring-9.webp"],
+  Perlé: ["/rings/ring-2.webp", "/rings/ring-6.webp", "/rings/ring-10.webp"],
+  Romance: ["/rings/ring-3.webp", "/rings/ring-7.webp", "/rings/ring-11.webp"],
+  Vintage: ["/rings/ring-4.webp", "/rings/ring-8.webp", "/rings/ring-12.webp"],
+  Classic: ["/rings/ring-2.webp", "/rings/ring-5.webp", "/rings/ring-8.webp"],
+  Contemporain: ["/rings/ring-6.webp", "/rings/ring-9.webp", "/rings/ring-12.webp"],
+  Artisanal: ["/rings/ring-1.webp", "/rings/ring-7.webp", "/rings/ring-10.webp"],
+  Brillant: ["/rings/ring-4.webp", "/rings/ring-11.webp", "/rings/ring-3.webp"],
+  Bicolore: ["/rings/ring-3.webp", "/rings/ring-8.webp", "/rings/ring-11.webp"],
+  "Marked by love": ["/rings/ring-1.webp", "/rings/ring-4.webp", "/rings/ring-10.webp"],
+  "Steals your heart": ["/rings/ring-5.webp", "/rings/ring-7.webp", "/rings/ring-12.webp"],
+  Multicolor: ["/rings/ring-12.webp", "/rings/ring-3.webp", "/rings/ring-8.webp"],
 };
 
 export const DEFAULT_COLLECTION_FILTER = OUR_COLLECTION_FILTERS[0];
