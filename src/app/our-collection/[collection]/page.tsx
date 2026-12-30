@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { Footer } from "@/component/common/Footer";
 import { Header } from "@/component/common/Header";
 import { CollectionHeroSection } from "@/component/ourcollection/collections/CollectionHeroSection";
 
@@ -33,10 +32,13 @@ export default function CollectionRoute({
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-cream-light p-2.5">
       <Header variant="light" />
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          <div className="min-h-[calc(100dvh-5rem)] w-full bg-cream-light" />
+        }
+      >
         <CollectionContent params={params} searchParams={searchParams} />
       </Suspense>
-      <Footer />
     </main>
   );
 }

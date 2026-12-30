@@ -26,7 +26,7 @@ export function Footer() {
     <motion.footer
       onViewportEnter={() => setHasEntered(true)}
       viewport={FOOTER_VIEWPORT}
-      className="-mx-2.5 -mb-2.5 overflow-hidden bg-burgundy px-5 pt-20 pb-10 text-cream md:px-8 md:pt-30 md:pb-20 lg:px-15"
+      className="w-full overflow-hidden bg-burgundy px-5 pt-20 pb-10 text-cream md:px-8 md:pt-30 md:pb-20 lg:px-15"
     >
       <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-0">
         <motion.div

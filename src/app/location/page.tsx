@@ -1,4 +1,3 @@
-import { Footer } from "@/component/common/Footer";
 import { HeroSection } from "@/component/location/HeroSection";
 import { Logos } from "@/component/location/Logos";
 import { SearchBar } from "@/component/location/SearchBar";
@@ -16,7 +15,6 @@ export default function LocationPage() {
         <Logos />
         <StoreResults />
       </LocationProvider>
-      <Footer />
     </main>
   );
 }

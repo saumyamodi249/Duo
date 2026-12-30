@@ -1,4 +1,3 @@
-import { Footer } from "@/component/common/Footer";
 import { HeroSection } from "@/component/aboutus/HeroSection";
 import { HistorySection } from "@/component/aboutus/HistorySection";
 import { StorySection } from "@/component/aboutus/StorySection";
@@ -9,7 +8,6 @@ export default function AboutPage() {
       <HeroSection />
       <StorySection />
       <HistorySection />
-      <Footer />
     </main>
   );
 }

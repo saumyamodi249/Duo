@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LuChevronDown, LuMenu, LuSearch, LuX } from "react-icons/lu";
 import { OurCollection } from "@/component/ourcollection/OurCollection";
@@ -261,5 +262,11 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
 }
 
 export function Header(props: HeaderProps) {
-  return <HeaderContent {...props} />;
+  return (
+    <Suspense
+      fallback={<div aria-hidden="true" className="h-20.5 shrink-0 md:h-23.5" />}
+    >
+      <HeaderContent {...props} />
+    </Suspense>
+  );
 }
