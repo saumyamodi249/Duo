@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import {
+  HERO_BUTTON_MOTION,
+  HERO_SUBTITLE_MOTION,
+  HERO_TEXT_MOTION,
+  HERO_TITLE_MOTION,
+} from "@/animation/home";
 import { Header } from "@/component/common/Header";
+import { HERO_CONTENT } from "@/data/home";
 import { HeroSectionCard } from "./HeroSectionCard";
 
 export function HeroSection() {
@@ -15,40 +22,33 @@ export function HeroSection() {
           <div className="flex flex-col md:flex-1">
             <div className="flex flex-col gap-3.75 md:gap-5">
               <motion.div
-                initial={{ opacity: 0, y: 55 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+                {...HERO_SUBTITLE_MOTION}
                 className="hidden text-lg font-medium leading-[1.4] text-hero-text md:block lg:text-xl"
               >
-                Made in Belgium
+                {HERO_CONTENT.eyebrow}
               </motion.div>
               <motion.h1
-                initial={{ opacity: 0, y: 75 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.48, ease: "easeOut" }}
+                {...HERO_TITLE_MOTION}
                 className="text-[3.125rem] font-medium text-hero-title text-hero-text md:text-[3.25rem] lg:text-[4.625rem]"
               >
-                The perfect wedding ring to say yes!
+                {HERO_CONTENT.title}
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0, y: 65 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.68, ease: "easeOut" }}
+                {...HERO_TEXT_MOTION}
                 className="text-lg font-normal text-body text-hero-text lg:text-xl"
               >
-                Create rings that reflect who you are,
-                <br className="hidden md:inline" /> at the heart of your story.
+                {HERO_CONTENT.descriptionLine1}
+                <br className="hidden md:inline" />{" "}
+                {HERO_CONTENT.descriptionLine2}
               </motion.p>
             </div>
 
             <motion.button
-              initial={{ opacity: 0, y: 45 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.85, ease: "easeOut" }}
+              {...HERO_BUTTON_MOTION}
               type="button"
               className="mt-7.5 flex w-full cursor-pointer items-center justify-between rounded-lg bg-cream px-5 py-4 text-base font-medium text-body text-burgundy md:w-65 lg:hidden"
             >
-              <div>Start my creation</div>
+              <div>{HERO_CONTENT.cta}</div>
               <Image
                 src="/header/arrow-up-right.svg"
                 alt=""

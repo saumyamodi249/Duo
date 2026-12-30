@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CONFIGURATOR_CONTENT } from "@/data/home";
 
 export function ConfiguratorSection() {
   return (
@@ -9,13 +10,11 @@ export function ConfiguratorSection() {
           <div className="flex w-full flex-col justify-between px-3.75 py-6.25 md:px-8 md:py-8 lg:w-1/2 lg:flex-1 lg:py-10 lg:pl-10 lg:pr-0">
             <div>
               <div className="text-4xl font-medium text-section-title text-cream md:text-[2.5rem] lg:text-5xl">
-                Design your custom ring with our 3D Configurator
+                {CONFIGURATOR_CONTENT.title}
               </div>
 
               <div className="pt-5 text-base font-normal text-body text-rose-soft md:text-lg lg:text-xl">
-                Create your ring to your exact specifications. Design your ring
-                in 5 simple steps, then book an appointment with one of our
-                retailers to discuss it.
+                {CONFIGURATOR_CONTENT.description}
               </div>
             </div>
 
@@ -24,7 +23,7 @@ export function ConfiguratorSection() {
                 type="button"
                 className="inline-flex w-full cursor-pointer items-center justify-between rounded-xl border border-rose-border px-7.5 py-5 text-base font-medium text-cream md:w-78.25"
               >
-                <div>Start my creation</div>
+                <div>{CONFIGURATOR_CONTENT.cta}</div>
                 <Image
                   src="/common-assets/arrow-up-right.svg"
                   alt=""
@@ -40,14 +39,14 @@ export function ConfiguratorSection() {
           <div className="mt-2 aspect-square w-full overflow-hidden rounded-xl md:mt-4 md:aspect-[1.4] lg:mt-0 lg:aspect-auto lg:h-full lg:w-1/2">
             <Image
               src="/moblie-img/home-configurator-ring.svg"
-              alt="Custom ring"
+              alt={CONFIGURATOR_CONTENT.imageAlt}
               width={360}
               height={339}
               className="h-full w-full object-cover md:hidden"
             />
             <Image
               src="/home/ConfiguratorSection/RoseRing.svg"
-              alt="Custom ring"
+              alt={CONFIGURATOR_CONTENT.imageAlt}
               width={600}
               height={600}
               className="hidden h-full w-full object-cover md:block"

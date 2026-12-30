@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { QUOTE_CONTENT } from "@/data/home";
 
 export function QuoteSection() {
   return (
@@ -13,8 +14,7 @@ export function QuoteSection() {
         />
 
         <div className="max-w-212.75 text-4xl font-medium text-section-title text-burgundy-dark lg:text-5xl">
-          What we have once enjoyed we can never lose. All that we love deeply
-          becomes a part of us.
+          {QUOTE_CONTENT.quote}
         </div>
       </div>
     </section>

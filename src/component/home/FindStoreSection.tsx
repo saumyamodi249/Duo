@@ -1,14 +1,16 @@
 import Image from "next/image";
-
-const CITIES_ROW_1 = ["Brussels", "Antwerp", "Gent", "Luik", "Namen"];
-const CITIES_ROW_2 = ["Brussels", "Antwerp", "Gent", "Luik", "Namen", "Bergen"];
+import {
+  CITIES_ROW_1,
+  CITIES_ROW_2,
+  FIND_STORE_CONTENT,
+} from "@/data/home";
 
 export function FindStoreSection() {
   return (
     <section className="w-full pt-20 md:pt-28 lg:pt-40">
       <div className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-hero bg-neutral-900 bg-[url('/moblie-img/home-find-store-bg.png')] bg-cover bg-center pt-11.25 pb-10 text-hero-text md:bg-[url('/home/FindStoreSection/find-store-bg.svg')]">
         <div className="px-2.5 text-center text-2xl font-medium text-section-title text-hero-text md:text-[1.75rem] lg:text-[2rem]">
-          Find a store near you
+          {FIND_STORE_CONTENT.title}
         </div>
 
         <div className="flex w-full flex-col overflow-hidden whitespace-nowrap select-none text-[2.5rem] font-medium leading-tight tracking-[-0.01em] text-hero-text md:text-7xl lg:text-[7.5rem] lg:leading-22.5">
@@ -34,7 +36,7 @@ export function FindStoreSection() {
             type="button"
             className="inline-flex w-full cursor-pointer items-center justify-between rounded-xl bg-cream px-7.5 py-5.5 text-base font-medium text-nav-btn text-burgundy md:w-78.25"
           >
-            <div>Find a store</div>
+            <div>{FIND_STORE_CONTENT.cta}</div>
             <Image
               src="/header/arrow-up-right.svg"
               alt=""

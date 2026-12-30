@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { LuMinus, LuPlus } from "react-icons/lu";
-import { FAQ_ITEMS } from "@/data/home";
+import { FAQ_HEADING_MOTION, getFaqItemMotion } from "@/animation/home";
+import { FAQ_CONTENT, FAQ_ITEMS } from "@/data/home";
 import { useFaq } from "@/hooks/useHome";
 
 export function FaqSection() {
@@ -15,15 +16,12 @@ export function FaqSection() {
         {/* Left 40% */}
         <div className="w-full lg:w-[40%]">
           <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: "easeOut" }}
+            {...FAQ_HEADING_MOTION}
             className="text-2xl font-medium text-section-title text-burgundy-dark md:text-[1.875rem] lg:text-[2rem]"
           >
-            Questions?
+            {FAQ_CONTENT.titleLine1}
             <br />
-            We have the answers.
+            {FAQ_CONTENT.titleLine2}
           </motion.div>
         </div>
 
@@ -34,14 +32,7 @@ export function FaqSection() {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.1 + index * 0.1,
-                  ease: "easeOut",
-                }}
+                {...getFaqItemMotion(index)}
                 className="border-b border-divider-faq py-7.5 first:pt-0"
               >
                 <button

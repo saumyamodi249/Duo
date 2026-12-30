@@ -4,7 +4,13 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { useStoryOrbit } from "@/hooks/useHome";
 
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+import {
+  STORY_CTA_BUTTON_MOTION,
+  STORY_CTA_WRAPPER_MOTION,
+  STORY_TITLE_MOTION,
+  STORY_WATERMARK_MOTION,
+} from "@/animation/home";
+import { STORY_CONTENT } from "@/data/home";
 
 export function StorySection() {
   const {
@@ -55,10 +61,7 @@ export function StorySection() {
 
         {/* Center interlocking rings watermark (tablet & desktop) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotate: -10 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.4, ease: EDITORIAL_EASE }}
+          {...STORY_WATERMARK_MOTION}
           className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex"
         >
           <Image
@@ -150,10 +153,7 @@ export function StorySection() {
         <div className="relative z-10 mx-auto flex w-full max-w-200 flex-col items-center gap-7.5 text-center md:gap-10">
           {/* Mobile interlocking rings watermark */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotate: -10 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.4, ease: EDITORIAL_EASE }}
+            {...STORY_WATERMARK_MOTION}
             className="pointer-events-none absolute -inset-x-2.5 top-1/2 z-0 flex -translate-y-[43%] items-center justify-center md:hidden"
           >
             <Image
@@ -166,35 +166,22 @@ export function StorySection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
+            {...STORY_TITLE_MOTION}
             className="relative z-10 w-full max-w-82.5 text-4xl font-medium text-section-title text-burgundy-dark md:max-w-full md:text-[2.5rem] lg:text-5xl"
           >
-            Over 200 years of jewelry expertise to craft your wedding
+            {STORY_CONTENT.title}
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.8, delay: 0.14, ease: EDITORIAL_EASE }}
+            {...STORY_CTA_WRAPPER_MOTION}
             className="relative z-10 w-full md:w-auto"
           >
             <motion.button
               type="button"
-              whileHover={{
-                y: -2,
-                transition: { duration: 0.25, ease: EDITORIAL_EASE },
-              }}
-              whileTap={{
-                scale: 0.985,
-                transition: { duration: 0.15, ease: EDITORIAL_EASE },
-              }}
+              {...STORY_CTA_BUTTON_MOTION}
               className="group inline-flex w-full cursor-pointer items-center justify-between rounded-xl bg-burgundy px-7.5 py-5 text-base font-medium text-nav-btn text-cream md:w-85"
             >
-              <div>Discover our story</div>
+              <div>{STORY_CONTENT.cta}</div>
               <Image
                 src="/common-assets/arrow-up-right.svg"
                 alt=""

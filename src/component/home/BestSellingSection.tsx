@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RingCard } from "@/component/common/RingCard";
 import { ScrollProgressBar } from "@/component/common/ScrollProgressBar";
+import { BEST_SELLING_CONTENT } from "@/data/home";
 import { useBestSellingScroll } from "@/hooks/useHome";
 import { BEST_SELLING_RINGS } from "@/utils/rings";
 
@@ -25,7 +26,7 @@ export function BestSellingSection() {
     <section className="w-full pt-20 pb-20 md:pt-24 lg:pt-30">
       <div className="flex flex-col justify-between gap-5 px-2.5 md:flex-row md:items-center md:gap-4 md:px-8 lg:pl-12.5 lg:pr-13">
         <div className="text-2xl font-medium text-section-title text-burgundy-dark md:text-[1.75rem] lg:text-[2rem]">
-          Best sellers
+          {BEST_SELLING_CONTENT.title}
         </div>
 
         <div className="w-full md:w-auto">
@@ -33,7 +34,7 @@ export function BestSellingSection() {
             href="/our-collection/collection"
             className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg bg-burgundy px-7.5 py-5.5 text-base font-medium text-cream text-nav-btn md:w-81.25"
           >
-            <div>View all rings</div>
+            <div>{BEST_SELLING_CONTENT.cta}</div>
             <Image
               src="/common-assets/arrow-up-right.svg"
               alt=""
