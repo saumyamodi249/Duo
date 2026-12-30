@@ -1,5 +1,24 @@
 import type { PartnerLogo, StoreLocation } from "@/types/location";
 
+export const LOCATION_HERO_CONTENT = {
+  titleLine1: "Find a",
+  titleLine2: "distributor",
+  titleLine3: "near you",
+  descriptionLine1: "Discover your nearest DUO distributor and explore our",
+  descriptionLine2: "collections with expert guidance and personalised advice.",
+};
+
+export const LOCATION_SEARCH_CONTENT = {
+  heading: "Find a store",
+  placeholder: "Street, ZIP code, City",
+  submitAriaLabel: "Search stores",
+};
+
+export const LOCATION_RESULTS_CONTENT = {
+  heading: "Results",
+  countPrefix: "Résultat",
+};
+
 const BASE_STORES: StoreLocation[] = [
   {
     id: "store-1",

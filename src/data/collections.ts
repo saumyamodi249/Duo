@@ -4,6 +4,35 @@ import type {
   SalesShopItem,
 } from "@/types/common";
 
+export const COLLECTION_EXPLORE_CONTENT = {
+  titleLine1: "Explore our",
+  titleLine2: "collections",
+};
+
+export const COLLECTION_LIST_CONTENT = {
+  label: "Collection",
+  cta: "View collection",
+  prevAriaLabel: "Previous collection",
+  nextAriaLabel: "Next collection",
+};
+
+export const VIEW_COLLECTION_CONTENT = {
+  allTitle: "All Ring",
+  collectionLabel: "Collection",
+  filterHeading: "Choose a collections",
+  productsPrefix: "Products:",
+  addToBasket: "Add to basket",
+};
+
+export const CLIENTS_SAY_CONTENT = {
+  title: "What clients say",
+};
+
+export const SALES_SHOP_CONTENT = {
+  title: "Sales shope",
+  cta: "Find a store",
+};
+
 export const COLLECTION_ITEMS: CollectionItem[] = [
   { id: "col-1", name: "Silver heart", image: "/rings/ring-1.svg" },
   { id: "col-2", name: "Perlé", image: "/rings/ring-2.svg" },
@@ -77,6 +106,7 @@ export const COLLECTION_FILTERS = [
   "Bicolore",
   "Marked by love",
   "Steals your heart",
+  "Multicolor",
 ] as const;
 
 export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [

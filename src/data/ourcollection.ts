@@ -27,7 +27,7 @@ export const OUR_COLLECTION_RING_POOLS: Record<string, string[]> = {
   Bicolore: ["/rings/ring-3.svg", "/rings/ring-8.svg", "/rings/ring-11.svg"],
   "Marked by love": ["/rings/ring-1.svg", "/rings/ring-4.svg", "/rings/ring-10.svg"],
   "Steals your heart": ["/rings/ring-5.svg", "/rings/ring-7.svg", "/rings/ring-12.svg"],
-  Multicolor: BEST_SELLING_RINGS.map((ring) => ring.image),
+  Multicolor: ["/rings/ring-12.svg", "/rings/ring-3.svg", "/rings/ring-8.svg"],
 };
 
 export const DEFAULT_COLLECTION_FILTER = OUR_COLLECTION_FILTERS[0];
