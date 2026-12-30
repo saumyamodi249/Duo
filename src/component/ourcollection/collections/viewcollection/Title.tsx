@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
+import { getMaskedLineMotion } from "@/animation/collection";
+import { VIEW_COLLECTION_CONTENT } from "@/data/collections";
 import type { ViewCollectionTitleProps } from "@/types/common";
-
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Title({ titleName, isAllSelected }: ViewCollectionTitleProps) {
   const titleKey = isAllSelected ? "all" : titleName;
@@ -13,21 +13,19 @@ export function Title({ titleName, isAllSelected }: ViewCollectionTitleProps) {
       <div className="overflow-hidden pb-1">
         <motion.div
           key={`line1-${titleKey}`}
-          initial={{ y: "105%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          transition={{ duration: 0.85, delay: 0.08, ease: EDITORIAL_EASE }}
+          {...getMaskedLineMotion(0.08)}
         >
-          {isAllSelected ? "All Ring" : `The ${titleName}`}
+          {isAllSelected
+            ? VIEW_COLLECTION_CONTENT.allTitle
+            : `The ${titleName}`}
         </motion.div>
       </div>
       <div className="overflow-hidden pb-1">
         <motion.div
           key={`line2-${titleKey}`}
-          initial={{ y: "105%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          transition={{ duration: 0.85, delay: 0.2, ease: EDITORIAL_EASE }}
+          {...getMaskedLineMotion(0.2)}
         >
-          Collection
+          {VIEW_COLLECTION_CONTENT.collectionLabel}
         </motion.div>
       </div>
     </div>

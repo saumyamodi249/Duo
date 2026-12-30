@@ -3,14 +3,20 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  CIRCLE_ACTIVE_DOT_MOTION,
+  CIRCLE_DIAL_MOTION,
+  CIRCLE_DOT_HOVER,
+  CIRCLE_LABEL_MOTION,
+  CIRCLE_RING_SWAP_MOTION,
+  getCircleDotMotion,
+} from "@/animation/collection";
+import {
   COLLECTION_ITEMS,
   COUNTER_ROTATIONS,
   DOT_ROTATIONS,
   LABEL_OFFSETS,
 } from "@/data/collections";
 import type { CollectionCircleProps } from "@/types/common";
-
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CollectionCircle({
   activeIndex,
@@ -20,18 +26,13 @@ export function CollectionCircle({
   return (
     <div className="flex items-center justify-center py-4">
       <motion.div
-        initial={{ scale: 0.88, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.9, delay: 0.1, ease: EDITORIAL_EASE }}
+        {...CIRCLE_DIAL_MOTION}
         className="relative flex h-[calc(100vw-3rem)] w-[calc(100vw-3rem)] max-h-95 max-w-95 items-center justify-center rounded-full border border-track-bg md:h-85 md:w-85 md:max-h-none md:max-w-none lg:h-95 lg:w-95 xl:h-110 xl:w-110"
       >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeItem.id}
-            initial={{ opacity: 0, scale: 0.88, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0, scale: 1.06, rotate: 10 }}
-            transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
+            {...CIRCLE_RING_SWAP_MOTION}
             className="flex h-[58%] w-[58%] items-center justify-center md:h-48.75 md:w-48.75 lg:h-60 lg:w-60 xl:h-72.5 xl:w-72.5"
           >
             <Image
@@ -64,44 +65,25 @@ export function CollectionCircle({
                   >
                     <motion.div
                       key={`label-${item.id}`}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                      {...CIRCLE_LABEL_MOTION}
                       className={`absolute whitespace-nowrap text-xs font-medium text-burgundy ${LABEL_OFFSETS[idx]}`}
                     >
                       {item.name}
                     </motion.div>
                   </div>
                 )}
-                <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.22 + idx * 0.03,
-                    ease: EDITORIAL_EASE,
-                  }}
-                >
+                <motion.div {...getCircleDotMotion(idx)}>
                   {isActive ? (
                     <motion.div
                       key={`active-${item.id}`}
-                      initial={{ scale: 0.6, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 340,
-                        damping: 22,
-                      }}
+                      {...CIRCLE_ACTIVE_DOT_MOTION}
                       className="flex h-5 w-5 items-center justify-center rounded-full border border-burgundy bg-cream-light ring-6 ring-cream-light md:h-7 md:w-7 md:ring-10"
                     >
                       <div className="h-1.5 w-1.5 rounded-full bg-burgundy md:h-2 md:w-2" />
                     </motion.div>
                   ) : (
                     <motion.div
-                      whileHover={{
-                        scale: 1.5,
-                        transition: { duration: 0.2, ease: EDITORIAL_EASE },
-                      }}
+                      {...CIRCLE_DOT_HOVER}
                       className="h-1.5 w-1.5 rounded-full bg-muted-text ring-4 ring-cream-light transition-colors group-hover:bg-burgundy md:h-2 md:w-2 md:ring-6"
                     />
                   )}
