@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { HERO_TEXT_MOTION, HERO_TITLE_MOTION } from "@/animation/home";
 import { Header } from "@/component/common/Header";
 import type { PageHeroProps } from "@/types/common";
 
@@ -21,17 +22,13 @@ export function PageHero({
       >
         <div className="flex max-w-166.25 flex-col gap-3.75 md:gap-5">
           <motion.h1
-            initial={{ opacity: 0, y: 75 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.48, ease: "easeOut" }}
+            {...HERO_TITLE_MOTION}
             className="text-[3.125rem] font-medium text-hero-title text-hero-text md:text-6xl lg:text-[4.625rem]"
           >
             {title}
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 65 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.68, ease: "easeOut" }}
+            {...HERO_TEXT_MOTION}
             className="text-lg font-normal text-body text-hero-text lg:text-xl"
           >
             {description}

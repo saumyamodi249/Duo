@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import {
+  getMobileCollectionItemMotion,
+  MOBILE_BACK_MOTION,
+} from "@/animation/header";
 import type { MobileCollectionsMenuProps } from "@/types/common";
-
-const MENU_EASE = [0.16, 1, 0.3, 1] as const;
 
 export function MobileCollectionsMenu({
   items,
@@ -17,13 +19,7 @@ export function MobileCollectionsMenu({
       <motion.button
         type="button"
         onClick={onBack}
-        initial={{ opacity: 0, x: -12 }}
-        animate={{ opacity: 1, x: 0 }}
-        whileTap={{
-          x: -4,
-          transition: { duration: 0.16, ease: MENU_EASE },
-        }}
-        transition={{ duration: 0.45, delay: 0.06, ease: MENU_EASE }}
+        {...MOBILE_BACK_MOTION}
         className="flex w-fit cursor-pointer items-center gap-2 text-base font-normal leading-normal tracking-[0.02em] text-contact-text transition-colors hover:text-burgundy"
       >
         <LuChevronLeft size={16} className="shrink-0" />
@@ -34,13 +30,7 @@ export function MobileCollectionsMenu({
         {items.map((item, idx) => (
           <motion.div
             key={item.label}
-            initial={{ opacity: 0, x: 22 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.48,
-              delay: 0.1 + idx * 0.03,
-              ease: MENU_EASE,
-            }}
+            {...getMobileCollectionItemMotion(idx)}
             className="will-change-[transform,opacity]"
           >
             <Link

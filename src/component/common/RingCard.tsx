@@ -11,14 +11,14 @@ export function RingCard({
 }: RingCardProps) {
   return (
     <div className={`flex flex-col ${className}`}>
-      <div className="flex aspect-[0.75] items-center justify-center rounded-sm bg-card-bg p-3 sm:p-6 lg:rounded-lg">
+      <div className="group/img flex aspect-[0.75] items-center justify-center overflow-hidden rounded-sm bg-card-bg p-3 sm:p-6 lg:rounded-lg">
         <Image
           src={image}
           alt={name}
           width={220}
           height={220}
           draggable={false}
-          className="pointer-events-none h-auto w-full object-contain"
+          className="pointer-events-none h-auto w-full object-contain transition-transform duration-500 ease-out group-hover/img:-translate-y-1.5 group-hover/img:scale-105"
         />
       </div>
 
