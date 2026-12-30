@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { LOCATION_SEARCH_CONTENT } from "@/data/location";
 import { useFindStore } from "@/hooks/useFindStore";
 
 export function StoreSearchForm({
@@ -21,13 +22,13 @@ export function StoreSearchForm({
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Street, ZIP code, City"
-        aria-label="Street, ZIP code, City"
+        placeholder={LOCATION_SEARCH_CONTENT.placeholder}
+        aria-label={LOCATION_SEARCH_CONTENT.placeholder}
         className={`min-w-0 flex-1 bg-transparent font-normal text-burgundy-dark placeholder:text-muted-text focus:outline-none ${inputClassName}`}
       />
       <button
         type="submit"
-        aria-label="Search stores"
+        aria-label={LOCATION_SEARCH_CONTENT.submitAriaLabel}
         className="shrink-0 cursor-pointer"
       >
         <Image

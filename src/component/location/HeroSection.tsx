@@ -1,4 +1,5 @@
 import { PageHero } from "@/component/common/PageHero";
+import { LOCATION_HERO_CONTENT } from "@/data/location";
 
 export function HeroSection() {
   return (
@@ -7,16 +8,17 @@ export function HeroSection() {
       contentClassName="pb-8.5"
       title={
         <>
-          Find a <br className="md:hidden" />
-          distributor <br className="hidden md:inline" />
-          near you
+          {LOCATION_HERO_CONTENT.titleLine1} <br className="md:hidden" />
+          {LOCATION_HERO_CONTENT.titleLine2}{" "}
+          <br className="hidden md:inline" />
+          {LOCATION_HERO_CONTENT.titleLine3}
         </>
       }
       description={
         <>
-          Discover your nearest DUO distributor and explore our
-          <br className="hidden md:inline" /> collections with expert guidance
-          and personalised advice.
+          {LOCATION_HERO_CONTENT.descriptionLine1}
+          <br className="hidden md:inline" />{" "}
+          {LOCATION_HERO_CONTENT.descriptionLine2}
         </>
       }
     />

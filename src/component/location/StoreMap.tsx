@@ -11,7 +11,10 @@ import {
 } from "@/services/map";
 import type { MapSyncProps } from "@/types/location";
 
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+import {
+  LOCATION_MAP_CONTENT_MOTION,
+  LOCATION_MAP_MOTION,
+} from "@/animation/storelocation";
 
 function MapSync({ useMap, activeStore, markers }: MapSyncProps) {
   useMapSync(useMap, activeStore, markers);
@@ -26,18 +29,7 @@ export function StoreMap() {
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y: 28,
-        clipPath: "inset(6% 0% 0% 0% round 0.75rem)",
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        clipPath: "inset(0% 0% 0% 0% round 0.75rem)",
-      }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.95, delay: 0.14, ease: EDITORIAL_EASE }}
+      {...LOCATION_MAP_MOTION}
       className="relative hidden h-75 w-full overflow-hidden rounded-xl bg-map-placeholder md:h-100 lg:block lg:h-120"
     >
       {libs &&
@@ -48,9 +40,7 @@ export function StoreMap() {
 
           return (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+              {...LOCATION_MAP_CONTENT_MOTION}
               className="h-full w-full"
             >
               <MapContainer
