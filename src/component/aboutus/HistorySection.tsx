@@ -1,29 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "motion/react";
+import { motion } from "motion/react";
 import { HISTORY_ITEMS, HISTORY_SECTION_TITLE } from "@/data/history";
-
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+import { useHistoryTimeline } from "@/hooks/useHistoryTimeline";
+import {
+  getHistoryImageClipMotion,
+  getHistoryImageZoomMotion,
+  getHistoryParagraphMotion,
+  HISTORY_DESKTOP_YEAR_MOTION,
+  HISTORY_DOT_MOTION,
+  HISTORY_ITEM_HEADING_MOTION,
+  HISTORY_MOBILE_YEAR_MOTION,
+  HISTORY_TITLE_MOTION,
+} from "@/animation/aboutus";
 
 export function HistorySection() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 75%", "end 65%"],
-  });
-  const lineScaleY = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    restDelta: 0.001,
-  });
+  const { timelineRef, prefersReducedMotion, lineScaleY } =
+    useHistoryTimeline();
 
   return (
     <section className="relative mx-auto w-full max-w-360 px-2.5 py-20 md:px-12.5 lg:py-25">
@@ -47,10 +41,7 @@ export function HistorySection() {
         {/* Right content column */}
         <div className="flex-1 md:pl-8.75 lg:pl-30">
           <motion.h2
-            initial={{ opacity: 0, y: 48 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+            {...HISTORY_TITLE_MOTION}
             className="pl-7 text-[3.125rem] font-medium text-hero-title text-burgundy-dark md:pl-0 md:text-[3.5rem] lg:text-[4.625rem]"
           >
             {HISTORY_SECTION_TITLE}
@@ -64,19 +55,13 @@ export function HistorySection() {
                   <div className="absolute top-6.25 bottom-0 left-2.25 z-10 border-l border-track-bg md:hidden" />
                 )}
                 <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                  {...HISTORY_DOT_MOTION}
                   className="absolute top-4 left-0 z-20 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream md:hidden"
                 >
                   <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
                 </motion.div>
                 <motion.div
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.8, delay: 0.08, ease: EDITORIAL_EASE }}
+                  {...HISTORY_MOBILE_YEAR_MOTION}
                   className="mb-7.5 text-[3.125rem] font-medium text-hero-title text-history-year md:hidden"
                 >
                   {item.year}
@@ -85,14 +70,7 @@ export function HistorySection() {
                 {/* Tablet/Laptop rotated year, optional grey line below dot, and dot */}
                 <div className="pointer-events-none absolute top-1/2 -left-36.25 hidden -translate-y-1/2 items-center md:flex lg:-left-85">
                   <motion.div
-                    initial={{ opacity: 0, y: 36 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{
-                      duration: 0.9,
-                      delay: 0.08,
-                      ease: EDITORIAL_EASE,
-                    }}
+                    {...HISTORY_DESKTOP_YEAR_MOTION}
                     className="[writing-mode:vertical-rl] rotate-180 text-center text-[4rem] font-medium text-year-display whitespace-nowrap text-history-year select-none lg:text-[7.5rem]"
                   >
                     {item.year}
@@ -103,10 +81,7 @@ export function HistorySection() {
                 )}
                 <div className="absolute top-1/2 -left-17.25 z-20 hidden -translate-y-1/2 md:flex lg:-left-44.75">
                   <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                    {...HISTORY_DOT_MOTION}
                     className="flex h-4.5 w-4.5 items-center justify-center rounded-full border border-burgundy bg-cream"
                   >
                     <div className="h-1.5 w-1.5 rounded-full bg-burgundy" />
@@ -122,14 +97,7 @@ export function HistorySection() {
                 >
                   <div className="flex max-w-110 flex-1 flex-col gap-6 md:min-w-0 lg:gap-7.5">
                     <motion.h3
-                      initial={{ opacity: 0, y: 32 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{
-                        duration: 0.85,
-                        delay: 0.12,
-                        ease: EDITORIAL_EASE,
-                      }}
+                      {...HISTORY_ITEM_HEADING_MOTION}
                       className="text-lg font-medium text-subheading text-burgundy-dark lg:text-2xl"
                     >
                       {item.heading}
@@ -138,14 +106,7 @@ export function HistorySection() {
                     {item.paragraphs.map((paragraph, index) => (
                       <motion.p
                         key={index}
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 0.8,
-                          delay: 0.2 + index * 0.1,
-                          ease: EDITORIAL_EASE,
-                        }}
+                        {...getHistoryParagraphMotion(index)}
                         className="text-base font-normal text-body text-muted-text md:text-sm lg:text-[0.9375rem]"
                       >
                         {paragraph}
@@ -156,31 +117,11 @@ export function HistorySection() {
                   {item.stackedImages && (
                     <div className="flex w-full shrink-0 flex-col items-center gap-6 md:w-[38%] md:max-w-106 md:items-end lg:gap-7.5">
                       <motion.div
-                        initial={{
-                          opacity: 0,
-                          clipPath: "inset(12% 0% 0% 0% round 0.75rem)",
-                        }}
-                        whileInView={{
-                          opacity: 1,
-                          clipPath: "inset(0% 0% 0% 0% round 0.75rem)",
-                        }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 0.95,
-                          delay: 0.16,
-                          ease: EDITORIAL_EASE,
-                        }}
+                        {...getHistoryImageClipMotion(0.16)}
                         className="w-full overflow-hidden rounded-xl"
                       >
                         <motion.div
-                          initial={{ scale: 1.07 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={{ once: true, amount: 0.2 }}
-                          transition={{
-                            duration: 1.2,
-                            delay: 0.16,
-                            ease: EDITORIAL_EASE,
-                          }}
+                          {...getHistoryImageZoomMotion(1.07, 0.16)}
                           className="w-full"
                         >
                           {item.stackedImages.primary.mobileSrc && (
@@ -209,31 +150,11 @@ export function HistorySection() {
                       </motion.div>
 
                       <motion.div
-                        initial={{
-                          opacity: 0,
-                          clipPath: "inset(12% 0% 0% 0% round 0.75rem)",
-                        }}
-                        whileInView={{
-                          opacity: 1,
-                          clipPath: "inset(0% 0% 0% 0% round 0.75rem)",
-                        }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 0.95,
-                          delay: 0.3,
-                          ease: EDITORIAL_EASE,
-                        }}
+                        {...getHistoryImageClipMotion(0.3)}
                         className="hidden h-35 w-30 overflow-hidden rounded-xl md:block lg:h-48.25 lg:w-41.25"
                       >
                         <motion.div
-                          initial={{ scale: 1.08 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={{ once: true, amount: 0.2 }}
-                          transition={{
-                            duration: 1.2,
-                            delay: 0.3,
-                            ease: EDITORIAL_EASE,
-                          }}
+                          {...getHistoryImageZoomMotion(1.08, 0.3)}
                           className="h-full w-full"
                         >
                           <Image
@@ -251,31 +172,11 @@ export function HistorySection() {
                   {item.desktopRightImage && (
                     <div className={item.desktopRightImage.wrapperClassName}>
                       <motion.div
-                        initial={{
-                          opacity: 0,
-                          clipPath: "inset(12% 0% 0% 0% round 0.75rem)",
-                        }}
-                        whileInView={{
-                          opacity: 1,
-                          clipPath: "inset(0% 0% 0% 0% round 0.75rem)",
-                        }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 0.95,
-                          delay: 0.18,
-                          ease: EDITORIAL_EASE,
-                        }}
+                        {...getHistoryImageClipMotion(0.18)}
                         className="w-full overflow-hidden rounded-xl"
                       >
                         <motion.div
-                          initial={{ scale: 1.07 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={{ once: true, amount: 0.2 }}
-                          transition={{
-                            duration: 1.2,
-                            delay: 0.18,
-                            ease: EDITORIAL_EASE,
-                          }}
+                          {...getHistoryImageZoomMotion(1.07, 0.18)}
                           className="w-full"
                         >
                           <Image
@@ -296,31 +197,11 @@ export function HistorySection() {
                     {item.mobileCollage.map((img, idx) => (
                       <motion.div
                         key={img.src}
-                        initial={{
-                          opacity: 0,
-                          clipPath: "inset(14% 0% 0% 0% round 0.75rem)",
-                        }}
-                        whileInView={{
-                          opacity: 1,
-                          clipPath: "inset(0% 0% 0% 0% round 0.75rem)",
-                        }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{
-                          duration: 0.9,
-                          delay: 0.12 + idx * 0.12,
-                          ease: EDITORIAL_EASE,
-                        }}
+                        {...getHistoryImageClipMotion(0.12 + idx * 0.12, 0.15, "14%")}
                         className={`${img.className ?? ""} overflow-hidden`}
                       >
                         <motion.div
-                          initial={{ scale: 1.08 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={{ once: true, amount: 0.15 }}
-                          transition={{
-                            duration: 1.15,
-                            delay: 0.12 + idx * 0.12,
-                            ease: EDITORIAL_EASE,
-                          }}
+                          {...getHistoryImageZoomMotion(1.08, 0.12 + idx * 0.12, 0.15)}
                           className="w-full"
                         >
                           <Image
@@ -339,32 +220,10 @@ export function HistorySection() {
                 {item.desktopBottomImage && (
                   <div className={item.desktopBottomImage.wrapperClassName}>
                     <motion.div
-                      initial={{
-                        opacity: 0,
-                        clipPath: "inset(12% 0% 0% 0% round 0.75rem)",
-                      }}
-                      whileInView={{
-                        opacity: 1,
-                        clipPath: "inset(0% 0% 0% 0% round 0.75rem)",
-                      }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{
-                        duration: 0.95,
-                        delay: 0.28,
-                        ease: EDITORIAL_EASE,
-                      }}
+                      {...getHistoryImageClipMotion(0.28)}
                       className="overflow-hidden rounded-xl"
                     >
-                      <motion.div
-                        initial={{ scale: 1.07 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                          duration: 1.2,
-                          delay: 0.28,
-                          ease: EDITORIAL_EASE,
-                        }}
-                      >
+                      <motion.div {...getHistoryImageZoomMotion(1.07, 0.28)}>
                         <Image
                           src={item.desktopBottomImage.src}
                           alt={item.desktopBottomImage.alt}

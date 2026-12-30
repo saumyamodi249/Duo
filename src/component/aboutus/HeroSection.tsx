@@ -1,4 +1,5 @@
 import { PageHero } from "@/component/common/PageHero";
+import { ABOUT_HERO_CONTENT } from "@/data/aboutus";
 
 export function HeroSection() {
   return (
@@ -7,16 +8,17 @@ export function HeroSection() {
       contentClassName="pb-8.75"
       title={
         <>
-          Our story began 200
-          <br className="hidden md:inline" /> years ago
+          {ABOUT_HERO_CONTENT.titleLine1}
+          <br className="hidden md:inline" /> {ABOUT_HERO_CONTENT.titleLine2}
         </>
       }
       description={
         <>
-          Jean-Baptiste founded a successful goldsmith workshop in
-          <br className="hidden md:inline" /> Poperinge in 1810, which his son
-          Florimond moved to
-          <br className="hidden md:inline" /> Courtrai 50 years later.
+          {ABOUT_HERO_CONTENT.descriptionLine1}
+          <br className="hidden md:inline" />{" "}
+          {ABOUT_HERO_CONTENT.descriptionLine2}
+          <br className="hidden md:inline" />{" "}
+          {ABOUT_HERO_CONTENT.descriptionLine3}
         </>
       }
     />
