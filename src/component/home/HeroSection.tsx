@@ -14,10 +14,29 @@ import { HeroSectionCard } from "./HeroSectionCard";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-hero bg-neutral-900 bg-[url('/moblie-img/home-hero-bg.webp')] bg-cover bg-center text-hero-text md:bg-[url('/home/HeroSection/hero-bg.webp')]">
+    <section className="relative flex min-h-[calc(100vh-1.25rem)] w-full flex-col justify-between overflow-hidden rounded-hero bg-neutral-900 text-hero-text">
+      <Image
+        src="/moblie-img/home-hero-bg.webp"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center md:hidden"
+      />
+      <Image
+        src="/home/HeroSection/hero-bg.webp"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="pointer-events-none hidden object-cover object-center md:block"
+      />
+
       <Header />
 
-      <div className="relative flex flex-1 items-end px-5 pb-6.5 pt-16 md:items-end md:px-8 md:pb-7.75 md:pt-12 lg:items-center lg:px-12.5 lg:pb-0 lg:pt-0">
+      <div className="relative z-10 flex flex-1 items-end px-5 pb-6.5 pt-16 md:items-end md:px-8 md:pb-7.75 md:pt-12 lg:items-center lg:px-12.5 lg:pb-0 lg:pt-0">
         <div className="flex w-full flex-col md:flex-row md:items-end md:justify-between md:gap-8 lg:block lg:max-w-166.25">
           <div className="flex flex-col md:flex-1">
             <div className="flex flex-col gap-3.75 md:gap-5">
@@ -65,7 +84,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="hidden lg:absolute lg:bottom-7.75 lg:right-12.5 lg:block">
+      <div className="hidden lg:absolute lg:bottom-7.75 lg:right-12.5 lg:z-10 lg:block">
         <HeroSectionCard />
       </div>
     </section>

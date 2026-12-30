@@ -1,27 +1,27 @@
 import { EDITORIAL_EASE } from "@/animation/motion";
 
 export const HERO_SUBTITLE_MOTION = {
-  initial: { opacity: 0, y: 55 },
+  initial: { opacity: 0.99, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay: 0.3, ease: "easeOut" as const },
+  transition: { duration: 0.6, delay: 0.05, ease: EDITORIAL_EASE },
 };
 
 export const HERO_TITLE_MOTION = {
-  initial: { opacity: 0, y: 75 },
+  initial: { opacity: 1, y: 32 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.85, delay: 0.48, ease: "easeOut" as const },
+  transition: { duration: 0.7, ease: EDITORIAL_EASE },
 };
 
 export const HERO_TEXT_MOTION = {
-  initial: { opacity: 0, y: 65 },
+  initial: { opacity: 0.99, y: 28 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, delay: 0.68, ease: "easeOut" as const },
+  transition: { duration: 0.65, delay: 0.12, ease: EDITORIAL_EASE },
 };
 
 export const HERO_BUTTON_MOTION = {
-  initial: { opacity: 0, y: 45 },
+  initial: { opacity: 0.99, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.75, delay: 0.85, ease: "easeOut" as const },
+  transition: { duration: 0.65, delay: 0.2, ease: EDITORIAL_EASE },
 };
 
 export const STORY_ORBIT_DURATION = 1.85;
