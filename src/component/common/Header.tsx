@@ -15,18 +15,22 @@ import {
 } from "@/animation/header";
 import { NAV_ITEMS } from "@/utils/header";
 import { MoblieMenu } from "./MoblieMenu";
+import { SearchBar } from "./SearchBar";
 
 function HeaderContent({ variant = "dark" }: HeaderProps) {
   const {
     language,
     isMobileMenuOpen,
     isCollectionsOpen,
+    isSearchOpen,
     isHeaderExpanded,
     isFloating,
     isHeaderVisible,
     isLight,
     isNavActive,
     toggleMobileMenu,
+    toggleSearch,
+    closeSearch,
     openCollections,
     scheduleCloseCollections,
     closeCollections,
@@ -105,11 +109,13 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
       </nav>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-3 lg:gap-5">
         <div className="hidden items-center gap-5 lg:flex">
           <button
             type="button"
+            onClick={toggleSearch}
             aria-label="Search"
+            aria-expanded={isSearchOpen}
             className="cursor-pointer"
           >
             <LuSearch size={15} />
@@ -151,6 +157,18 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
             height={9}
             className="h-2.5 w-2.5"
           />
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleSearch}
+          aria-label="Search"
+          aria-expanded={isSearchOpen}
+          className={`flex h-10.5 w-10.5 cursor-pointer items-center justify-center lg:hidden ${
+            useLightStyle ? "text-burgundy" : "text-hero-text"
+          }`}
+        >
+          <LuSearch size={18} />
         </button>
 
         <button
@@ -227,9 +245,9 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
         onMouseLeave={!isFloating ? scheduleCloseCollections : undefined}
         className={`z-40 border-b transition-colors duration-300 ease-out ${
           !isFloating && isHeaderExpanded
-            ? "fixed top-0 right-0 left-0 w-full border-burgundy/15 bg-dropdown-bg px-7.5 pt-7.5 pb-5.5 md:px-10.5 md:pb-6.75 lg:px-15"
+            ? "fixed top-0 right-0 left-0 w-full border-burgundy/15 bg-white px-7.5 pt-7.5 pb-5.5 md:px-10.5 md:pb-6.75 lg:px-15"
             : isLight
-              ? "relative -mx-2.5 -mt-2.5 w-[calc(100%+1.25rem)] border-burgundy/15 bg-dropdown-bg px-7.5 pt-7.5 pb-5.5 md:px-10.5 md:pb-6.75 lg:px-15"
+              ? "relative -mx-2.5 -mt-2.5 w-[calc(100%+1.25rem)] border-burgundy/15 bg-white px-7.5 pt-7.5 pb-5.5 md:px-10.5 md:pb-6.75 lg:px-15"
               : "relative w-full border-hero-text/30 px-5 pt-5 pb-5.5 md:px-8 md:pb-6.75 lg:px-12.5"
         }`}
       >
@@ -244,10 +262,10 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
             key="sticky-glass-header"
             onMouseLeave={scheduleCloseCollections}
             {...STICKY_MOTION}
-            className={`fixed top-0 right-0 left-0 z-40 w-full border-b px-5 pt-7.5 pb-5.5 transition-colors duration-300 will-change-[transform,opacity] md:px-8 md:pb-6.75 lg:px-15 ${
+            className={`fixed top-2.5 right-2.5 left-2.5 z-40 border-b px-5 pt-5 pb-5.5 transition-colors duration-300 will-change-[transform,opacity] md:px-8 md:pb-6.75 lg:px-12.5 ${
               isHeaderExpanded
-                ? "border-burgundy/15 bg-dropdown-bg"
-                : "border-burgundy/10 bg-white/65 shadow-[0_4px_24px_-6px_rgba(69,22,27,0.08)] backdrop-blur-md"
+                ? "border-burgundy/15 bg-white"
+                : "border-burgundy/10 bg-white shadow-[0_4px_24px_-6px_rgba(69,22,27,0.08)]"
             }`}
           >
             {renderBarContent(true)}
@@ -256,6 +274,7 @@ function HeaderContent({ variant = "dark" }: HeaderProps) {
         )}
       </AnimatePresence>
 
+      <SearchBar isOpen={isSearchOpen} onClose={closeSearch} />
       <MoblieMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} />
     </>
   );

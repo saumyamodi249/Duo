@@ -13,6 +13,7 @@ export function useHeader(variant: HeaderProps["variant"] = "dark") {
   const [language] = useState<"EN">("EN");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCollectionsOpen, setIsCollectionsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isHeaderExpanded, setIsHeaderExpanded] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -89,8 +90,21 @@ export function useHeader(variant: HeaderProps["variant"] = "dark") {
   const openCollections = () => {
     clearCloseTimer();
     isOpenRef.current = true;
+    setIsSearchOpen(false);
     setIsCollectionsOpen(true);
     setIsHeaderExpanded(true);
+  };
+
+  const toggleSearch = () => {
+    clearCloseTimer();
+    isOpenRef.current = false;
+    setIsCollectionsOpen(false);
+    setIsHeaderExpanded(false);
+    setIsSearchOpen((prev) => !prev);
+  };
+
+  const closeSearch = () => {
+    setIsSearchOpen(false);
   };
 
   const scheduleCloseCollections = () => {
@@ -119,6 +133,7 @@ export function useHeader(variant: HeaderProps["variant"] = "dark") {
     language,
     isMobileMenuOpen,
     isCollectionsOpen,
+    isSearchOpen,
     isHeaderExpanded,
     isFloating,
     isHeaderVisible,
@@ -126,6 +141,8 @@ export function useHeader(variant: HeaderProps["variant"] = "dark") {
     isLightHeader,
     isNavActive,
     toggleMobileMenu,
+    toggleSearch,
+    closeSearch,
     openCollections,
     scheduleCloseCollections,
     closeCollections,

@@ -10,6 +10,11 @@ export interface HeaderProps {
   variant?: "dark" | "light";
 }
 
+export interface SearchBarProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
 export interface MoblieMenuProps {
   isOpen: boolean;
   onClose: () => void;
